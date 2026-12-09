@@ -7,9 +7,10 @@ import YAML from 'yaml';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
 const fail = (m) => errors.push(m);
+const SKIP_DIR = (name) => name === 'node_modules' || name === '.git' || (name.startsWith('.') && name !== '.github');
 const walk = (dir, acc = []) => {
   for (const n of readdirSync(dir)) {
-    if (['node_modules', '.git'].includes(n)) continue;
+    if (SKIP_DIR(n)) continue;
     const p = join(dir, n);
     statSync(p).isDirectory() ? walk(p, acc) : acc.push(p);
   }
