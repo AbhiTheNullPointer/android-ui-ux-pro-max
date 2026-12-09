@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Font family resource template.
+  Place actual font .ttf / .otf files in res/font/ and reference them here.
+
+  Naming convention:
+    - File names: brand_font_regular.ttf, brand_font_medium.ttf, brand_font_bold.ttf
+    - Font family XML: brand_font.xml  (this file, renamed)
+
+  Usage in theme (themes.xml):
+    <item name="textAppearanceBodyLarge">@style/TextAppearance.App.BodyLarge</item>
+
+  TextAppearance style:
+    <style name="TextAppearance.App.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/brand_font</item>
+        <item name="android:fontFamily">@font/brand_font</item>
+    </style>
+
+  License: verify the font license BEFORE bundling (OFL, Apache 2.0 are permissive).
+  Do NOT bundle proprietary fonts from other apps.
+-->
+<font-family xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="400"
+        app:font="@font/brand_font_regular" />
+
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="500"
+        app:font="@font/brand_font_medium" />
+
+    <font
+        app:fontStyle="normal"
+        app:fontWeight="700"
+        app:font="@font/brand_font_bold" />
+
+    <font
+        app:fontStyle="italic"
+        app:fontWeight="400"
+        app:font="@font/brand_font_italic" />
+
+</font-family>

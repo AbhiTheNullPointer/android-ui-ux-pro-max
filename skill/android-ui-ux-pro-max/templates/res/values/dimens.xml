@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Base spacing tokens (compact, < 600dp).
+  Override in values-w600dp/ and values-w840dp/ for wider windows.
+-->
+<resources>
+    <!-- Spacing scale (4dp base) -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="space_2xl">48dp</dimen>
+
+    <!-- Layout -->
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="card_grid_spacing">4dp</dimen>
+    <dimen name="grid_item_width">160dp</dimen>
+    <dimen name="content_max_width">600dp</dimen>
+
+    <!-- Components -->
+    <dimen name="card_corner_radius">12dp</dimen>
+    <dimen name="chip_corner_radius">8dp</dimen>
+    <dimen name="button_corner_radius">50dp</dimen>
+    <dimen name="dialog_corner_radius">28dp</dimen>
+    <dimen name="bottom_sheet_corner_radius">28dp</dimen>
+
+    <!-- Touch targets -->
+    <dimen name="min_touch_target">48dp</dimen>
+
+    <!-- Typography (supplement to sp-based text styles) -->
+    <dimen name="icon_size_sm">20dp</dimen>
+    <dimen name="icon_size_md">24dp</dimen>
+    <dimen name="icon_size_lg">32dp</dimen>
+    <dimen name="avatar_size_sm">32dp</dimen>
+    <dimen name="avatar_size_md">40dp</dimen>
+    <dimen name="avatar_size_lg">56dp</dimen>
+</resources>

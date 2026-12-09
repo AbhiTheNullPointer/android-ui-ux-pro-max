@@ -1,0 +1,362 @@
+{
+  "domain": "styles",
+  "description": "Native Android visual styles. Material 3 stays the foundation for every style.",
+  "entries": [
+    {
+      "id": "m3-standard",
+      "name": "Material 3 Standard",
+      "keywords": [
+        "material 3",
+        "m3",
+        "standard",
+        "default",
+        "material you",
+        "baseline"
+      ],
+      "summary": "Baseline M3: tonal surfaces, rounded shapes, filled and tonal buttons. Safest choice for any app.",
+      "typography": "type-m3-default",
+      "shape": "shape-m3-default",
+      "elevation": "Tonal elevation: use surfaceContainer* roles; shadows only for FAB, menus and dragged items.",
+      "bestFor": [
+        "General apps",
+        "Teams new to M3"
+      ],
+      "avoid": "Overriding component shapes ad hoc; mixing M2 and M3 styles.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "m3-expressive",
+      "name": "Material 3 Expressive",
+      "keywords": [
+        "expressive",
+        "m3e",
+        "bold",
+        "playful",
+        "shape",
+        "emphasis"
+      ],
+      "summary": "Bolder shape, color and type emphasis. In Views, available through documented Material Components 1.14.0 expressive styles and themes; verify in the project version before use.",
+      "typography": "type-emphasized",
+      "shape": "shape-expressive",
+      "elevation": "Tonal with stronger container contrast.",
+      "bestFor": [
+        "Social, consumer and creative apps"
+      ],
+      "avoid": "Inventing expressive APIs not in the library version; decoration over usability.",
+      "themeParent": "Theme.Material3Expressive.DayNight.NoActionBar (1.14.0+; verify)"
+    },
+    {
+      "id": "minimalist",
+      "name": "Minimalist",
+      "keywords": [
+        "minimal",
+        "clean",
+        "whitespace",
+        "simple",
+        "calm"
+      ],
+      "summary": "Generous whitespace, few colors, text-led hierarchy, one accent.",
+      "typography": "type-m3-default",
+      "shape": "shape-m3-default",
+      "elevation": "Flat. Separate with spacing and outlineVariant hairlines, not shadows.",
+      "bestFor": [
+        "Utilities",
+        "Notes",
+        "Reading"
+      ],
+      "avoid": "Removing affordances: buttons must still look tappable.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "modern-professional",
+      "name": "Modern Professional",
+      "keywords": [
+        "professional",
+        "business",
+        "corporate",
+        "saas",
+        "clean",
+        "commerce"
+      ],
+      "summary": "Confident, neutral surfaces with a strong primary for actions; consistent cards and lists.",
+      "typography": "type-brand-sans",
+      "shape": "shape-m3-default",
+      "elevation": "Elevated or filled cards on surfaceContainerLow.",
+      "bestFor": [
+        "Commerce",
+        "Booking",
+        "B2B"
+      ],
+      "avoid": "Stock-photo clutter and many accent colors.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "premium-dark",
+      "name": "Premium Dark",
+      "keywords": [
+        "dark",
+        "premium",
+        "luxury",
+        "oled",
+        "night",
+        "cinema"
+      ],
+      "summary": "Dark-first surfaces with restrained accent; outlines over shadows.",
+      "typography": "type-brand-sans",
+      "shape": "shape-m3-default",
+      "elevation": "Surface tint steps (surfaceContainer*) convey depth; avoid pure black text containers and pure white text.",
+      "bestFor": [
+        "Media",
+        "Luxury",
+        "Developer apps"
+      ],
+      "avoid": "Pure #000 with #FFF text (halation); low-contrast gray text.",
+      "themeParent": "Theme.Material3.Dark.NoActionBar (or DayNight with dark default)"
+    },
+    {
+      "id": "glass-inspired",
+      "name": "Glass-inspired",
+      "keywords": [
+        "glass",
+        "glassmorphism",
+        "blur",
+        "translucent",
+        "frosted"
+      ],
+      "summary": "Translucent layered surfaces using alpha scrims. Real blur needs API 31+ RenderEffect; keep an opaque fallback.",
+      "typography": "type-m3-default",
+      "shape": "shape-soft",
+      "elevation": "Layered translucency over rich imagery only; use sparingly (hero areas, player overlays).",
+      "bestFor": [
+        "Media overlays",
+        "Hero cards"
+      ],
+      "avoid": "Text on busy translucent backgrounds without a scrim; blur on lists (performance).",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "soft-ui",
+      "name": "Soft UI",
+      "keywords": [
+        "soft",
+        "neumorphism-lite",
+        "rounded",
+        "friendly",
+        "pastel"
+      ],
+      "summary": "Large radii, tonal pastels, gentle contrast. Keep real contrast ratios; do not use low-contrast neumorphic embossing.",
+      "typography": "type-m3-default",
+      "shape": "shape-soft",
+      "elevation": "Tonal containers; subtle shadows only.",
+      "bestFor": [
+        "Kids",
+        "Wellness",
+        "Lifestyle"
+      ],
+      "avoid": "Same-color-on-same-color controls that fail 3:1 UI contrast.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial",
+      "keywords": [
+        "editorial",
+        "magazine",
+        "serif",
+        "reading",
+        "typographic"
+      ],
+      "summary": "Typography-led layouts with serif display, strong hierarchy and generous line height.",
+      "typography": "type-editorial",
+      "shape": "shape-sharp",
+      "elevation": "Flat with hairline dividers.",
+      "bestFor": [
+        "News",
+        "Books",
+        "Blogs"
+      ],
+      "avoid": "Tight line height; justified text; line lengths over 75 characters.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "dashboard-centric",
+      "name": "Dashboard-centric",
+      "keywords": [
+        "dashboard",
+        "analytics",
+        "data",
+        "kpi",
+        "admin",
+        "metrics"
+      ],
+      "summary": "Modular cards in a grid with clear KPI hierarchy and compact controls.",
+      "typography": "type-m3-default",
+      "shape": "shape-sharp",
+      "elevation": "Outlined or filled cards; no stacked shadows.",
+      "bestFor": [
+        "Admin",
+        "Analytics",
+        "Fleet/IoT"
+      ],
+      "avoid": "Rainbow charts; unlabeled metrics; nested cards.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "banking-ui",
+      "name": "Banking UI",
+      "keywords": [
+        "bank",
+        "finance",
+        "secure",
+        "trust",
+        "money",
+        "balance"
+      ],
+      "summary": "Conservative palette, large numerals, clear transaction lists, explicit confirmation of money movement.",
+      "typography": "type-brand-sans",
+      "shape": "shape-sharp",
+      "elevation": "Filled cards, minimal shadows.",
+      "bestFor": [
+        "Banking",
+        "Insurance",
+        "Wallets"
+      ],
+      "avoid": "Playful decoration; red/green as the only signal.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "education-ui",
+      "name": "Education UI",
+      "keywords": [
+        "education",
+        "learning",
+        "student",
+        "course",
+        "friendly",
+        "progress"
+      ],
+      "summary": "Approachable, structured, progress-forward; warm tertiary for rewards.",
+      "typography": "type-m3-default",
+      "shape": "shape-soft",
+      "elevation": "Filled and outlined cards.",
+      "bestFor": [
+        "Courses",
+        "Exam prep",
+        "Kids learning"
+      ],
+      "avoid": "Gamification noise that hides content.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "media-ui",
+      "name": "Media UI",
+      "keywords": [
+        "media",
+        "video",
+        "music",
+        "streaming",
+        "player",
+        "immersive"
+      ],
+      "summary": "Dark immersive canvas, imagery-led cards, persistent playback controls.",
+      "typography": "type-brand-sans",
+      "shape": "shape-m3-default",
+      "elevation": "Surface steps in dark theme; scrims over artwork.",
+      "bestFor": [
+        "Video",
+        "Music",
+        "Podcasts"
+      ],
+      "avoid": "Controls that auto-hide without a recoverable path; text on artwork without a scrim.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "productivity-ui",
+      "name": "Productivity UI",
+      "keywords": [
+        "productivity",
+        "tasks",
+        "notes",
+        "efficient",
+        "workflow",
+        "file"
+      ],
+      "summary": "Low-noise surfaces, quick capture, dense but breathable lists, keyboard and gesture shortcuts.",
+      "typography": "type-m3-default",
+      "shape": "shape-m3-default",
+      "elevation": "Flat lists, elevated only for FAB and sheets.",
+      "bestFor": [
+        "Tasks",
+        "Notes",
+        "File tools"
+      ],
+      "avoid": "Modal interruptions; hidden primary actions.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "developer-tool-ui",
+      "name": "Developer Tool UI",
+      "keywords": [
+        "developer",
+        "code",
+        "monospace",
+        "terminal",
+        "technical",
+        "dense"
+      ],
+      "summary": "Dense lists, monospace content, dark-first, precise states.",
+      "typography": "type-mono-accent",
+      "shape": "shape-sharp",
+      "elevation": "Flat with outlines.",
+      "bestFor": [
+        "Dev utilities",
+        "Network and log tools"
+      ],
+      "avoid": "Tiny touch targets in the name of density (keep 48dp).",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    },
+    {
+      "id": "futuristic-ui",
+      "name": "Futuristic UI",
+      "keywords": [
+        "futuristic",
+        "cyber",
+        "neon",
+        "hud",
+        "sci-fi",
+        "tech"
+      ],
+      "summary": "Dark surfaces, cool accents, thin outlines, restrained glow on non-text elements.",
+      "typography": "type-mono-accent",
+      "shape": "shape-sharp",
+      "elevation": "Outlined panels, accent borders.",
+      "bestFor": [
+        "Gaming hubs",
+        "Smart devices"
+      ],
+      "avoid": "Glow on text, animated backgrounds, low contrast neon-on-dark body text.",
+      "themeParent": "Theme.Material3.Dark.NoActionBar"
+    },
+    {
+      "id": "minimal-flat",
+      "name": "Minimal Flat",
+      "keywords": [
+        "flat",
+        "minimal",
+        "simple",
+        "basic",
+        "utility"
+      ],
+      "summary": "No shadows, solid color fills, simple shapes, standard M3 components.",
+      "typography": "type-m3-default",
+      "shape": "shape-m3-default",
+      "elevation": "None; rely on color and spacing.",
+      "bestFor": [
+        "Utilities",
+        "MVPs"
+      ],
+      "avoid": "Flat buttons that do not look tappable.",
+      "themeParent": "Theme.Material3.DayNight.NoActionBar"
+    }
+  ]
+}

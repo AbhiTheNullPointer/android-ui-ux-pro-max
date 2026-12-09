@@ -1,0 +1,310 @@
+{
+  "domain": "anti-patterns",
+  "description": "Common Android UI/UX mistakes and their fixes",
+  "entries": [
+    {
+      "id": "hardcoded-colors",
+      "name": "Hardcoded colors",
+      "keywords": [
+        "hex",
+        "color",
+        "#ffffff",
+        "background",
+        "theme"
+      ],
+      "summary": "Hex values in layouts break dark theme and theming.",
+      "fix": "Use ?attr/colorSurface, ?attr/colorOnSurface, ?attr/colorPrimary or color resources that switch in values-night."
+    },
+    {
+      "id": "hardcoded-strings",
+      "name": "Hardcoded strings",
+      "keywords": [
+        "string",
+        "text",
+        "localization",
+        "strings.xml"
+      ],
+      "summary": "Literal text prevents localization and review.",
+      "fix": "Move text to strings.xml and reference @string/name."
+    },
+    {
+      "id": "px-text",
+      "name": "Text sized in dp or px",
+      "keywords": [
+        "textsize",
+        "sp",
+        "px",
+        "font scale"
+      ],
+      "summary": "Text ignores the user font size.",
+      "fix": "Use sp or TextAppearance styles."
+    },
+    {
+      "id": "small-touch-targets",
+      "name": "Touch targets under 48dp",
+      "keywords": [
+        "touch",
+        "target",
+        "48dp",
+        "tap",
+        "small"
+      ],
+      "summary": "Hard to tap, fails accessibility.",
+      "fix": "Minimum 48x48dp; pad with minHeight/minWidth or insets, keep visuals small if needed."
+    },
+    {
+      "id": "nested-cards",
+      "name": "Cards inside cards",
+      "keywords": [
+        "card",
+        "nested",
+        "clutter"
+      ],
+      "summary": "Adds visual noise and depth confusion.",
+      "fix": "Use one container level; separate inner groups with spacing or dividers."
+    },
+    {
+      "id": "multiple-filled-buttons",
+      "name": "Several filled buttons competing",
+      "keywords": [
+        "button",
+        "hierarchy",
+        "cta",
+        "primary"
+      ],
+      "summary": "No clear primary action.",
+      "fix": "One filled button per area; others tonal, outlined or text."
+    },
+    {
+      "id": "listview",
+      "name": "ListView/GridView for new lists",
+      "keywords": [
+        "listview",
+        "gridview",
+        "legacy"
+      ],
+      "summary": "No view recycling control, poor animations.",
+      "fix": "Use RecyclerView with ListAdapter and DiffUtil."
+    },
+    {
+      "id": "notify-data-set-changed",
+      "name": "notifyDataSetChanged everywhere",
+      "keywords": [
+        "notifydatasetchanged",
+        "adapter",
+        "performance",
+        "flicker"
+      ],
+      "summary": "Rebinds everything, kills animations.",
+      "fix": "ListAdapter.submitList or granular notifyItem* calls."
+    },
+    {
+      "id": "nested-scroll-recycler",
+      "name": "RecyclerView inside ScrollView",
+      "keywords": [
+        "nestedscrollview",
+        "scrollview",
+        "recyclerview",
+        "height"
+      ],
+      "summary": "Defeats recycling; large lists render at once.",
+      "fix": "Use one RecyclerView with multiple view types or ConcatAdapter."
+    },
+    {
+      "id": "deep-nesting",
+      "name": "Deep layout nesting",
+      "keywords": [
+        "nesting",
+        "hierarchy",
+        "linearlayout",
+        "performance"
+      ],
+      "summary": "Slower measure/layout and hard to maintain.",
+      "fix": "Flatten with ConstraintLayout; merge/include for reuse."
+    },
+    {
+      "id": "ignoring-dark-mode",
+      "name": "No dark theme verification",
+      "keywords": [
+        "dark",
+        "night",
+        "values-night"
+      ],
+      "summary": "Unreadable or glaring screens at night.",
+      "fix": "Use DayNight theme, semantic colors, values-night and test both."
+    },
+    {
+      "id": "color-only-meaning",
+      "name": "Meaning conveyed by color only",
+      "keywords": [
+        "color",
+        "accessibility",
+        "status",
+        "red",
+        "green"
+      ],
+      "summary": "Fails for color-blind users.",
+      "fix": "Add text, icon or pattern in addition to color."
+    },
+    {
+      "id": "missing-content-description",
+      "name": "Icon buttons without descriptions",
+      "keywords": [
+        "contentdescription",
+        "talkback",
+        "icon"
+      ],
+      "summary": "TalkBack announces nothing useful.",
+      "fix": "Add android:contentDescription or importantForAccessibility=\"no\" for decoration."
+    },
+    {
+      "id": "toast-for-actions",
+      "name": "Toast for actionable feedback",
+      "keywords": [
+        "toast",
+        "snackbar",
+        "undo"
+      ],
+      "summary": "Toasts cannot offer actions and are easy to miss.",
+      "fix": "Use Snackbar with action for Undo/Retry."
+    },
+    {
+      "id": "dialog-overuse",
+      "name": "Dialogs for routine feedback",
+      "keywords": [
+        "dialog",
+        "interruptions",
+        "modal"
+      ],
+      "summary": "Interrupts flow.",
+      "fix": "Reserve dialogs for critical decisions; use Snackbar, inline messages or bottom sheets."
+    },
+    {
+      "id": "bottom-nav-too-many",
+      "name": "More than five bottom destinations",
+      "keywords": [
+        "bottom navigation",
+        "tabs",
+        "too many"
+      ],
+      "summary": "Cramped, labels truncate.",
+      "fix": "Limit to 3-5; move others to drawer/profile/settings."
+    },
+    {
+      "id": "fab-multiple",
+      "name": "Several FABs on a screen",
+      "keywords": [
+        "fab",
+        "floating"
+      ],
+      "summary": "Dilutes the primary action.",
+      "fix": "One FAB; others become buttons or menu items."
+    },
+    {
+      "id": "statusbar-color-deprecated",
+      "name": "Setting status/navigation bar colors",
+      "keywords": [
+        "statusbar",
+        "navigation bar",
+        "edge-to-edge",
+        "api 35"
+      ],
+      "summary": "Deprecated and ignored on newer APIs.",
+      "fix": "EdgeToEdge.enable + window insets + windowLightStatusBar."
+    },
+    {
+      "id": "fixed-height-text",
+      "name": "Fixed-height text containers",
+      "keywords": [
+        "height",
+        "clip",
+        "font scale",
+        "dp"
+      ],
+      "summary": "Text clips at larger font scales.",
+      "fix": "wrap_content with minHeight; test at 200% font scale."
+    },
+    {
+      "id": "mixed-themes",
+      "name": "Mixing AppCompat/MaterialComponents/Material3 styles",
+      "keywords": [
+        "theme",
+        "style",
+        "mismatch",
+        "widget.materialcomponents"
+      ],
+      "summary": "Inconsistent look and missing attributes.",
+      "fix": "Use Widget.Material3.* with a Theme.Material3.* parent."
+    },
+    {
+      "id": "blocking-spinner",
+      "name": "Full-screen blocking spinners",
+      "keywords": [
+        "spinner",
+        "progress",
+        "loading",
+        "blocking"
+      ],
+      "summary": "User cannot see or do anything.",
+      "fix": "Skeletons or inline progress; keep layout stable; showDelay to avoid flicker."
+    },
+    {
+      "id": "placeholder-as-label",
+      "name": "Placeholder as the only label",
+      "keywords": [
+        "hint",
+        "label",
+        "form",
+        "placeholder"
+      ],
+      "summary": "Label disappears when typing.",
+      "fix": "TextInputLayout android:hint (floating label) plus helperText."
+    },
+    {
+      "id": "decorative-gradients",
+      "name": "Decorative gradients and effects hurting contrast",
+      "keywords": [
+        "gradient",
+        "glow",
+        "blur",
+        "contrast"
+      ],
+      "summary": "Reduces legibility and consistency.",
+      "fix": "Use tonal surfaces; if used, place text on solid or scrimmed areas verified at 4.5:1."
+    },
+    {
+      "id": "activity-per-state",
+      "name": "New Activity for every small state",
+      "keywords": [
+        "activity",
+        "fragment",
+        "navigation"
+      ],
+      "summary": "Heavy transitions and state loss.",
+      "fix": "Single-Activity with fragments or distinct Activities only for distinct tasks; follow existing architecture."
+    },
+    {
+      "id": "custom-widgets-over-material",
+      "name": "Custom widgets replacing available Material components",
+      "keywords": [
+        "custom view",
+        "reinvent",
+        "material components"
+      ],
+      "summary": "More bugs, worse accessibility.",
+      "fix": "Prefer official Material Components and customize through themes and shape/appearance."
+    },
+    {
+      "id": "fake-attributes",
+      "name": "Invented XML attributes or classes",
+      "keywords": [
+        "attribute",
+        "hallucinate",
+        "app:",
+        "unsupported"
+      ],
+      "summary": "Build errors or silent no-ops.",
+      "fix": "Verify each attribute in the Material Components docs or source for the project version."
+    }
+  ]
+}

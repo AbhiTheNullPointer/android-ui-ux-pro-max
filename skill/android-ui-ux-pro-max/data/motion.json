@@ -1,0 +1,196 @@
+{
+  "domain": "motion",
+  "description": "Material motion and interaction guidance with Java + XML implementations",
+  "entries": [
+    {
+      "id": "durations-easing",
+      "name": "Durations and easing",
+      "keywords": [
+        "duration",
+        "easing",
+        "timing",
+        "motion tokens"
+      ],
+      "summary": "Short 50-200ms (small elements), medium 250-400ms, long 450-600ms. Emphasized easing for large entering/exiting; standard for utility. Use theme attributes in 1.10+: motionDurationMedium2, motionEasingEmphasizedInterpolator.",
+      "java": [
+        "long duration = MotionUtils.resolveThemeDuration(context, com.google.android.material.R.attr.motionDurationMedium2, 300);",
+        "TimeInterpolator easing = MotionUtils.resolveThemeInterpolator(context, com.google.android.material.R.attr.motionEasingEmphasizedInterpolator, new FastOutSlowInInterpolator());"
+      ]
+    },
+    {
+      "id": "fragment-shared-axis",
+      "name": "Fragment transitions (shared axis)",
+      "keywords": [
+        "fragment transition",
+        "shared axis",
+        "forward backward",
+        "navigation transition",
+        "materialsharedaxis"
+      ],
+      "summary": "MaterialSharedAxis for peer navigation within a flow (X for forward/back steps, Z for parent-child).",
+      "java": [
+        "// In FragmentA",
+        "setExitTransition(new MaterialSharedAxis(MaterialSharedAxis.X, /* forward= */ true));",
+        "setReenterTransition(new MaterialSharedAxis(MaterialSharedAxis.X, /* forward= */ false));",
+        "// In FragmentB",
+        "setEnterTransition(new MaterialSharedAxis(MaterialSharedAxis.X, true));",
+        "setReturnTransition(new MaterialSharedAxis(MaterialSharedAxis.X, false));"
+      ]
+    },
+    {
+      "id": "fade-through",
+      "name": "Fade through",
+      "keywords": [
+        "fade through",
+        "bottom navigation transition",
+        "unrelated destinations",
+        "materialfadethrough"
+      ],
+      "summary": "MaterialFadeThrough for switching between unrelated top-level destinations such as bottom navigation tabs.",
+      "java": [
+        "fragment.setEnterTransition(new MaterialFadeThrough());",
+        "fragment.setExitTransition(new MaterialFadeThrough());"
+      ]
+    },
+    {
+      "id": "container-transform",
+      "name": "Container transform / shared element",
+      "keywords": [
+        "shared element",
+        "container transform",
+        "activity transition",
+        "hero",
+        "card to detail",
+        "materialcontainertransform"
+      ],
+      "summary": "Expand a card into a detail screen. Activity version needs window features and shared-element callbacks.",
+      "xml": [
+        "<!-- theme -->",
+        "<item name=\"android:windowActivityTransitions\">true</item>",
+        "<!-- card in list --> ",
+        "<com.google.android.material.card.MaterialCardView android:transitionName=\"@string/transition_card\" ... />",
+        "<!-- detail root --> ",
+        "<... android:transitionName=\"@string/transition_card\" ... />"
+      ],
+      "java": [
+        "// Detail activity, BEFORE super.onCreate()",
+        "findViewById(android.R.id.content).setTransitionName(\"shared_element_container\");",
+        "setEnterSharedElementCallback(new MaterialContainerTransformSharedElementCallback());",
+        "getWindow().setSharedElementEnterTransition(new MaterialContainerTransform().addTarget(android.R.id.content).setAllContainerColors(MaterialColors.getColor(findViewById(android.R.id.content), com.google.android.material.R.attr.colorSurface)));",
+        "getWindow().setSharedElementsUseOverlay(false);",
+        "// Launching activity",
+        "ActivityOptions options = ActivityOptions.makeSceneTransitionAnimation(this, cardView, \"shared_element_container\");",
+        "startActivity(intent, options.toBundle());"
+      ]
+    },
+    {
+      "id": "recyclerview-animations",
+      "name": "RecyclerView item animations",
+      "keywords": [
+        "recyclerview animation",
+        "itemanimator",
+        "diffutil",
+        "list animation",
+        "insert remove"
+      ],
+      "summary": "DefaultItemAnimator animates ListAdapter changes. Keep stable IDs, avoid notifyDataSetChanged, shorten durations for long lists.",
+      "java": [
+        "DefaultItemAnimator animator = new DefaultItemAnimator();",
+        "animator.setAddDuration(200); animator.setRemoveDuration(150);",
+        "recyclerView.setItemAnimator(animator);"
+      ]
+    },
+    {
+      "id": "expand-collapse",
+      "name": "Expand / collapse",
+      "keywords": [
+        "expand",
+        "collapse",
+        "accordion",
+        "transitionmanager",
+        "autotransition"
+      ],
+      "summary": "TransitionManager.beginDelayedTransition with AutoTransition or MaterialFade; rotate a chevron with animate().rotation().",
+      "java": [
+        "TransitionManager.beginDelayedTransition(container, new AutoTransition());",
+        "details.setVisibility(details.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);",
+        "chevron.animate().rotation(expanded ? 180f : 0f).setDuration(200).start();"
+      ]
+    },
+    {
+      "id": "ripple-state",
+      "name": "Ripple and state transitions",
+      "keywords": [
+        "ripple",
+        "state",
+        "pressed",
+        "foreground",
+        "selectable"
+      ],
+      "summary": "Material components include ripple. For custom views use ?attr/selectableItemBackground or ?attr/selectableItemBackgroundBorderless as background/foreground.",
+      "xml": [
+        "<LinearLayout android:background=\"?attr/selectableItemBackground\" android:clickable=\"true\" android:focusable=\"true\" ... />"
+      ]
+    },
+    {
+      "id": "bottom-sheet-animation",
+      "name": "Bottom sheet motion",
+      "keywords": [
+        "bottom sheet",
+        "sheet animation",
+        "peek",
+        "expand"
+      ],
+      "summary": "BottomSheetBehavior animates between states; use setState, setPeekHeight(height, true) and callbacks for scrim/fab choreography. Keep custom animations short.",
+      "java": [
+        "behavior.setState(BottomSheetBehavior.STATE_EXPANDED);",
+        "behavior.setPeekHeight(dpToPx(96), true);"
+      ]
+    },
+    {
+      "id": "progress-animation",
+      "name": "Progress animations",
+      "keywords": [
+        "progress animation",
+        "determinate",
+        "smooth progress",
+        "indeterminate"
+      ],
+      "summary": "setProgressCompat(value, true) animates determinate indicators. Indeterminate animation is built in; configure showDelay/minHideDelay.",
+      "java": [
+        "progressIndicator.setProgressCompat(70, true);"
+      ]
+    },
+    {
+      "id": "reduced-motion",
+      "name": "Respect reduced motion",
+      "keywords": [
+        "reduce motion",
+        "animator duration scale",
+        "accessibility",
+        "remove animations"
+      ],
+      "summary": "When the user disables animations (Settings.Global.ANIMATOR_DURATION_SCALE = 0), skip or shorten custom animations. Platform animators already scale.",
+      "java": [
+        "boolean animationsEnabled = ValueAnimator.areAnimatorsEnabled(); // API 26+",
+        "long duration = animationsEnabled ? 250L : 0L;"
+      ]
+    },
+    {
+      "id": "loading-animation",
+      "name": "Loading animations",
+      "keywords": [
+        "lottie",
+        "skeleton",
+        "shimmer",
+        "loading animation",
+        "animated vector"
+      ],
+      "summary": "Prefer Material progress indicators. For branded loaders use AnimatedVectorDrawable; third-party libraries (Lottie, Shimmer) are optional and must be added only when requested.",
+      "java": [
+        "Drawable d = imageView.getDrawable();",
+        "if (d instanceof Animatable) ((Animatable) d).start();"
+      ]
+    }
+  ]
+}

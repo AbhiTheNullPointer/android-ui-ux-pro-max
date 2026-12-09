@@ -1,0 +1,161 @@
+{
+  "domain": "dependencies",
+  "description": "Dependency guidance for Java + XML Material 3 projects. Verify versions on Google Maven before pinning; never upgrade Gradle/AGP for styling work.",
+  "entries": [
+    {
+      "id": "material-components",
+      "name": "Material Components for Android",
+      "keywords": [
+        "material",
+        "gradle",
+        "dependency",
+        "version",
+        "com.google.android.material"
+      ],
+      "summary": "Verified from release notes (May 2026): 1.14.0 is stable and requires minSdk 23 and AGP 8.11.1 / Gradle 8.13 for building the library; 1.14.0 adds Expressive themes and styles. 1.13.0 (Sep 2025) is the previous stable. Keep the version already in the project unless a feature requires a newer one and the user approves.",
+      "gradle": [
+        "dependencies {",
+        "    implementation \"com.google.android.material:material:1.13.0\" // or the project's existing version; 1.14.0 stable as of May 2026",
+        "}"
+      ],
+      "status": "stable",
+      "rules": [
+        "Do not use alpha or beta by default",
+        "Check minSdk compatibility before bumping",
+        "Do not claim features of unreleased versions"
+      ]
+    },
+    {
+      "id": "appcompat",
+      "name": "AndroidX AppCompat",
+      "keywords": [
+        "appcompat",
+        "androidx",
+        "appcompatdelegate"
+      ],
+      "summary": "Required for AppCompatActivity and AppCompatDelegate.setDefaultNightMode.",
+      "gradle": [
+        "implementation \"androidx.appcompat:appcompat:1.7.0\" // known-good; keep project version"
+      ]
+    },
+    {
+      "id": "constraintlayout",
+      "name": "ConstraintLayout",
+      "keywords": [
+        "constraintlayout",
+        "layout",
+        "barrier",
+        "flow"
+      ],
+      "summary": "Preferred for flat hierarchies. Material 1.14.0 itself builds against 2.2.1.",
+      "gradle": [
+        "implementation \"androidx.constraintlayout:constraintlayout:2.2.1\""
+      ]
+    },
+    {
+      "id": "recyclerview",
+      "name": "RecyclerView",
+      "keywords": [
+        "recyclerview",
+        "list"
+      ],
+      "summary": "Required for lists and the Material carousel.",
+      "gradle": [
+        "implementation \"androidx.recyclerview:recyclerview:1.3.2\" // known-good"
+      ]
+    },
+    {
+      "id": "activity",
+      "name": "AndroidX Activity",
+      "keywords": [
+        "activity",
+        "edge to edge",
+        "back dispatcher",
+        "result api"
+      ],
+      "summary": "Provides EdgeToEdge.enable and OnBackPressedDispatcher/ActivityResult APIs.",
+      "gradle": [
+        "implementation \"androidx.activity:activity:1.9.3\" // known-good, EdgeToEdge needs 1.8+"
+      ]
+    },
+    {
+      "id": "core",
+      "name": "AndroidX Core",
+      "keywords": [
+        "core",
+        "windowinsetscompat",
+        "viewcompat"
+      ],
+      "summary": "WindowInsetsCompat, ViewCompat. Material 1.14.0 builds against core 1.16.0.",
+      "gradle": [
+        "implementation \"androidx.core:core:1.16.0\""
+      ]
+    },
+    {
+      "id": "viewpager2",
+      "name": "ViewPager2",
+      "keywords": [
+        "viewpager2",
+        "tabs",
+        "pager"
+      ],
+      "summary": "Swipe views with TabLayout.",
+      "gradle": [
+        "implementation \"androidx.viewpager2:viewpager2:1.1.0\""
+      ]
+    },
+    {
+      "id": "preference",
+      "name": "AndroidX Preference",
+      "keywords": [
+        "preference",
+        "settings"
+      ],
+      "summary": "Settings screens.",
+      "gradle": [
+        "implementation \"androidx.preference:preference:1.2.1\""
+      ]
+    },
+    {
+      "id": "coordinatorlayout",
+      "name": "CoordinatorLayout",
+      "keywords": [
+        "coordinatorlayout",
+        "behavior",
+        "appbar"
+      ],
+      "summary": "Required by AppBarLayout scrolling behaviors, SearchView anchoring and bottom sheets.",
+      "gradle": [
+        "implementation \"androidx.coordinatorlayout:coordinatorlayout:1.2.0\""
+      ]
+    },
+    {
+      "id": "image-loading",
+      "name": "Image loading (optional)",
+      "keywords": [
+        "glide",
+        "picasso",
+        "coil",
+        "image loading",
+        "bitmap"
+      ],
+      "summary": "Add only when the project needs remote images and has none; prefer what it already uses.",
+      "gradle": [
+        "implementation \"com.github.bumptech.glide:glide:4.16.0\" // optional, Java-friendly"
+      ]
+    },
+    {
+      "id": "kotlin-compose-warning",
+      "name": "No Kotlin or Compose by default",
+      "keywords": [
+        "kotlin",
+        "compose",
+        "jetpack compose"
+      ],
+      "summary": "This skill generates Java and XML. Do not add Kotlin or Compose dependencies unless the user explicitly asks.",
+      "rules": [
+        "Respect existing Kotlin files if the project already mixes languages"
+      ]
+    }
+  ]
+}

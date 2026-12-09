@@ -1,0 +1,11 @@
+{
+  "name": "android-ui-ux-pro-max",
+  "version": "0.1.0",
+  "description": "Android native UI/UX design intelligence for Java + XML + Material Design 3.",
+  "entry": "skill/android-ui-ux-pro-max/SKILL.md",
+  "format": "agent-skill",
+  "stack": ["java", "xml", "material-design-3", "material-components-android-views"],
+  "datasets": "skill/android-ui-ux-pro-max/data",
+  "scripts": "skill/android-ui-ux-pro-max/scripts",
+  "license": "MIT"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "android-ui-ux-pro-max-cli",
+  "version": "0.1.0",
+  "description": "Installer and design tools for Android UI/UX Pro Max: a Java + XML + Material Design 3 skill for AI coding agents.",
+  "type": "module",
+  "bin": {
+    "android-uipro": "bin/android-uipro.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skill",
+    "skill.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run lint && npm test && npm run validate",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "keywords": [
+    "android",
+    "material-design",
+    "material3",
+    "java",
+    "xml",
+    "ui",
+    "ux",
+    "ai-agent",
+    "claude-code",
+    "cursor",
+    "skill",
+    "cli"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "yaml": "^2.9.1"
+  }
+}

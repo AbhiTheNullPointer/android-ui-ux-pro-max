@@ -1,0 +1,131 @@
+{
+  "domain": "typography",
+  "description": "Material 3 type scale and font pairing guidance for Views",
+  "entries": [
+    {
+      "id": "type-m3-default",
+      "name": "Material 3 default type scale",
+      "keywords": [
+        "typography",
+        "type scale",
+        "roboto",
+        "display",
+        "headline",
+        "title",
+        "body",
+        "label",
+        "sp"
+      ],
+      "summary": "Roboto-based M3 scale. Use TextAppearance.Material3.* styles via ?attr/textAppearance*; sizes in sp.",
+      "scale": [
+        "DisplayLarge 57sp/64 -0.25",
+        "DisplayMedium 45sp/52",
+        "DisplaySmall 36sp/44",
+        "HeadlineLarge 32sp/40",
+        "HeadlineMedium 28sp/36",
+        "HeadlineSmall 24sp/32",
+        "TitleLarge 22sp/28",
+        "TitleMedium 16sp/24 medium +0.15",
+        "TitleSmall 14sp/20 medium +0.1",
+        "BodyLarge 16sp/24 +0.5",
+        "BodyMedium 14sp/20 +0.25",
+        "BodySmall 12sp/16 +0.4",
+        "LabelLarge 14sp/20 medium +0.1",
+        "LabelMedium 12sp/16 medium +0.5",
+        "LabelSmall 11sp/16 medium +0.5"
+      ],
+      "usage": [
+        "Screen titles: HeadlineSmall or TitleLarge",
+        "Card titles: TitleMedium",
+        "Body copy: BodyLarge/BodyMedium",
+        "Buttons, chips, tabs: LabelLarge",
+        "Captions: BodySmall/LabelSmall"
+      ],
+      "xml": [
+        "<TextView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\"",
+        "    android:text=\"@string/title\" android:textAppearance=\"?attr/textAppearanceHeadlineSmall\" />"
+      ],
+      "rules": [
+        "Sizes in sp only; never dp or px for text",
+        "Do not set fixed heights on text containers",
+        "Test at 130% and 200% font scale",
+        "Max about 2 font families"
+      ]
+    },
+    {
+      "id": "type-brand-sans",
+      "name": "Brand sans (custom font) over M3 scale",
+      "keywords": [
+        "custom font",
+        "font resource",
+        "downloadable fonts",
+        "brand font",
+        "poppins",
+        "inter",
+        "dm sans"
+      ],
+      "summary": "Keep the M3 scale and swap the family through fontFamily in the TextAppearance theme attributes. Bundle in res/font or use downloadable fonts.",
+      "xml": [
+        "<!-- res/font/brand_sans.xml references font files or a downloadable font provider -->",
+        "<style name=\"TextAppearance.App.TitleLarge\" parent=\"TextAppearance.Material3.TitleLarge\">",
+        "    <item name=\"fontFamily\">@font/brand_sans</item>",
+        "    <item name=\"android:fontFamily\">@font/brand_sans</item>",
+        "</style>",
+        "<!-- in the theme: <item name=\"textAppearanceTitleLarge\">@style/TextAppearance.App.TitleLarge</item> -->"
+      ],
+      "rules": [
+        "Check font license before bundling",
+        "Provide weights actually used (400/500/700)",
+        "Fallback must remain readable"
+      ]
+    },
+    {
+      "id": "type-editorial",
+      "name": "Editorial pairing (serif display + sans body)",
+      "keywords": [
+        "editorial",
+        "serif",
+        "magazine",
+        "reading",
+        "news",
+        "long form"
+      ],
+      "summary": "Serif for Display/Headline, sans for Body/Label. Generous line height (BodyLarge 16sp/24 or more) for reading.",
+      "rules": [
+        "Use for reading-first apps",
+        "Keep line length 40-75 characters on tablets with max-width containers"
+      ]
+    },
+    {
+      "id": "type-mono-accent",
+      "name": "Sans + monospace accent (developer tools)",
+      "keywords": [
+        "monospace",
+        "code",
+        "developer",
+        "terminal",
+        "jetbrains mono"
+      ],
+      "summary": "Sans for UI, monospace for code, logs and identifiers; set android:typeface/fontFamily on code views only.",
+      "rules": [
+        "Do not use mono for body copy",
+        "Allow horizontal scroll for code instead of shrinking text"
+      ]
+    },
+    {
+      "id": "type-emphasized",
+      "name": "Emphasized type scale (Material 3 Expressive)",
+      "keywords": [
+        "expressive",
+        "emphasized",
+        "bold",
+        "material you"
+      ],
+      "summary": "Material Components 1.14.0 adds an emphasized typescale for headlines and key labels. Verify the style names in the library version your project uses before relying on them.",
+      "rules": [
+        "Use sparingly for hierarchy peaks",
+        "Confirm availability in the project Material version"
+      ]
+    }
+  ]
+}

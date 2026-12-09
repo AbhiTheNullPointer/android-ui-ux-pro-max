@@ -1,0 +1,1745 @@
+{
+  "domain": "components",
+  "description": "Material 3 Views components with XML, Java, accessibility, states and mistakes",
+  "entries": [
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "top-app-bar",
+      "name": "Material Toolbar / Top App Bar",
+      "keywords": [
+        "toolbar",
+        "appbar",
+        "action bar",
+        "collapsing",
+        "large top app bar",
+        "header"
+      ],
+      "summary": "MaterialToolbar inside AppBarLayout gives center/small/medium/large top app bars with lift-on-scroll.",
+      "useWhen": [
+        "Screen title, navigation icon and 1-3 actions",
+        "Scrolling content that should lift or collapse the bar"
+      ],
+      "hierarchy": "Title (TitleLarge) > navigation icon > at most 3 action icons; overflow for the rest.",
+      "xml": [
+        "<com.google.android.material.appbar.AppBarLayout",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    style=\"@style/Widget.Material3.AppBarLayout\">",
+        "",
+        "    <com.google.android.material.appbar.MaterialToolbar",
+        "        android:id=\"@+id/toolbar\"",
+        "        android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"?attr/actionBarSize\"",
+        "        app:title=\"@string/screen_title\"",
+        "        app:navigationIcon=\"@drawable/ic_arrow_back\"",
+        "        app:menu=\"@menu/menu_main\" />",
+        "</com.google.android.material.appbar.AppBarLayout>"
+      ],
+      "java": [
+        "MaterialToolbar toolbar = findViewById(R.id.toolbar);",
+        "toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());",
+        "toolbar.setOnMenuItemClickListener(item -> {",
+        "    if (item.getItemId() == R.id.action_search) { openSearch(); return true; }",
+        "    return false;",
+        "});"
+      ],
+      "theme": "Theme.Material3.* (default AppBarLayout and Toolbar styles). Use a NoActionBar theme when using MaterialToolbar as the bar.",
+      "a11y": [
+        "Navigation icon needs a contentDescription (app:navigationContentDescription)",
+        "Keep titles short so they survive 200% font scale (ellipsize or use CollapsingToolbarLayout)"
+      ],
+      "states": [
+        "default",
+        "lifted (scrolled)",
+        "collapsed (CollapsingToolbarLayout)"
+      ],
+      "mistakes": [
+        "Using ActionBar and Toolbar together",
+        "Hardcoding toolbar color instead of theme surface",
+        "More than 3 visible actions"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "bottom-navigation",
+      "name": "Bottom Navigation",
+      "keywords": [
+        "navigation bar",
+        "tabs bottom",
+        "bottomnavigationview",
+        "primary navigation"
+      ],
+      "summary": "BottomNavigationView for 3-5 top-level destinations on compact screens.",
+      "useWhen": [
+        "3-5 equally important top-level destinations",
+        "Phone portrait layouts"
+      ],
+      "hierarchy": "Icon + short label; active indicator pill shows the selected destination.",
+      "xml": [
+        "<com.google.android.material.bottomnavigation.BottomNavigationView",
+        "    android:id=\"@+id/bottom_nav\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    app:menu=\"@menu/bottom_nav_menu\"",
+        "    app:labelVisibilityMode=\"labeled\" />"
+      ],
+      "java": [
+        "BottomNavigationView nav = findViewById(R.id.bottom_nav);",
+        "nav.setOnItemSelectedListener(item -> {",
+        "    int id = item.getItemId();",
+        "    if (id == R.id.nav_home) { showFragment(new HomeFragment()); return true; }",
+        "    if (id == R.id.nav_library) { showFragment(new LibraryFragment()); return true; }",
+        "    return false;",
+        "});",
+        "nav.setOnItemReselectedListener(item -> scrollCurrentScreenToTop());",
+        "BadgeDrawable badge = nav.getOrCreateBadge(R.id.nav_inbox);",
+        "badge.setNumber(3);"
+      ],
+      "theme": "Material3 theme; indicator and colors come from colorSecondaryContainer / colorOnSecondaryContainer.",
+      "a11y": [
+        "Each menu item needs a title (becomes the label and TalkBack text)",
+        "Do not rely on color alone to show selection"
+      ],
+      "states": [
+        "selected",
+        "unselected",
+        "badge shown",
+        "pressed/focused"
+      ],
+      "mistakes": [
+        "More than 5 items",
+        "Switching tabs by recreating the Activity",
+        "Hiding labels on all items"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "navigation-drawer",
+      "name": "Navigation Drawer",
+      "keywords": [
+        "drawer",
+        "hamburger",
+        "navigationview",
+        "side menu"
+      ],
+      "summary": "DrawerLayout + NavigationView for 5+ destinations or secondary navigation; modal on phones, permanent on large screens.",
+      "useWhen": [
+        "More than 5 destinations",
+        "Large screens where a permanent drawer fits"
+      ],
+      "hierarchy": "Header (optional) > primary destinations > divider > secondary destinations.",
+      "xml": [
+        "<androidx.drawerlayout.widget.DrawerLayout",
+        "    android:id=\"@+id/drawer_layout\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"match_parent\">",
+        "",
+        "    <!-- main content -->",
+        "    <FrameLayout android:id=\"@+id/content\" android:layout_width=\"match_parent\" android:layout_height=\"match_parent\" />",
+        "",
+        "    <com.google.android.material.navigation.NavigationView",
+        "        android:id=\"@+id/nav_view\"",
+        "        android:layout_width=\"wrap_content\"",
+        "        android:layout_height=\"match_parent\"",
+        "        android:layout_gravity=\"start\"",
+        "        app:headerLayout=\"@layout/nav_header\"",
+        "        app:menu=\"@menu/drawer_menu\" />",
+        "</androidx.drawerlayout.widget.DrawerLayout>"
+      ],
+      "java": [
+        "NavigationView navView = findViewById(R.id.nav_view);",
+        "navView.setNavigationItemSelectedListener(item -> {",
+        "    handleDestination(item.getItemId());",
+        "    drawerLayout.closeDrawers();",
+        "    return true;",
+        "});"
+      ],
+      "theme": "Theme.Material3.*; ?attr/colorSurfaceContainerLow background by default.",
+      "a11y": [
+        "Menu button needs contentDescription",
+        "Back press closes the drawer first"
+      ],
+      "states": [
+        "open",
+        "closed",
+        "item checked"
+      ],
+      "mistakes": [
+        "Drawer plus bottom navigation duplicating destinations",
+        "Not closing the drawer after selection"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "navigation-rail",
+      "name": "Navigation Rail",
+      "keywords": [
+        "rail",
+        "tablet navigation",
+        "foldable",
+        "large screen",
+        "landscape"
+      ],
+      "summary": "NavigationRailView for 3-7 destinations on medium/expanded widths (tablets, foldables, landscape).",
+      "useWhen": [
+        "Window width >= 600dp",
+        "Replace bottom navigation on large screens"
+      ],
+      "hierarchy": "Optional FAB/menu at top, destinations stacked vertically.",
+      "xml": [
+        "<com.google.android.material.navigationrail.NavigationRailView",
+        "    android:id=\"@+id/navigation_rail\"",
+        "    android:layout_width=\"wrap_content\"",
+        "    android:layout_height=\"match_parent\"",
+        "    app:menu=\"@menu/bottom_nav_menu\"",
+        "    app:labelVisibilityMode=\"labeled\" />"
+      ],
+      "java": [
+        "NavigationRailView rail = findViewById(R.id.navigation_rail);",
+        "rail.setOnItemSelectedListener(item -> navigateTo(item.getItemId()));"
+      ],
+      "theme": "Material3 theme. Provide it from res/layout-w600dp/ and keep BottomNavigationView in res/layout/.",
+      "a11y": [
+        "Same menu resource as bottom navigation keeps TalkBack labels consistent"
+      ],
+      "states": [
+        "selected",
+        "unselected",
+        "expanded (1.14 expressive)"
+      ],
+      "mistakes": [
+        "Showing both rail and bottom nav",
+        "Using only density qualifiers instead of width qualifiers"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "cards",
+      "name": "Material Cards (Elevated, Filled, Outlined)",
+      "keywords": [
+        "card",
+        "materialcardview",
+        "elevated card",
+        "filled card",
+        "outlined card",
+        "container"
+      ],
+      "summary": "MaterialCardView with Widget.Material3.CardView.Elevated / Filled / Outlined groups related content.",
+      "useWhen": [
+        "Grouping related content that is a single unit",
+        "Tappable or selectable items in grids and lists"
+      ],
+      "hierarchy": "Media > headline > supporting text > actions. One primary action per card.",
+      "xml": [
+        "<com.google.android.material.card.MaterialCardView",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:clickable=\"true\"",
+        "    android:focusable=\"true\"",
+        "    style=\"@style/Widget.Material3.CardView.Outlined\">",
+        "",
+        "    <LinearLayout",
+        "        android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"wrap_content\"",
+        "        android:orientation=\"vertical\"",
+        "        android:padding=\"16dp\">",
+        "        <TextView",
+        "            android:layout_width=\"match_parent\"",
+        "            android:layout_height=\"wrap_content\"",
+        "            android:text=\"@string/card_title\"",
+        "            android:textAppearance=\"?attr/textAppearanceTitleMedium\" />",
+        "    </LinearLayout>",
+        "</com.google.android.material.card.MaterialCardView>"
+      ],
+      "java": [
+        "card.setOnClickListener(v -> openDetails(item));",
+        "card.setCheckable(true);",
+        "card.setOnLongClickListener(v -> { card.setChecked(!card.isChecked()); return true; });"
+      ],
+      "theme": "Variants: .Elevated (surfaceContainerLow + shadow), .Filled (surfaceContainerHighest), .Outlined (outline stroke). Default corner is medium (12dp).",
+      "a11y": [
+        "Clickable cards need focusable=true and a meaningful combined content description",
+        "Checked state must not rely on tint alone (check icon is built in)"
+      ],
+      "states": [
+        "enabled",
+        "pressed",
+        "checked",
+        "dragged",
+        "disabled"
+      ],
+      "mistakes": [
+        "Nesting cards in cards",
+        "Wrapping every list row in a card",
+        "Setting cardBackgroundColor to a hardcoded hex"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "buttons",
+      "name": "Material Buttons",
+      "keywords": [
+        "button",
+        "materialbutton",
+        "filled button",
+        "tonal button",
+        "outlined button",
+        "text button",
+        "icon button",
+        "cta"
+      ],
+      "summary": "MaterialButton with style variants: filled (default), tonal, elevated, outlined, text, plus icon buttons.",
+      "useWhen": [
+        "Filled for the single primary action per screen",
+        "Tonal/outlined for secondary",
+        "Text for low emphasis and dialogs"
+      ],
+      "hierarchy": "Filled > Tonal > Outlined > Text. One filled button per screen section.",
+      "xml": [
+        "<com.google.android.material.button.MaterialButton",
+        "    android:id=\"@+id/btn_continue\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:text=\"@string/action_continue\"",
+        "    app:icon=\"@drawable/ic_arrow_forward\"",
+        "    app:iconGravity=\"textEnd\" />",
+        "",
+        "<com.google.android.material.button.MaterialButton",
+        "    android:layout_width=\"wrap_content\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:text=\"@string/action_cancel\"",
+        "    style=\"@style/Widget.Material3.Button.TextButton\" />",
+        "",
+        "<!-- Tonal: Widget.Material3.Button.TonalButton, Outlined: Widget.Material3.Button.OutlinedButton,",
+        "     Elevated: Widget.Material3.Button.ElevatedButton -->"
+      ],
+      "java": [
+        "button.setOnClickListener(v -> submit());",
+        "button.setEnabled(form.isValid());",
+        "// Loading state: disable and swap the label",
+        "button.setEnabled(false);",
+        "button.setText(R.string.saving);"
+      ],
+      "theme": "Material3 theme (default Button style is the filled M3 button, full-round shape).",
+      "a11y": [
+        "Minimum 48dp touch target (library applies it via minTouchTargetSize)",
+        "Verb-first labels (\"Save changes\"), not \"OK\""
+      ],
+      "states": [
+        "enabled",
+        "pressed",
+        "focused",
+        "disabled",
+        "loading (custom)"
+      ],
+      "mistakes": [
+        "Several filled buttons competing",
+        "Fixed 36dp height that shrinks the touch target",
+        "Using setBackgroundColor (removes shape/ripple); use backgroundTint or theme"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "fab",
+      "name": "Floating Action Button",
+      "keywords": [
+        "fab",
+        "floating action button",
+        "primary action",
+        "compose button"
+      ],
+      "summary": "FloatingActionButton for the single most important screen action; sizes small, regular, large.",
+      "useWhen": [
+        "One dominant action such as create/compose",
+        "Lists and dashboards"
+      ],
+      "hierarchy": "Highest emphasis element on the screen; one per screen.",
+      "xml": [
+        "<com.google.android.material.floatingactionbutton.FloatingActionButton",
+        "    android:id=\"@+id/fab_add\"",
+        "    android:layout_width=\"wrap_content\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:layout_gravity=\"bottom|end\"",
+        "    android:layout_margin=\"16dp\"",
+        "    android:contentDescription=\"@string/action_add\"",
+        "    app:srcCompat=\"@drawable/ic_add\"",
+        "    style=\"@style/Widget.Material3.FloatingActionButton.Primary\" />"
+      ],
+      "java": [
+        "fab.setOnClickListener(v -> startActivity(new Intent(this, EditActivity.class)));",
+        "recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {",
+        "    @Override public void onScrolled(RecyclerView rv, int dx, int dy) {",
+        "        if (dy > 0) fab.hide(); else fab.show();",
+        "    }",
+        "});"
+      ],
+      "theme": "Styles: .Primary, .Secondary, .Tertiary, .Surface; Large and Small variants exist. Default corner is large (16dp).",
+      "a11y": [
+        "contentDescription is mandatory (icon only)",
+        "Do not cover content: add bottom padding to scrolling lists"
+      ],
+      "states": [
+        "enabled",
+        "pressed",
+        "hidden on scroll"
+      ],
+      "mistakes": [
+        "Several FABs",
+        "FAB for a destructive action",
+        "Missing contentDescription"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "extended-fab",
+      "name": "Extended Floating Action Button",
+      "keywords": [
+        "extended fab",
+        "extendedfloatingactionbutton",
+        "labeled fab",
+        "shrink extend"
+      ],
+      "summary": "ExtendedFloatingActionButton adds a text label; shrink on scroll to save space.",
+      "useWhen": [
+        "Action needs a label for clarity",
+        "Primary action on content-heavy screens"
+      ],
+      "hierarchy": "Icon + label; collapses to icon only.",
+      "xml": [
+        "<com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton",
+        "    android:id=\"@+id/fab_compose\"",
+        "    android:layout_width=\"wrap_content\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:layout_gravity=\"bottom|end\"",
+        "    android:layout_margin=\"16dp\"",
+        "    android:text=\"@string/compose\"",
+        "    app:icon=\"@drawable/ic_edit\"",
+        "    style=\"@style/Widget.Material3.ExtendedFloatingActionButton.Icon.Primary\" />"
+      ],
+      "java": [
+        "extendedFab.shrink();   // icon only",
+        "extendedFab.extend();   // icon + text",
+        "nestedScroll.setOnScrollChangeListener((NestedScrollView v, int x, int y, int ox, int oy) -> {",
+        "    if (y > oy) extendedFab.shrink(); else extendedFab.extend();",
+        "});"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Label is the accessible name; keep it a short verb phrase"
+      ],
+      "states": [
+        "extended",
+        "shrunk"
+      ],
+      "mistakes": [
+        "Long labels",
+        "Leaving it extended over list content"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "text-input",
+      "name": "TextInputLayout + TextInputEditText",
+      "keywords": [
+        "text field",
+        "textinputlayout",
+        "edittext",
+        "form",
+        "input",
+        "outlined text field",
+        "filled text field",
+        "password",
+        "validation"
+      ],
+      "summary": "TextInputLayout (outlined or filled) wraps TextInputEditText with label, helper text, error, counter and end icons.",
+      "useWhen": [
+        "Any form input",
+        "Search-less text entry, password, OTP, email"
+      ],
+      "hierarchy": "Label/hint > input > helper or error text > counter.",
+      "xml": [
+        "<com.google.android.material.textfield.TextInputLayout",
+        "    android:id=\"@+id/email_layout\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:hint=\"@string/email\"",
+        "    app:helperText=\"@string/email_helper\"",
+        "    app:startIconDrawable=\"@drawable/ic_mail\"",
+        "    style=\"@style/Widget.Material3.TextInputLayout.OutlinedBox\">",
+        "",
+        "    <com.google.android.material.textfield.TextInputEditText",
+        "        android:id=\"@+id/email_input\"",
+        "        android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"wrap_content\"",
+        "        android:inputType=\"textEmailAddress\"",
+        "        android:autofillHints=\"emailAddress\"",
+        "        android:imeOptions=\"actionNext\" />",
+        "</com.google.android.material.textfield.TextInputLayout>",
+        "",
+        "<!-- Password: app:endIconMode=\"password_toggle\" on the layout, android:inputType=\"textPassword\" -->"
+      ],
+      "java": [
+        "String email = String.valueOf(emailInput.getText()).trim();",
+        "if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {",
+        "    emailLayout.setError(getString(R.string.error_invalid_email));",
+        "} else {",
+        "    emailLayout.setError(null);",
+        "}"
+      ],
+      "theme": "Styles: Widget.Material3.TextInputLayout.OutlinedBox / .FilledBox (+ .Dense).",
+      "a11y": [
+        "Always set android:hint on TextInputLayout (it is the label)",
+        "Error text is announced by TalkBack; make it specific",
+        "Set autofillHints and inputType"
+      ],
+      "states": [
+        "enabled",
+        "focused",
+        "filled",
+        "error",
+        "disabled"
+      ],
+      "mistakes": [
+        "Setting hint on the EditText instead of the layout",
+        "Placeholder-only labels",
+        "Clearing errors never",
+        "Plain EditText inside TextInputLayout"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "search",
+      "name": "Material Search Bar + Search View",
+      "keywords": [
+        "searchbar",
+        "searchview",
+        "search",
+        "suggestions",
+        "find"
+      ],
+      "summary": "SearchBar plus SearchView provides an expanding full-screen search with suggestions.",
+      "useWhen": [
+        "Content discovery is a primary task",
+        "Searching across lots of items"
+      ],
+      "hierarchy": "Search bar (resting) > expanded view > suggestions > results.",
+      "xml": [
+        "<androidx.coordinatorlayout.widget.CoordinatorLayout",
+        "    android:layout_width=\"match_parent\" android:layout_height=\"match_parent\">",
+        "",
+        "    <com.google.android.material.appbar.AppBarLayout",
+        "        android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\"",
+        "        android:fitsSystemWindows=\"true\">",
+        "        <com.google.android.material.search.SearchBar",
+        "            android:id=\"@+id/search_bar\"",
+        "            android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\"",
+        "            android:hint=\"@string/search_hint\" />",
+        "    </com.google.android.material.appbar.AppBarLayout>",
+        "",
+        "    <com.google.android.material.search.SearchView",
+        "        android:id=\"@+id/search_view\"",
+        "        android:layout_width=\"match_parent\" android:layout_height=\"match_parent\"",
+        "        android:hint=\"@string/search_hint\"",
+        "        app:layout_anchor=\"@id/search_bar\">",
+        "        <!-- suggestions / results RecyclerView -->",
+        "    </com.google.android.material.search.SearchView>",
+        "</androidx.coordinatorlayout.widget.CoordinatorLayout>"
+      ],
+      "java": [
+        "searchView.setupWithSearchBar(searchBar);",
+        "searchView.getEditText().setOnEditorActionListener((v, actionId, event) -> {",
+        "    performSearch(searchView.getText().toString());",
+        "    return false;",
+        "});"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Provide a hint; announce result count after search"
+      ],
+      "states": [
+        "resting",
+        "expanded",
+        "loading",
+        "no results"
+      ],
+      "mistakes": [
+        "Searching on every keystroke without debounce",
+        "Using SearchView (androidx.appcompat) when the Material one is intended"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "chips",
+      "name": "Chips (Assist, Filter, Choice, Input, Suggestion)",
+      "keywords": [
+        "chip",
+        "chipgroup",
+        "filter chip",
+        "choice chip",
+        "assist chip",
+        "input chip",
+        "tags"
+      ],
+      "summary": "Chip variants for filters, single choice, assistive shortcuts and entered tokens, grouped by ChipGroup.",
+      "useWhen": [
+        "Filter chips: multi-select filtering",
+        "Choice: single selection (filter chip in a singleSelection ChipGroup)",
+        "Assist: contextual actions",
+        "Input: user-entered tokens"
+      ],
+      "hierarchy": "Compact, horizontally scrolling rows under the title or search.",
+      "xml": [
+        "<com.google.android.material.chip.ChipGroup",
+        "    android:id=\"@+id/filter_group\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    app:singleSelection=\"false\">",
+        "",
+        "    <com.google.android.material.chip.Chip",
+        "        android:id=\"@+id/chip_free\"",
+        "        android:layout_width=\"wrap_content\"",
+        "        android:layout_height=\"wrap_content\"",
+        "        android:text=\"@string/filter_free\"",
+        "        android:checkable=\"true\"",
+        "        style=\"@style/Widget.Material3.Chip.Filter\" />",
+        "</com.google.android.material.chip.ChipGroup>",
+        "",
+        "<!-- Assist: Widget.Material3.Chip.Assist, Input: Widget.Material3.Chip.Input (app:closeIconVisible=\"true\"),",
+        "     Suggestion: Widget.Material3.Chip.Suggestion -->"
+      ],
+      "java": [
+        "chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> applyFilters(checkedIds));",
+        "// Input chip removal",
+        "chip.setOnCloseIconClickListener(v -> chipGroup.removeView(chip));"
+      ],
+      "theme": "Material3 theme (small, 8dp corner).",
+      "a11y": [
+        "Selection must be exposed to TalkBack (checkable chips do this)",
+        "Close icon needs closeIconContentDescription"
+      ],
+      "states": [
+        "unselected",
+        "selected",
+        "disabled",
+        "with close icon"
+      ],
+      "mistakes": [
+        "Using chips as primary buttons",
+        "Setting singleSelection without selectionRequired when one must stay chosen",
+        "Using deprecated setOnCheckedChangeListener on ChipGroup"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "dialogs",
+      "name": "Material Dialogs",
+      "keywords": [
+        "dialog",
+        "alert",
+        "materialalertdialogbuilder",
+        "confirm",
+        "modal",
+        "single choice"
+      ],
+      "summary": "MaterialAlertDialogBuilder for confirmations, simple choices and short forms.",
+      "useWhen": [
+        "Critical decisions or confirmations",
+        "Short lists of choices"
+      ],
+      "hierarchy": "Title > supporting text > text-button actions (confirm on the right).",
+      "xml": [
+        "<!-- Theme: materialAlertDialogTheme is already set by Theme.Material3.*; override via",
+        "     <item name=\"materialAlertDialogTheme\">@style/ThemeOverlay.App.MaterialAlertDialog</item> -->"
+      ],
+      "java": [
+        "new MaterialAlertDialogBuilder(this)",
+        "    .setTitle(R.string.delete_title)",
+        "    .setMessage(R.string.delete_message)",
+        "    .setNegativeButton(R.string.cancel, null)",
+        "    .setPositiveButton(R.string.delete, (dialog, which) -> deleteItem())",
+        "    .show();"
+      ],
+      "theme": "Dialog shape is extra large (28dp).",
+      "a11y": [
+        "Focus moves to the dialog; title announces",
+        "Specific verbs on buttons"
+      ],
+      "states": [
+        "shown",
+        "dismissed",
+        "button pressed"
+      ],
+      "mistakes": [
+        "Dialogs for non-critical info (use Snackbar)",
+        "Generic OK/Cancel",
+        "Using AlertDialog.Builder from AppCompat directly"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "bottom-sheet",
+      "name": "Bottom Sheets (Standard and Modal)",
+      "keywords": [
+        "bottom sheet",
+        "modal bottom sheet",
+        "bottomsheetbehavior",
+        "bottomsheetdialogfragment",
+        "drag handle",
+        "sheet"
+      ],
+      "summary": "BottomSheetBehavior for standard sheets and BottomSheetDialogFragment for modal sheets.",
+      "useWhen": [
+        "Secondary content or actions anchored to the bottom",
+        "Share/menus/filters"
+      ],
+      "hierarchy": "Drag handle > title > content > actions.",
+      "xml": [
+        "<FrameLayout",
+        "    android:id=\"@+id/bottom_sheet\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    app:layout_behavior=\"com.google.android.material.bottomsheet.BottomSheetBehavior\"",
+        "    app:behavior_hideable=\"true\"",
+        "    app:behavior_peekHeight=\"96dp\"",
+        "    style=\"@style/Widget.Material3.BottomSheet\">",
+        "",
+        "    <com.google.android.material.bottomsheet.BottomSheetDragHandleView",
+        "        android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"wrap_content\" />",
+        "</FrameLayout>"
+      ],
+      "java": [
+        "BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(findViewById(R.id.bottom_sheet));",
+        "behavior.setState(BottomSheetBehavior.STATE_COLLAPSED);",
+        "behavior.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {",
+        "    @Override public void onStateChanged(View sheet, int newState) { }",
+        "    @Override public void onSlide(View sheet, float slideOffset) { }",
+        "});",
+        "// Modal: public class FilterSheet extends BottomSheetDialogFragment { ... }",
+        "// new FilterSheet().show(getSupportFragmentManager(), \"filters\");"
+      ],
+      "theme": "bottomSheetDialogTheme in the app theme for modal sheets. Top corners extra large (28dp).",
+      "a11y": [
+        "Drag handle exposes expand/collapse actions to TalkBack",
+        "Provide a visible close/Done for non-gesture users"
+      ],
+      "states": [
+        "hidden",
+        "collapsed",
+        "half expanded",
+        "expanded",
+        "dragging"
+      ],
+      "mistakes": [
+        "Nested scrolling without behavior_draggableOnNestedScroll awareness",
+        "Modal sheet for primary navigation"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "date-picker",
+      "name": "Date Picker",
+      "keywords": [
+        "date picker",
+        "materialdatepicker",
+        "calendar",
+        "date range",
+        "schedule"
+      ],
+      "summary": "MaterialDatePicker single date or range, with calendar constraints.",
+      "useWhen": [
+        "Pick a date or a range"
+      ],
+      "hierarchy": "Header > calendar/input > actions.",
+      "xml": [
+        "<!-- No XML required. Optional theme overlay: materialCalendarTheme / materialCalendarStyle -->"
+      ],
+      "java": [
+        "CalendarConstraints constraints = new CalendarConstraints.Builder()",
+        "    .setValidator(DateValidatorPointForward.now()).build();",
+        "MaterialDatePicker<Long> picker = MaterialDatePicker.Builder.datePicker()",
+        "    .setTitleText(R.string.select_date)",
+        "    .setSelection(MaterialDatePicker.todayInUtcMilliseconds())",
+        "    .setCalendarConstraints(constraints)",
+        "    .build();",
+        "picker.addOnPositiveButtonClickListener(selection -> onDatePicked(selection)); // UTC millis",
+        "picker.show(getSupportFragmentManager(), \"date_picker\");"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Offer the text-input mode (default toggle) for keyboard users"
+      ],
+      "states": [
+        "calendar mode",
+        "input mode"
+      ],
+      "mistakes": [
+        "Treating the returned UTC millis as local time",
+        "Showing the picker from a stale FragmentManager"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "time-picker",
+      "name": "Time Picker",
+      "keywords": [
+        "time picker",
+        "materialtimepicker",
+        "clock",
+        "alarm"
+      ],
+      "summary": "MaterialTimePicker in clock or keyboard input mode, 12h or 24h.",
+      "useWhen": [
+        "Pick a time of day"
+      ],
+      "hierarchy": "Clock dial or fields > AM/PM > actions.",
+      "xml": [
+        "<!-- No XML required. -->"
+      ],
+      "java": [
+        "MaterialTimePicker picker = new MaterialTimePicker.Builder()",
+        "    .setTimeFormat(DateFormat.is24HourFormat(this) ? TimeFormat.CLOCK_24H : TimeFormat.CLOCK_12H)",
+        "    .setHour(9).setMinute(0)",
+        "    .setTitleText(R.string.select_time)",
+        "    .build();",
+        "picker.addOnPositiveButtonClickListener(v -> onTimePicked(picker.getHour(), picker.getMinute()));",
+        "picker.show(getSupportFragmentManager(), \"time_picker\");"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Respect the system 12/24h setting"
+      ],
+      "states": [
+        "clock",
+        "keyboard"
+      ],
+      "mistakes": [
+        "Hardcoding 12h format",
+        "Not restoring state after rotation"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "progress",
+      "name": "Progress Indicators",
+      "keywords": [
+        "progress",
+        "loading",
+        "spinner",
+        "linearprogressindicator",
+        "circularprogressindicator",
+        "indeterminate"
+      ],
+      "summary": "LinearProgressIndicator and CircularProgressIndicator, determinate or indeterminate.",
+      "useWhen": [
+        "Known progress: determinate",
+        "Unknown wait: indeterminate"
+      ],
+      "hierarchy": "Place where the content will appear.",
+      "xml": [
+        "<com.google.android.material.progressindicator.LinearProgressIndicator",
+        "    android:id=\"@+id/progress\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:indeterminate=\"true\"",
+        "    app:showDelay=\"200\"",
+        "    app:minHideDelay=\"500\" />"
+      ],
+      "java": [
+        "progress.setIndeterminate(false);",
+        "progress.setProgressCompat(percent, true); // animated",
+        "progress.hide();"
+      ],
+      "theme": "colorPrimary / trackColor. Attributes: trackThickness, trackCornerRadius, indicatorSize (circular).",
+      "a11y": [
+        "Announce start and completion of long operations; progress is exposed as a range"
+      ],
+      "states": [
+        "indeterminate",
+        "determinate",
+        "hidden"
+      ],
+      "mistakes": [
+        "Indeterminate spinner for long tasks with known progress",
+        "Blocking the whole UI for a short load"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "slider",
+      "name": "Sliders",
+      "keywords": [
+        "slider",
+        "range slider",
+        "seek",
+        "volume",
+        "price range"
+      ],
+      "summary": "Slider and RangeSlider for choosing values in a continuous or stepped range.",
+      "useWhen": [
+        "Adjusting a value where precision is not critical"
+      ],
+      "hierarchy": "Label > track > value label.",
+      "xml": [
+        "<com.google.android.material.slider.Slider",
+        "    android:id=\"@+id/slider\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:valueFrom=\"0.0\"",
+        "    android:valueTo=\"100.0\"",
+        "    android:stepSize=\"5.0\"",
+        "    android:value=\"50.0\" />"
+      ],
+      "java": [
+        "slider.addOnChangeListener((s, value, fromUser) -> { if (fromUser) onValue(value); });",
+        "slider.setLabelFormatter(value -> String.format(Locale.getDefault(), \"%.0f%%\", value));"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Set contentDescription or labelFor; TalkBack adjusts by step size"
+      ],
+      "states": [
+        "enabled",
+        "dragging",
+        "disabled"
+      ],
+      "mistakes": [
+        "stepSize that does not divide the range (throws)",
+        "No value label"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.8.0",
+      "id": "switch",
+      "name": "Switches",
+      "keywords": [
+        "switch",
+        "materialswitch",
+        "toggle",
+        "settings"
+      ],
+      "summary": "MaterialSwitch for immediate on/off settings.",
+      "useWhen": [
+        "Settings that apply instantly"
+      ],
+      "hierarchy": "Label left, switch right.",
+      "xml": [
+        "<com.google.android.material.materialswitch.MaterialSwitch",
+        "    android:id=\"@+id/switch_notifications\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:minHeight=\"48dp\"",
+        "    android:text=\"@string/notifications\" />"
+      ],
+      "java": [
+        "materialSwitch.setOnCheckedChangeListener((button, isChecked) -> prefs.edit().putBoolean(\"notify\", isChecked).apply());"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Text is the label; state is announced as on/off"
+      ],
+      "states": [
+        "on",
+        "off",
+        "disabled"
+      ],
+      "mistakes": [
+        "Switch that needs a Save button",
+        "Legacy SwitchCompat"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.8.0",
+      "id": "checkbox-radio",
+      "name": "Checkboxes and Radio Buttons",
+      "keywords": [
+        "checkbox",
+        "radio",
+        "materialcheckbox",
+        "materialradiobutton",
+        "tri-state",
+        "indeterminate"
+      ],
+      "summary": "MaterialCheckBox (supports indeterminate) and MaterialRadioButton for selection in forms and lists.",
+      "useWhen": [
+        "Checkbox: multi-select or agree",
+        "Radio: exactly one of a small set"
+      ],
+      "hierarchy": "Label right of control.",
+      "xml": [
+        "<com.google.android.material.checkbox.MaterialCheckBox",
+        "    android:id=\"@+id/cb_terms\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\"",
+        "    android:text=\"@string/accept_terms\" />",
+        "",
+        "<RadioGroup android:id=\"@+id/rg_plan\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\">",
+        "    <com.google.android.material.radiobutton.MaterialRadioButton",
+        "        android:id=\"@+id/rb_monthly\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\"",
+        "        android:text=\"@string/plan_monthly\" android:checked=\"true\" />",
+        "</RadioGroup>"
+      ],
+      "java": [
+        "checkBox.setCheckedState(MaterialCheckBox.STATE_INDETERMINATE);",
+        "radioGroup.setOnCheckedChangeListener((group, checkedId) -> onPlan(checkedId));"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Make the whole row clickable, min 48dp"
+      ],
+      "states": [
+        "checked",
+        "unchecked",
+        "indeterminate",
+        "disabled"
+      ],
+      "mistakes": [
+        "Radio buttons for more than ~5 options",
+        "Checkbox that triggers navigation"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "segmented-buttons",
+      "name": "Segmented Buttons",
+      "keywords": [
+        "segmented",
+        "toggle group",
+        "materialbuttontogglegroup",
+        "view switcher"
+      ],
+      "summary": "MaterialButtonToggleGroup of outlined buttons for 2-5 mutually exclusive or multi-select options.",
+      "useWhen": [
+        "Switching view mode (list/grid), range selection"
+      ],
+      "hierarchy": "Equal-width segments.",
+      "xml": [
+        "<com.google.android.material.button.MaterialButtonToggleGroup",
+        "    android:id=\"@+id/view_mode\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    app:singleSelection=\"true\"",
+        "    app:selectionRequired=\"true\">",
+        "    <com.google.android.material.button.MaterialButton",
+        "        android:id=\"@+id/btn_list\" style=\"?attr/materialButtonOutlinedStyle\"",
+        "        android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:layout_weight=\"1\"",
+        "        android:text=\"@string/list\" />",
+        "    <com.google.android.material.button.MaterialButton",
+        "        android:id=\"@+id/btn_grid\" style=\"?attr/materialButtonOutlinedStyle\"",
+        "        android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:layout_weight=\"1\"",
+        "        android:text=\"@string/grid\" />",
+        "</com.google.android.material.button.MaterialButtonToggleGroup>"
+      ],
+      "java": [
+        "viewMode.addOnButtonCheckedListener((group, checkedId, isChecked) -> {",
+        "    if (isChecked) showMode(checkedId == R.id.btn_grid);",
+        "});"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Each segment needs text or contentDescription"
+      ],
+      "states": [
+        "checked",
+        "unchecked"
+      ],
+      "mistakes": [
+        "More than 5 segments",
+        "Using it for navigation between screens"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "badges",
+      "name": "Badges",
+      "keywords": [
+        "badge",
+        "badgedrawable",
+        "notification count",
+        "unread"
+      ],
+      "summary": "BadgeDrawable shows counts or dots on navigation items and icons.",
+      "useWhen": [
+        "Unread counts, new content indicators"
+      ],
+      "hierarchy": "Small dot or number overlay.",
+      "xml": [
+        "<!-- Badges attach in Java to a BottomNavigationView item, NavigationRailView item or via BadgeUtils. -->"
+      ],
+      "java": [
+        "BadgeDrawable badge = bottomNav.getOrCreateBadge(R.id.nav_inbox);",
+        "badge.setVisible(unread > 0);",
+        "badge.setNumber(unread);",
+        "badge.setMaxCharacterCount(3);",
+        "// bottomNav.removeBadge(R.id.nav_inbox);"
+      ],
+      "theme": "badgeStyle / colorError defaults.",
+      "a11y": [
+        "Badge content is announced with the item; use setContentDescriptionQuantityStringsResource for counts"
+      ],
+      "states": [
+        "dot",
+        "numbered",
+        "hidden"
+      ],
+      "mistakes": [
+        "Badge for static info",
+        "Badges on non-navigation items without BadgeUtils opt-in"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "snackbar",
+      "name": "Snackbars",
+      "keywords": [
+        "snackbar",
+        "toast",
+        "undo",
+        "feedback message"
+      ],
+      "summary": "Snackbar gives brief, non-blocking feedback with at most one action.",
+      "useWhen": [
+        "Confirm a completed action, offer Undo"
+      ],
+      "hierarchy": "Message + one text action.",
+      "xml": [
+        "<!-- Anchor above bottom bars/FABs with setAnchorView. Requires a CoordinatorLayout ancestor for swipe-to-dismiss. -->"
+      ],
+      "java": [
+        "Snackbar.make(binding.getRoot(), R.string.item_deleted, Snackbar.LENGTH_LONG)",
+        "    .setAction(R.string.undo, v -> restoreItem())",
+        "    .setAnchorView(fab)",
+        "    .show();"
+      ],
+      "theme": "colorSurfaceInverse / colorOnSurfaceInverse.",
+      "a11y": [
+        "Use LENGTH_INDEFINITE or longer duration when an action is offered; announced by TalkBack"
+      ],
+      "states": [
+        "shown",
+        "action pressed",
+        "dismissed"
+      ],
+      "mistakes": [
+        "Toast for actions needing Undo",
+        "Errors that block progress shown only in a Snackbar"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "lists",
+      "name": "Lists (list items)",
+      "keywords": [
+        "list",
+        "list item",
+        "row",
+        "leading trailing",
+        "two-line",
+        "swipe"
+      ],
+      "summary": "List rows with leading media, one to three text lines and trailing controls; build with ConstraintLayout inside RecyclerView.",
+      "useWhen": [
+        "Homogeneous collections of items"
+      ],
+      "hierarchy": "Leading > headline > supporting > trailing meta/action.",
+      "xml": [
+        "<androidx.constraintlayout.widget.ConstraintLayout",
+        "    xmlns:android=\"http://schemas.android.com/apk/res/android\"",
+        "    xmlns:app=\"http://schemas.android.com/apk/res-auto\"",
+        "    android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\"",
+        "    android:minHeight=\"72dp\" android:paddingHorizontal=\"16dp\" android:paddingVertical=\"12dp\"",
+        "    android:background=\"?attr/selectableItemBackground\">",
+        "    <com.google.android.material.imageview.ShapeableImageView",
+        "        android:id=\"@+id/avatar\" android:layout_width=\"40dp\" android:layout_height=\"40dp\"",
+        "        android:importantForAccessibility=\"no\"",
+        "        app:shapeAppearanceOverlay=\"@style/ShapeAppearanceOverlay.Material3.Corner.Full\"",
+        "        app:layout_constraintStart_toStartOf=\"parent\" app:layout_constraintTop_toTopOf=\"parent\" />",
+        "    <TextView",
+        "        android:id=\"@+id/headline\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\"",
+        "        android:layout_marginStart=\"16dp\" android:textAppearance=\"?attr/textAppearanceBodyLarge\"",
+        "        android:textColor=\"?attr/colorOnSurface\" android:ellipsize=\"end\" android:maxLines=\"1\"",
+        "        app:layout_constraintStart_toEndOf=\"@id/avatar\" app:layout_constraintEnd_toEndOf=\"parent\"",
+        "        app:layout_constraintTop_toTopOf=\"parent\" />",
+        "    <TextView",
+        "        android:id=\"@+id/supporting\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\"",
+        "        android:textAppearance=\"?attr/textAppearanceBodyMedium\" android:textColor=\"?attr/colorOnSurfaceVariant\"",
+        "        app:layout_constraintStart_toStartOf=\"@id/headline\" app:layout_constraintEnd_toEndOf=\"parent\"",
+        "        app:layout_constraintTop_toBottomOf=\"@id/headline\" />",
+        "</androidx.constraintlayout.widget.ConstraintLayout>"
+      ],
+      "java": [
+        "// See recyclerview component for the adapter. Use MaterialDivider between rows when needed."
+      ],
+      "theme": "Use ?attr/ colors. 1.14.0 adds expressive list styles; verify against the docs for the Material version in the project.",
+      "a11y": [
+        "Merge row semantics: set contentDescription on the row or use android:screenReaderFocusable",
+        "Whole row min 48dp (72dp for two-line)"
+      ],
+      "states": [
+        "default",
+        "pressed",
+        "selected",
+        "dragged",
+        "swiped"
+      ],
+      "mistakes": [
+        "Dividers on every row plus cards",
+        "Trailing icons without descriptions"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "recyclerview",
+      "name": "RecyclerView",
+      "keywords": [
+        "recyclerview",
+        "adapter",
+        "listadapter",
+        "diffutil",
+        "viewholder",
+        "grid",
+        "pagination"
+      ],
+      "summary": "RecyclerView with ListAdapter + DiffUtil for any long or dynamic list.",
+      "useWhen": [
+        "More than a handful of items",
+        "Items change at runtime"
+      ],
+      "hierarchy": "Item layout is the unit of design.",
+      "xml": [
+        "<androidx.recyclerview.widget.RecyclerView",
+        "    android:id=\"@+id/list\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"match_parent\"",
+        "    android:clipToPadding=\"false\"",
+        "    android:paddingBottom=\"88dp\"",
+        "    app:layoutManager=\"androidx.recyclerview.widget.LinearLayoutManager\"",
+        "    tools:listitem=\"@layout/item_course\" />"
+      ],
+      "java": [
+        "public class CourseAdapter extends ListAdapter<Course, CourseAdapter.VH> {",
+        "    public CourseAdapter() { super(DIFF); }",
+        "    private static final DiffUtil.ItemCallback<Course> DIFF = new DiffUtil.ItemCallback<Course>() {",
+        "        @Override public boolean areItemsTheSame(@NonNull Course a, @NonNull Course b) { return a.id == b.id; }",
+        "        @Override public boolean areContentsTheSame(@NonNull Course a, @NonNull Course b) { return a.equals(b); }",
+        "    };",
+        "    @NonNull @Override public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {",
+        "        ItemCourseBinding b = ItemCourseBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);",
+        "        return new VH(b);",
+        "    }",
+        "    @Override public void onBindViewHolder(@NonNull VH holder, int position) { holder.bind(getItem(position)); }",
+        "    static class VH extends RecyclerView.ViewHolder {",
+        "        final ItemCourseBinding b;",
+        "        VH(ItemCourseBinding b) { super(b.getRoot()); this.b = b; }",
+        "        void bind(Course c) { b.title.setText(c.title); }",
+        "    }",
+        "}",
+        "// adapter.submitList(newList);"
+      ],
+      "theme": "n/a",
+      "a11y": [
+        "Keep bound views focusable only when interactive",
+        "Announce loading of more items for paginated lists"
+      ],
+      "states": [
+        "loading",
+        "content",
+        "empty",
+        "error",
+        "refreshing"
+      ],
+      "mistakes": [
+        "notifyDataSetChanged() everywhere",
+        "ScrollView with nested RecyclerView",
+        "Heavy work in onBindViewHolder",
+        "No stable ids or DiffUtil"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "empty-state",
+      "name": "Empty States",
+      "keywords": [
+        "empty",
+        "no results",
+        "zero state",
+        "blank"
+      ],
+      "summary": "Explain why there is nothing and offer the next step.",
+      "useWhen": [
+        "First use, no results, cleared lists"
+      ],
+      "hierarchy": "Illustration/icon > title > one-line explanation > single action.",
+      "xml": [
+        "<LinearLayout android:id=\"@+id/empty_state\" android:layout_width=\"match_parent\" android:layout_height=\"match_parent\"",
+        "    android:gravity=\"center\" android:orientation=\"vertical\" android:padding=\"32dp\" android:visibility=\"gone\">",
+        "    <ImageView android:layout_width=\"96dp\" android:layout_height=\"96dp\" android:src=\"@drawable/ic_empty_inbox\"",
+        "        android:importantForAccessibility=\"no\" app:tint=\"?attr/colorOnSurfaceVariant\" />",
+        "    <TextView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" android:layout_marginTop=\"16dp\"",
+        "        android:text=\"@string/empty_title\" android:textAppearance=\"?attr/textAppearanceTitleLarge\" />",
+        "    <TextView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" android:layout_marginTop=\"8dp\"",
+        "        android:gravity=\"center\" android:text=\"@string/empty_body\" android:textColor=\"?attr/colorOnSurfaceVariant\"",
+        "        android:textAppearance=\"?attr/textAppearanceBodyMedium\" />",
+        "    <com.google.android.material.button.MaterialButton android:id=\"@+id/empty_action\" android:layout_width=\"wrap_content\"",
+        "        android:layout_height=\"wrap_content\" android:layout_marginTop=\"24dp\" android:text=\"@string/empty_action\" />",
+        "</LinearLayout>"
+      ],
+      "java": [
+        "emptyState.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);",
+        "list.setVisibility(items.isEmpty() ? View.GONE : View.VISIBLE);"
+      ],
+      "theme": "Use onSurfaceVariant for supporting text.",
+      "a11y": [
+        "Decorative art hidden from TalkBack; text carries the meaning"
+      ],
+      "states": [
+        "empty",
+        "filtered-empty"
+      ],
+      "mistakes": [
+        "Blank screen",
+        "Blaming the user",
+        "Several competing actions"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "loading-state",
+      "name": "Loading States",
+      "keywords": [
+        "loading",
+        "skeleton",
+        "shimmer",
+        "placeholder",
+        "refresh",
+        "swiperefreshlayout"
+      ],
+      "summary": "Show progress that matches the wait: linear indicator, skeleton placeholders or SwipeRefreshLayout for pull to refresh.",
+      "useWhen": [
+        "Network and database loads"
+      ],
+      "hierarchy": "Keep layout stable; reserve space for content.",
+      "xml": [
+        "<androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id=\"@+id/refresh\"",
+        "    android:layout_width=\"match_parent\" android:layout_height=\"match_parent\">",
+        "    <androidx.recyclerview.widget.RecyclerView android:id=\"@+id/list\"",
+        "        android:layout_width=\"match_parent\" android:layout_height=\"match_parent\" />",
+        "</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>"
+      ],
+      "java": [
+        "refresh.setOnRefreshListener(() -> viewModel.reload());",
+        "// when done: refresh.setRefreshing(false);",
+        "progress.show(); // LinearProgressIndicator with showDelay avoids flicker"
+      ],
+      "theme": "Material has no built-in skeleton widget; use plain shape drawables (surfaceContainerHighest) or an optional third-party library.",
+      "a11y": [
+        "Announce start/finish for long loads (View.announceForAccessibility)"
+      ],
+      "states": [
+        "loading",
+        "refreshing",
+        "loaded"
+      ],
+      "mistakes": [
+        "Spinner covering the whole screen for 200ms loads",
+        "Layout jumping when content arrives"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "error-state",
+      "name": "Error States",
+      "keywords": [
+        "error",
+        "retry",
+        "offline",
+        "failure",
+        "network error"
+      ],
+      "summary": "Explain what failed in plain language and offer retry or a fix; keep inline errors next to the field.",
+      "useWhen": [
+        "Network, permission and validation failures"
+      ],
+      "hierarchy": "Icon > what happened > what to do > Retry.",
+      "xml": [
+        "<!-- Mirror the empty-state layout with a Retry MaterialButton and colorError accent icon (app:tint=\"?attr/colorError\"). -->"
+      ],
+      "java": [
+        "errorState.setVisibility(View.VISIBLE);",
+        "retryButton.setOnClickListener(v -> { errorState.setVisibility(View.GONE); viewModel.reload(); });"
+      ],
+      "theme": "colorError / colorErrorContainer for emphasis; never use red as the only signal.",
+      "a11y": [
+        "Errors are announced; keep focus order sensible after retry"
+      ],
+      "states": [
+        "offline",
+        "server error",
+        "permission denied",
+        "validation"
+      ],
+      "mistakes": [
+        "Raw exception text",
+        "Toast-only errors",
+        "Retry that does nothing visible"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "profile",
+      "name": "Profile Components",
+      "keywords": [
+        "profile",
+        "avatar",
+        "account",
+        "user header",
+        "shapeableimageview"
+      ],
+      "summary": "Avatar (ShapeableImageView with full corners), name, supporting line and edit action; stats in a row.",
+      "useWhen": [
+        "Account and profile screens"
+      ],
+      "hierarchy": "Avatar > name (HeadlineSmall) > handle/email > primary action > sections.",
+      "xml": [
+        "<com.google.android.material.imageview.ShapeableImageView",
+        "    android:id=\"@+id/avatar\" android:layout_width=\"96dp\" android:layout_height=\"96dp\"",
+        "    android:contentDescription=\"@string/profile_photo\"",
+        "    android:scaleType=\"centerCrop\"",
+        "    app:shapeAppearanceOverlay=\"@style/ShapeAppearanceOverlay.Material3.Corner.Full\"",
+        "    app:strokeColor=\"?attr/colorOutlineVariant\" app:strokeWidth=\"1dp\" />"
+      ],
+      "java": [
+        "avatar.setOnClickListener(v -> pickPhoto());  // use ActivityResultContracts.PickVisualMedia"
+      ],
+      "theme": "ShapeAppearanceOverlay.Material3.Corner.Full for circles.",
+      "a11y": [
+        "Describe the photo or mark decorative; edit affordance needs its own label"
+      ],
+      "states": [
+        "with photo",
+        "placeholder initials",
+        "uploading"
+      ],
+      "mistakes": [
+        "Square-cropped distorted avatars",
+        "Loading full-size bitmaps into avatars"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "settings",
+      "name": "Settings Screens",
+      "keywords": [
+        "settings",
+        "preferences",
+        "preferencefragmentcompat",
+        "switch preference"
+      ],
+      "summary": "Group preferences with headers; use PreferenceFragmentCompat or a RecyclerView of rows with MaterialSwitch.",
+      "useWhen": [
+        "App preferences"
+      ],
+      "hierarchy": "Group header (LabelLarge, primary) > rows with title/summary > control.",
+      "xml": [
+        "<PreferenceScreen xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <PreferenceCategory app:title=\"@string/pref_appearance\">",
+        "        <ListPreference app:key=\"theme_mode\" app:title=\"@string/pref_theme\"",
+        "            app:entries=\"@array/theme_entries\" app:entryValues=\"@array/theme_values\"",
+        "            app:defaultValue=\"system\" app:useSimpleSummaryProvider=\"true\" />",
+        "        <SwitchPreferenceCompat app:key=\"notifications\" app:title=\"@string/pref_notifications\" app:defaultValue=\"true\" />",
+        "    </PreferenceCategory>",
+        "</PreferenceScreen>"
+      ],
+      "java": [
+        "public class SettingsFragment extends PreferenceFragmentCompat {",
+        "    @Override public void onCreatePreferences(Bundle state, String rootKey) { setPreferencesFromResource(R.xml.preferences, rootKey); }",
+        "}",
+        "// dependency: androidx.preference:preference"
+      ],
+      "theme": "Set preferenceTheme in the app theme if you want Material-styled rows.",
+      "a11y": [
+        "Each row is one focusable element with title+summary"
+      ],
+      "states": [
+        "on/off",
+        "disabled dependent"
+      ],
+      "mistakes": [
+        "Settings needing a Save button",
+        "Nested screens deeper than two levels"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "tabs",
+      "name": "Tabs + ViewPager2",
+      "keywords": [
+        "tablayout",
+        "tabs",
+        "viewpager2",
+        "swipe views",
+        "segmented content"
+      ],
+      "summary": "TabLayout with TabLayoutMediator and ViewPager2 for peer content views.",
+      "useWhen": [
+        "2-6 related views at the same hierarchy level"
+      ],
+      "hierarchy": "Tabs under the top app bar.",
+      "xml": [
+        "<com.google.android.material.tabs.TabLayout android:id=\"@+id/tabs\" android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\" app:tabMode=\"fixed\" style=\"@style/Widget.Material3.TabLayout\" />",
+        "<androidx.viewpager2.widget.ViewPager2 android:id=\"@+id/pager\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\"",
+        "    android:layout_weight=\"1\" />"
+      ],
+      "java": [
+        "pager.setAdapter(new PagerAdapter(this));",
+        "new TabLayoutMediator(tabs, pager, (tab, position) -> tab.setText(titles[position])).attach();"
+      ],
+      "theme": "Material3 theme (primary indicator).",
+      "a11y": [
+        "Tab text is the label"
+      ],
+      "states": [
+        "selected",
+        "unselected",
+        "scrollable"
+      ],
+      "mistakes": [
+        "Tabs for navigation to unrelated destinations",
+        "Too many fixed tabs"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.10.0",
+      "id": "carousel",
+      "name": "Carousel",
+      "keywords": [
+        "carousel",
+        "hero",
+        "multi-browse",
+        "horizontal scroll",
+        "media gallery"
+      ],
+      "summary": "Material carousel with CarouselLayoutManager inside RecyclerView for browsable media.",
+      "useWhen": [
+        "Browsing image-heavy collections"
+      ],
+      "hierarchy": "Large focal item, smaller peeking items.",
+      "xml": [
+        "<androidx.recyclerview.widget.RecyclerView android:id=\"@+id/carousel\"",
+        "    android:layout_width=\"match_parent\" android:layout_height=\"196dp\"",
+        "    android:clipChildren=\"false\" android:clipToPadding=\"false\" />"
+      ],
+      "java": [
+        "carousel.setLayoutManager(new CarouselLayoutManager()); // new CarouselLayoutManager(new HeroCarouselStrategy()) for hero",
+        "new CarouselSnapHelper().attachToRecyclerView(carousel);",
+        "// item root: com.google.android.material.carousel.MaskableFrameLayout"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Each item focusable with description; offer a list alternative for dense content"
+      ],
+      "states": [
+        "focal",
+        "peeking"
+      ],
+      "mistakes": [
+        "Carousel for primary actions",
+        "Missing MaskableFrameLayout item root"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "divider",
+      "name": "Dividers",
+      "keywords": [
+        "divider",
+        "materialdivider",
+        "separator",
+        "line"
+      ],
+      "summary": "MaterialDivider for subtle separation; prefer spacing first.",
+      "useWhen": [
+        "Separating list groups"
+      ],
+      "hierarchy": "Uses outlineVariant.",
+      "xml": [
+        "<com.google.android.material.divider.MaterialDivider android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" />"
+      ],
+      "java": [
+        "// RecyclerView: new MaterialDividerItemDecoration(context, LinearLayoutManager.VERTICAL)"
+      ],
+      "theme": "colorOutlineVariant.",
+      "a11y": [
+        "Decorative"
+      ],
+      "states": [
+        "n/a"
+      ],
+      "mistakes": [
+        "Hairline on every row of dense lists"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.7.0",
+      "id": "side-sheet",
+      "name": "Side Sheets",
+      "keywords": [
+        "side sheet",
+        "detail pane",
+        "tablet panel",
+        "sidesheetdialog"
+      ],
+      "summary": "SideSheetBehavior / SideSheetDialog for secondary content on large screens.",
+      "useWhen": [
+        "Filters or details beside content on tablets"
+      ],
+      "hierarchy": "Header > content.",
+      "xml": [
+        "<!-- app:layout_behavior=\"com.google.android.material.sidesheet.SideSheetBehavior\" inside a CoordinatorLayout -->"
+      ],
+      "java": [
+        "SideSheetDialog dialog = new SideSheetDialog(this);",
+        "dialog.setContentView(R.layout.sheet_filters);",
+        "dialog.show();"
+      ],
+      "theme": "Material3 theme.",
+      "a11y": [
+        "Focus moves into the sheet; close via Back"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "mistakes": [
+        "Using side sheets on compact phones instead of bottom sheets"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "system-bars",
+      "name": "Edge-to-edge and System Bars",
+      "keywords": [
+        "edge to edge",
+        "status bar",
+        "navigation bar",
+        "insets",
+        "cutout",
+        "windowinsets",
+        "enableedgetoedge"
+      ],
+      "summary": "Use EdgeToEdge.enable() and window insets instead of status/navigation bar color setters; target SDK 35 enforces edge-to-edge.",
+      "useWhen": [
+        "Every Activity"
+      ],
+      "hierarchy": "Draw behind bars, pad interactive content by insets.",
+      "xml": [
+        "<!-- Root view needs an id, e.g. android:id=\"@+id/root\". Avoid android:fitsSystemWindows on every nested view. -->"
+      ],
+      "java": [
+        "@Override protected void onCreate(Bundle savedInstanceState) {",
+        "    EdgeToEdge.enable(this);               // androidx.activity:activity",
+        "    super.onCreate(savedInstanceState);",
+        "    setContentView(R.layout.activity_main);",
+        "    ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), (v, insets) -> {",
+        "        Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());",
+        "        v.setPadding(bars.left, bars.top, bars.right, bars.bottom);",
+        "        return insets;",
+        "    });",
+        "}"
+      ],
+      "theme": "android:windowLightStatusBar true in values and false in values-night for light content.",
+      "a11y": [
+        "Keep controls clear of gesture areas and cutouts"
+      ],
+      "states": [
+        "gesture nav",
+        "3-button nav",
+        "cutout",
+        "IME visible"
+      ],
+      "mistakes": [
+        "setStatusBarColor on API 35+",
+        "Padding only on the app bar and forgetting the bottom bar/IME",
+        "Content hidden under the keyboard (also handle WindowInsetsCompat.Type.ime())"
+      ]
+    },
+    {
+      "status": "stable",
+      "minMaterial": "1.5.0",
+      "id": "theme-switching",
+      "name": "Dark/Light/System Theme Switching",
+      "keywords": [
+        "dark mode",
+        "night mode",
+        "appcompatdelegate",
+        "theme switch",
+        "dynamic color",
+        "dynamiccolors",
+        "daynight"
+      ],
+      "summary": "DayNight parent theme with values-night colors; user choice via AppCompatDelegate; optional Dynamic Color on Android 12+.",
+      "useWhen": [
+        "Any app"
+      ],
+      "hierarchy": "Settings: System default / Light / Dark.",
+      "xml": [
+        "<style name=\"Theme.App\" parent=\"Theme.Material3.DayNight.NoActionBar\"> ... </style>"
+      ],
+      "java": [
+        "// Application.onCreate()",
+        "int mode = prefs.getInt(\"night_mode\", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);",
+        "AppCompatDelegate.setDefaultNightMode(mode);",
+        "DynamicColors.applyToActivitiesIfAvailable(this); // optional; no-op below Android 12",
+        "// later: AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);"
+      ],
+      "theme": "Use ?attr/color* everywhere so both themes resolve automatically.",
+      "a11y": [
+        "Verify contrast in both themes"
+      ],
+      "states": [
+        "light",
+        "dark",
+        "system",
+        "dynamic"
+      ],
+      "mistakes": [
+        "Hardcoded white/black",
+        "Separate drawables per theme where a tinted vector works",
+        "Assuming dynamic color on every device"
+      ]
+    }
+  ]
+}

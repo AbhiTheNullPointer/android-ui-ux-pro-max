@@ -1,0 +1,583 @@
+{
+  "domain": "screens",
+  "description": "Android screen pattern library with structure, components, rules and starter XML",
+  "entries": [
+    {
+      "id": "auth-login",
+      "name": "Login screen",
+      "keywords": [
+        "login",
+        "sign in",
+        "authentication",
+        "password",
+        "email",
+        "otp"
+      ],
+      "summary": "Short, focused form with clear primary action.",
+      "layout": "Scrollable ConstraintLayout/LinearLayout: logo (optional) > title > email field > password field (toggle) > Forgot password (text button) > filled Sign in > divider/alt methods > Register (text button).",
+      "components": [
+        "text-input",
+        "buttons",
+        "snackbar",
+        "progress"
+      ],
+      "rules": [
+        "One filled button",
+        "Set autofillHints username/password and inputType",
+        "IME action Next then Done submits",
+        "Show inline errors, not only Toast",
+        "Handle keyboard with adjustResize/insets so the button stays reachable"
+      ],
+      "xml": [
+        "<ScrollView android:layout_width=\"match_parent\" android:layout_height=\"match_parent\" android:fillViewport=\"true\">",
+        "  <LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:orientation=\"vertical\" android:padding=\"24dp\">",
+        "    <TextView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" android:text=\"@string/sign_in\"",
+        "        android:textAppearance=\"?attr/textAppearanceHeadlineMedium\" />",
+        "    <com.google.android.material.textfield.TextInputLayout android:id=\"@+id/email_layout\" android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"wrap_content\" android:layout_marginTop=\"24dp\" android:hint=\"@string/email\"",
+        "        style=\"@style/Widget.Material3.TextInputLayout.OutlinedBox\">",
+        "      <com.google.android.material.textfield.TextInputEditText android:id=\"@+id/email\" android:layout_width=\"match_parent\"",
+        "          android:layout_height=\"wrap_content\" android:inputType=\"textEmailAddress\" android:autofillHints=\"emailAddress\" android:imeOptions=\"actionNext\" />",
+        "    </com.google.android.material.textfield.TextInputLayout>",
+        "    <com.google.android.material.textfield.TextInputLayout android:id=\"@+id/password_layout\" android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"wrap_content\" android:layout_marginTop=\"16dp\" android:hint=\"@string/password\"",
+        "        app:endIconMode=\"password_toggle\" style=\"@style/Widget.Material3.TextInputLayout.OutlinedBox\">",
+        "      <com.google.android.material.textfield.TextInputEditText android:id=\"@+id/password\" android:layout_width=\"match_parent\"",
+        "          android:layout_height=\"wrap_content\" android:inputType=\"textPassword\" android:autofillHints=\"password\" android:imeOptions=\"actionDone\" />",
+        "    </com.google.android.material.textfield.TextInputLayout>",
+        "    <com.google.android.material.button.MaterialButton android:id=\"@+id/btn_sign_in\" android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"wrap_content\" android:layout_marginTop=\"24dp\" android:text=\"@string/sign_in\" />",
+        "  </LinearLayout>",
+        "</ScrollView>"
+      ]
+    },
+    {
+      "id": "auth-register",
+      "name": "Registration screen",
+      "keywords": [
+        "register",
+        "sign up",
+        "create account",
+        "signup"
+      ],
+      "summary": "Minimal fields, progressive disclosure.",
+      "layout": "Title > name > email > password with requirements helper > terms checkbox > filled Create account > Sign in link.",
+      "components": [
+        "text-input",
+        "checkbox-radio",
+        "buttons"
+      ],
+      "rules": [
+        "Ask only what is needed",
+        "Validate on focus loss and on submit",
+        "Show password rules before failure via helperText",
+        "Terms link opens in a custom tab"
+      ]
+    },
+    {
+      "id": "onboarding",
+      "name": "Onboarding",
+      "keywords": [
+        "onboarding",
+        "welcome",
+        "intro",
+        "walkthrough",
+        "permissions"
+      ],
+      "summary": "2-4 value screens, skippable, followed by contextual permission requests.",
+      "layout": "ViewPager2 pages (illustration > headline > body) + page indicator + Skip (text) + Next/Get started (filled).",
+      "components": [
+        "tabs",
+        "buttons",
+        "progress"
+      ],
+      "rules": [
+        "Always provide Skip",
+        "Request permissions in context, not on first launch",
+        "Persist completion so it never reappears"
+      ]
+    },
+    {
+      "id": "home-dashboard",
+      "name": "Home dashboard",
+      "keywords": [
+        "home",
+        "dashboard",
+        "overview",
+        "landing",
+        "summary"
+      ],
+      "summary": "Glanceable summary and entry points.",
+      "layout": "Top app bar > greeting/summary card > quick actions (chips or buttons) > sections of horizontal lists > bottom navigation.",
+      "components": [
+        "top-app-bar",
+        "cards",
+        "recyclerview",
+        "bottom-navigation",
+        "chips"
+      ],
+      "rules": [
+        "Most-used task reachable in one tap",
+        "Section headers use TitleMedium and optional See all text button",
+        "Loading/empty/error state for every section"
+      ]
+    },
+    {
+      "id": "education-home",
+      "name": "Education home",
+      "keywords": [
+        "education",
+        "courses",
+        "learning",
+        "continue learning",
+        "lessons",
+        "batch"
+      ],
+      "summary": "Resume where you left off, browse by subject.",
+      "layout": "Greeting > Continue learning card with progress > Subjects chips > Recommended courses list > bottom navigation.",
+      "components": [
+        "cards",
+        "progress",
+        "chips",
+        "recyclerview",
+        "bottom-navigation"
+      ],
+      "rules": [
+        "Progress shown as text and bar",
+        "Offline/downloaded state labeled",
+        "Cards min 48dp targets, one tap target per card"
+      ]
+    },
+    {
+      "id": "ecommerce-catalog",
+      "name": "Product catalog and detail",
+      "keywords": [
+        "catalog",
+        "product",
+        "shop",
+        "grid",
+        "listing",
+        "detail"
+      ],
+      "summary": "Fast scanning grid and decisive detail page.",
+      "layout": "Search bar > filter chips > product grid (2 cols phone, 3-4 tablet) ; Detail: image carousel > title/price > variants > sticky Add to cart.",
+      "components": [
+        "search",
+        "chips",
+        "cards",
+        "recyclerview",
+        "carousel",
+        "buttons",
+        "badges"
+      ],
+      "rules": [
+        "Price is text with currency",
+        "Out-of-stock states explicit",
+        "Sticky bar must not cover content: add bottom padding"
+      ]
+    },
+    {
+      "id": "finance-overview",
+      "name": "Finance overview",
+      "keywords": [
+        "balance",
+        "accounts",
+        "transactions",
+        "wallet",
+        "overview",
+        "spending"
+      ],
+      "summary": "Balance first, then actions, then activity.",
+      "layout": "Balance card (DisplaySmall amount) > quick actions row > spending summary > transaction list grouped by date.",
+      "components": [
+        "cards",
+        "buttons",
+        "lists",
+        "chips",
+        "progress"
+      ],
+      "rules": [
+        "Show sign and currency",
+        "Group by date with sticky headers",
+        "Hide balance toggle with description"
+      ]
+    },
+    {
+      "id": "productivity-tasks",
+      "name": "Tasks / notes list",
+      "keywords": [
+        "tasks",
+        "todo",
+        "notes",
+        "list",
+        "checklist",
+        "reminder"
+      ],
+      "summary": "Capture quickly, complete easily.",
+      "layout": "Top app bar with search > filter chips > list with checkbox rows > Extended FAB.",
+      "components": [
+        "top-app-bar",
+        "recyclerview",
+        "checkbox-radio",
+        "fab",
+        "snackbar",
+        "chips"
+      ],
+      "rules": [
+        "Swipe actions have a non-gesture alternative",
+        "Undo via Snackbar",
+        "Completed items visually and semantically distinct (strikethrough + state)"
+      ]
+    },
+    {
+      "id": "media-player",
+      "name": "Video player",
+      "keywords": [
+        "video",
+        "player",
+        "media3",
+        "exoplayer",
+        "fullscreen",
+        "playback"
+      ],
+      "summary": "Immersive playback with recoverable controls.",
+      "layout": "Fixed 16:9 player area > title/meta > actions row > related list; landscape: full-screen immersive.",
+      "components": [
+        "slider",
+        "buttons",
+        "bottom-sheet",
+        "progress"
+      ],
+      "rules": [
+        "Controls 48dp, auto-hide with tap to show",
+        "Respect cutouts and gesture areas in fullscreen",
+        "Provide captions and playback speed",
+        "Keep screen on only while playing"
+      ]
+    },
+    {
+      "id": "music-player",
+      "name": "Music player",
+      "keywords": [
+        "music",
+        "now playing",
+        "audio",
+        "mini player",
+        "queue"
+      ],
+      "summary": "Artwork-led now playing, persistent mini player.",
+      "layout": "Artwork > title/artist > seek bar with times > transport controls > secondary actions (queue, lyrics, share).",
+      "components": [
+        "slider",
+        "buttons",
+        "bottom-sheet",
+        "cards"
+      ],
+      "rules": [
+        "Transport buttons have contentDescriptions",
+        "Primary play/pause is the largest control",
+        "Mini player is a standard bottom sheet or fixed bar above navigation"
+      ]
+    },
+    {
+      "id": "social-feed",
+      "name": "Social feed",
+      "keywords": [
+        "feed",
+        "social",
+        "posts",
+        "timeline",
+        "stories"
+      ],
+      "summary": "Scan, react, compose.",
+      "layout": "Top app bar > optional stories row > feed items (author row, media, actions, counts) > FAB/Create.",
+      "components": [
+        "recyclerview",
+        "cards",
+        "fab",
+        "badges",
+        "chips"
+      ],
+      "rules": [
+        "Pagination with footer loading/error row",
+        "Optimistic updates",
+        "Alt text for media"
+      ]
+    },
+    {
+      "id": "profile",
+      "name": "Profile screen",
+      "keywords": [
+        "profile",
+        "account",
+        "user",
+        "avatar",
+        "me"
+      ],
+      "summary": "Identity plus account actions.",
+      "layout": "Avatar > name/handle > primary action (Edit profile) > stats row > grouped list of account items.",
+      "components": [
+        "profile",
+        "buttons",
+        "lists",
+        "cards"
+      ],
+      "rules": [
+        "Sign out is in the list, not a filled button",
+        "Destructive actions confirmed with a dialog"
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "Settings screen",
+      "keywords": [
+        "settings",
+        "preferences",
+        "options",
+        "configuration"
+      ],
+      "summary": "Grouped, instant-apply preferences.",
+      "layout": "Top app bar > groups with headers > rows (title, summary, switch/chevron) > About/version at bottom.",
+      "components": [
+        "settings",
+        "switch",
+        "lists",
+        "dialogs"
+      ],
+      "rules": [
+        "Changes apply immediately",
+        "Theme option: System default / Light / Dark",
+        "Summaries show the current value"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Search interface",
+      "keywords": [
+        "search",
+        "find",
+        "query",
+        "results",
+        "recent",
+        "suggestions"
+      ],
+      "summary": "From recents to results.",
+      "layout": "Search bar > expanded SearchView with recent searches and suggestions > results list with filter chips.",
+      "components": [
+        "search",
+        "chips",
+        "recyclerview",
+        "lists"
+      ],
+      "rules": [
+        "Debounce queries (about 300ms)",
+        "Empty and no-results states offer a next step",
+        "Clear recent searches action"
+      ]
+    },
+    {
+      "id": "analytics-dashboard",
+      "name": "Analytics dashboard",
+      "keywords": [
+        "analytics",
+        "charts",
+        "metrics",
+        "kpi",
+        "insights",
+        "report"
+      ],
+      "summary": "KPIs on top, detail below.",
+      "layout": "Date range chip row > KPI cards grid > primary chart card > breakdown list.",
+      "components": [
+        "cards",
+        "chips",
+        "tabs",
+        "date-picker",
+        "recyclerview"
+      ],
+      "rules": [
+        "Each chart has a title and text summary",
+        "Limit palette to 5 distinguishable colors with patterns/labels",
+        "Tablet: 2-pane layout"
+      ]
+    },
+    {
+      "id": "admin-panel",
+      "name": "Admin panel",
+      "keywords": [
+        "admin",
+        "manage",
+        "users table",
+        "moderation",
+        "crud",
+        "backoffice"
+      ],
+      "summary": "Dense management lists with bulk actions.",
+      "layout": "Rail/drawer navigation > top bar with search > filter chips > selectable list/table > contextual action bar.",
+      "components": [
+        "navigation-rail",
+        "navigation-drawer",
+        "recyclerview",
+        "chips",
+        "dialogs",
+        "search"
+      ],
+      "rules": [
+        "Destructive bulk actions confirmed",
+        "Show counts and applied filters",
+        "Responsive: list on phones, table-like rows on tablets"
+      ]
+    },
+    {
+      "id": "file-manager",
+      "name": "File manager",
+      "keywords": [
+        "files",
+        "folders",
+        "storage",
+        "browse",
+        "transfer",
+        "upload"
+      ],
+      "summary": "Browse, select, act.",
+      "layout": "Top bar with breadcrumb > storage summary > list/grid toggle > files list > selection action bar.",
+      "components": [
+        "top-app-bar",
+        "recyclerview",
+        "segmented-buttons",
+        "progress",
+        "bottom-sheet",
+        "dialogs"
+      ],
+      "rules": [
+        "Use Storage Access Framework or MediaStore; avoid broad storage permission",
+        "Show transfer progress with notification and in-app list",
+        "Long-press to select; show selected count"
+      ]
+    },
+    {
+      "id": "document-reader",
+      "name": "Document / article reader",
+      "keywords": [
+        "reader",
+        "document",
+        "pdf",
+        "article",
+        "ebook",
+        "reading"
+      ],
+      "summary": "Distraction-free reading.",
+      "layout": "Minimal top bar (auto-hide) > content > bottom reading controls (progress, text settings).",
+      "components": [
+        "top-app-bar",
+        "slider",
+        "bottom-sheet",
+        "progress"
+      ],
+      "rules": [
+        "User-adjustable text size",
+        "Remember position",
+        "Max line length on tablets"
+      ]
+    },
+    {
+      "id": "chat",
+      "name": "Chat interface",
+      "keywords": [
+        "chat",
+        "messages",
+        "conversation",
+        "composer",
+        "bubbles"
+      ],
+      "summary": "Conversation with a pinned composer.",
+      "layout": "Top bar (contact, status) > reversed message list > composer (text field, send).",
+      "components": [
+        "recyclerview",
+        "text-input",
+        "buttons",
+        "chips"
+      ],
+      "rules": [
+        "Composer moves with IME using insets",
+        "Bubble colors use secondaryContainer (received) and primaryContainer (sent) with their on-colors",
+        "Message status has text alternatives"
+      ]
+    },
+    {
+      "id": "subscription",
+      "name": "Subscription / paywall",
+      "keywords": [
+        "subscription",
+        "paywall",
+        "plans",
+        "premium",
+        "pricing",
+        "trial"
+      ],
+      "summary": "Honest value and price.",
+      "layout": "Close > headline > benefit list > plan options (selectable cards) > filled Continue > legal text and Restore purchases.",
+      "components": [
+        "cards",
+        "buttons",
+        "segmented-buttons",
+        "checkbox-radio"
+      ],
+      "rules": [
+        "Show price, period, trial end and renewal clearly",
+        "Always provide close and restore",
+        "Selected plan has check icon, not color only"
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "Payment / checkout",
+      "keywords": [
+        "payment",
+        "checkout",
+        "card",
+        "pay",
+        "order summary",
+        "upi"
+      ],
+      "summary": "Confident confirmation.",
+      "layout": "Order summary > payment method list > address/contact > price breakdown > sticky filled Pay button.",
+      "components": [
+        "cards",
+        "text-input",
+        "checkbox-radio",
+        "buttons",
+        "dialogs",
+        "progress"
+      ],
+      "rules": [
+        "Numeric keyboards, autofill hints (cc-number)",
+        "Disable Pay while processing and show progress",
+        "Never log card data; use a PCI-compliant SDK"
+      ]
+    },
+    {
+      "id": "notifications",
+      "name": "Notification screen",
+      "keywords": [
+        "notifications",
+        "alerts",
+        "inbox",
+        "activity"
+      ],
+      "summary": "Chronological, actionable.",
+      "layout": "Top bar with Mark all read > grouped list (Today, Earlier) > item rows with unread indicator.",
+      "components": [
+        "lists",
+        "recyclerview",
+        "badges",
+        "snackbar"
+      ],
+      "rules": [
+        "Unread state is more than color (weight/dot + label)",
+        "Tap opens the related content",
+        "Empty state when caught up"
+      ]
+    }
+  ]
+}

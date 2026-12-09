@@ -1,0 +1,176 @@
+{
+  "domain": "accessibility",
+  "description": "Accessibility rules for Android Views (WCAG 2.2 aligned, TalkBack, touch, contrast, focus)",
+  "entries": [
+    {
+      "id": "touch-targets",
+      "name": "Touch targets",
+      "keywords": [
+        "touch",
+        "target",
+        "48dp",
+        "tap"
+      ],
+      "summary": "Interactive elements are at least 48x48dp with at least 8dp separation. Material components apply minTouchTargetSize; keep it enabled."
+    },
+    {
+      "id": "content-descriptions",
+      "name": "Content descriptions",
+      "keywords": [
+        "contentdescription",
+        "talkback",
+        "screen reader",
+        "label"
+      ],
+      "summary": "Informative images and icon-only controls get a concise contentDescription (what it does, not \"button\"). Decorative images use importantForAccessibility=\"no\".",
+      "xml": [
+        "<ImageButton android:layout_width=\"48dp\" android:layout_height=\"48dp\"",
+        "    android:contentDescription=\"@string/action_share\" android:src=\"@drawable/ic_share\" />"
+      ]
+    },
+    {
+      "id": "contrast",
+      "name": "Color contrast",
+      "keywords": [
+        "contrast",
+        "wcag",
+        "color"
+      ],
+      "summary": "Normal text 4.5:1, large text and UI components 3:1. Verify in both themes. Run: android-uipro design-system to see computed contrast for generated schemes."
+    },
+    {
+      "id": "font-scaling",
+      "name": "Font scaling",
+      "keywords": [
+        "font scale",
+        "sp",
+        "large text",
+        "200%"
+      ],
+      "summary": "Use sp, wrap_content, minHeight and ConstraintLayout chains/barriers. Test at 100%, 130% and 200%."
+    },
+    {
+      "id": "focus-order",
+      "name": "Focus and keyboard navigation",
+      "keywords": [
+        "focus",
+        "keyboard",
+        "dpad",
+        "tab order",
+        "accessibilitytraversalbefore"
+      ],
+      "summary": "Logical focus order follows reading order. Use android:nextFocusDown/Forward only when needed; make custom controls focusable and operable by keyboard."
+    },
+    {
+      "id": "semantics",
+      "name": "Semantics for custom views",
+      "keywords": [
+        "accessibilitydelegate",
+        "role",
+        "state description",
+        "custom view"
+      ],
+      "summary": "For custom controls set role/state through ViewCompat.setAccessibilityDelegate, AccessibilityNodeInfoCompat and setStateDescription; announce changes with announceForAccessibility sparingly.",
+      "java": [
+        "ViewCompat.setStateDescription(toggleView, isOn ? getString(R.string.on) : getString(R.string.off));",
+        "ViewCompat.setAccessibilityHeading(titleView, true);"
+      ]
+    },
+    {
+      "id": "headings",
+      "name": "Headings",
+      "keywords": [
+        "heading",
+        "structure",
+        "navigation"
+      ],
+      "summary": "Mark section titles with android:accessibilityHeading=\"true\" (API 28) or ViewCompat.setAccessibilityHeading so TalkBack users can jump."
+    },
+    {
+      "id": "error-announcement",
+      "name": "Errors",
+      "keywords": [
+        "error",
+        "announce",
+        "validation",
+        "live region"
+      ],
+      "summary": "Use TextInputLayout.setError (announced). For other dynamic messages use android:accessibilityLiveRegion=\"polite\"."
+    },
+    {
+      "id": "group-rows",
+      "name": "Group list rows",
+      "keywords": [
+        "row",
+        "merge",
+        "group",
+        "list item"
+      ],
+      "summary": "Make a row one focus stop: set contentDescription on the container, android:screenReaderFocusable=\"true\" (API 28), and importantForAccessibility=\"no\" on children as needed. Expose secondary actions via ViewCompat.addAccessibilityAction."
+    },
+    {
+      "id": "motion-safety",
+      "name": "Motion and flashing",
+      "keywords": [
+        "reduce motion",
+        "animation",
+        "flashing",
+        "vestibular"
+      ],
+      "summary": "No content flashes more than 3 times per second. Respect animator duration scale (ValueAnimator.areAnimatorsEnabled()) and offer shorter transitions."
+    },
+    {
+      "id": "timeouts",
+      "name": "Time limits",
+      "keywords": [
+        "timeout",
+        "auto dismiss",
+        "snackbar duration"
+      ],
+      "summary": "Do not auto-dismiss content that needs reading or action; give Snackbars with actions longer duration or indefinite."
+    },
+    {
+      "id": "color-blindness",
+      "name": "Color independence",
+      "keywords": [
+        "color blind",
+        "status",
+        "chart"
+      ],
+      "summary": "Pair color with icon, text or pattern; chart series need labels or patterns."
+    },
+    {
+      "id": "orientation-zoom",
+      "name": "Orientation and display size",
+      "keywords": [
+        "orientation",
+        "display size",
+        "landscape",
+        "zoom"
+      ],
+      "summary": "Do not lock orientation without a strong reason; support display size changes and split-screen."
+    },
+    {
+      "id": "captions-media",
+      "name": "Media accessibility",
+      "keywords": [
+        "captions",
+        "subtitles",
+        "audio description",
+        "video"
+      ],
+      "summary": "Provide captions for speech, controls reachable by TalkBack, and do not autoplay audio."
+    },
+    {
+      "id": "testing",
+      "name": "How to verify",
+      "keywords": [
+        "testing",
+        "accessibility scanner",
+        "espresso",
+        "talkback"
+      ],
+      "summary": "Use Accessibility Scanner, TalkBack walkthrough, Espresso AccessibilityChecks.enable(), and manual keyboard traversal on a device or emulator. State clearly when these were not run."
+    }
+  ]
+}

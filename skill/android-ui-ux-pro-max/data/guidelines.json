@@ -1,0 +1,332 @@
+{
+  "domain": "guidelines",
+  "description": "UX and layout rules for native Android Views (spacing, color, type, navigation, forms, feedback, performance)",
+  "entries": [
+    {
+      "id": "spacing-4dp-grid",
+      "name": "Spacing: 4dp grid, 16dp margins",
+      "category": "spacing",
+      "keywords": [
+        "spacing",
+        "margin",
+        "padding",
+        "grid",
+        "4dp",
+        "8dp",
+        "16dp",
+        "dimens"
+      ],
+      "summary": "Use multiples of 4dp (8dp rhythm). Screen margins 16dp on compact, 24dp on medium and larger. Define named dimens (space_xs 4, space_sm 8, space_md 16, space_lg 24, space_xl 32).",
+      "xml": [
+        "<resources>",
+        "    <dimen name=\"space_xs\">4dp</dimen>",
+        "    <dimen name=\"space_sm\">8dp</dimen>",
+        "    <dimen name=\"space_md\">16dp</dimen>",
+        "    <dimen name=\"space_lg\">24dp</dimen>",
+        "    <dimen name=\"space_xl\">32dp</dimen>",
+        "    <dimen name=\"screen_margin\">16dp</dimen>",
+        "</resources>"
+      ]
+    },
+    {
+      "id": "color-roles",
+      "name": "Use semantic color roles",
+      "category": "color",
+      "keywords": [
+        "color",
+        "role",
+        "theme attribute",
+        "semantic",
+        "on surface"
+      ],
+      "summary": "Reference ?attr/colorSurface, colorOnSurface, colorPrimary and friends. Pair every background role with its on-role. Never use hex in layouts.",
+      "rules": [
+        "Text on surface: colorOnSurface (primary), colorOnSurfaceVariant (secondary)",
+        "Containers: surfaceContainerLow/Container/High for depth",
+        "Dividers: colorOutlineVariant",
+        "Errors: colorError text on colorSurface, colorOnErrorContainer on colorErrorContainer"
+      ]
+    },
+    {
+      "id": "contrast-ratios",
+      "name": "Contrast minimums",
+      "category": "color",
+      "keywords": [
+        "contrast",
+        "wcag",
+        "legibility",
+        "4.5",
+        "3:1"
+      ],
+      "summary": "Text 4.5:1 (large text 3:1), meaningful UI components and icons 3:1, in light and dark themes and in disabled-adjacent states that still convey info."
+    },
+    {
+      "id": "one-primary-action",
+      "name": "One primary action per screen",
+      "category": "hierarchy",
+      "keywords": [
+        "primary action",
+        "cta",
+        "hierarchy",
+        "emphasis"
+      ],
+      "summary": "Make the main action obvious: one filled button or FAB; demote the rest."
+    },
+    {
+      "id": "type-hierarchy",
+      "name": "Use at most 3-4 type roles per screen",
+      "category": "typography",
+      "keywords": [
+        "typography",
+        "hierarchy",
+        "text appearance",
+        "font"
+      ],
+      "summary": "Title, body, supporting label are usually enough. Apply TextAppearance via ?attr/textAppearance* and keep weights consistent."
+    },
+    {
+      "id": "navigation-choice",
+      "name": "Choose navigation by destination count and width",
+      "category": "navigation",
+      "keywords": [
+        "navigation",
+        "bottom nav",
+        "drawer",
+        "rail",
+        "tabs",
+        "destinations"
+      ],
+      "summary": "2 destinations: tabs or segmented. 3-5: bottom navigation (compact) or rail (>=600dp). 6+: drawer. Never bottom navigation and drawer for the same destinations."
+    },
+    {
+      "id": "back-behavior",
+      "name": "Predictable Back",
+      "category": "navigation",
+      "keywords": [
+        "back",
+        "predictive back",
+        "onbackpressed",
+        "dispatcher",
+        "navigation"
+      ],
+      "summary": "System Back goes to the previous screen or exits at the root. Use OnBackPressedCallback and enable predictive back (android:enableOnBackInvokedCallback=\"true\") where supported.",
+      "java": [
+        "getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {",
+        "    @Override public void handleOnBackPressed() {",
+        "        if (drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.closeDrawers();",
+        "        else { setEnabled(false); getOnBackPressedDispatcher().onBackPressed(); }",
+        "    }",
+        "});"
+      ]
+    },
+    {
+      "id": "forms",
+      "name": "Form design",
+      "category": "forms",
+      "keywords": [
+        "form",
+        "input",
+        "validation",
+        "keyboard",
+        "ime",
+        "autofill"
+      ],
+      "summary": "Label every field, set inputType and autofillHints, validate on blur and submit, show errors inline with how to fix, chain IME actions, and keep the submit button reachable above the keyboard."
+    },
+    {
+      "id": "feedback-hierarchy",
+      "name": "Choose feedback by severity",
+      "category": "feedback",
+      "keywords": [
+        "snackbar",
+        "dialog",
+        "toast",
+        "banner",
+        "feedback"
+      ],
+      "summary": "Inline message for field errors, Snackbar for transient results and Undo, banner for persistent screen-level issues, dialog only for critical decisions."
+    },
+    {
+      "id": "loading-states",
+      "name": "Design every state",
+      "category": "states",
+      "keywords": [
+        "loading",
+        "empty",
+        "error",
+        "content",
+        "states"
+      ],
+      "summary": "Each data screen needs loading, content, empty and error states. Keep layout stable and use showDelay (about 200ms) to avoid flashes."
+    },
+    {
+      "id": "list-performance",
+      "name": "List performance",
+      "category": "performance",
+      "keywords": [
+        "recyclerview",
+        "performance",
+        "scroll",
+        "image loading",
+        "diffutil"
+      ],
+      "summary": "ListAdapter + DiffUtil, stable item layouts, no work in onBind, load images with a caching library (Glide/Coil-Java/Picasso) at target size, setHasFixedSize only when true."
+    },
+    {
+      "id": "layout-performance",
+      "name": "Layout performance",
+      "category": "performance",
+      "keywords": [
+        "constraintlayout",
+        "nesting",
+        "overdraw",
+        "merge",
+        "viewstub"
+      ],
+      "summary": "Prefer ConstraintLayout over deep LinearLayout trees, use merge/include/ViewStub, remove redundant backgrounds, avoid nested weights."
+    },
+    {
+      "id": "state-restoration",
+      "name": "Survive configuration changes",
+      "category": "architecture",
+      "keywords": [
+        "rotation",
+        "state",
+        "viewmodel",
+        "saved state",
+        "configuration change"
+      ],
+      "summary": "Keep UI state in a ViewModel or onSaveInstanceState; do not rely on android:configChanges to hide recreation."
+    },
+    {
+      "id": "separate-ui-logic",
+      "name": "Separate UI from business logic",
+      "category": "architecture",
+      "keywords": [
+        "mvvm",
+        "viewmodel",
+        "architecture",
+        "repository",
+        "logic"
+      ],
+      "summary": "Activities/Fragments bind views and forward events. Business rules live in ViewModel/use-case classes. Match the existing project architecture."
+    },
+    {
+      "id": "resource-naming",
+      "name": "Resource naming conventions",
+      "category": "code",
+      "keywords": [
+        "naming",
+        "ids",
+        "resources",
+        "layout names",
+        "conventions"
+      ],
+      "summary": "Layouts: activity_*, fragment_*, item_*, view_*, dialog_*. IDs: type-agnostic snake_case (btn_save or save_button consistently). Drawables: ic_* for icons, bg_* for backgrounds, shape_*. Colors: md_theme_* for scheme roles, semantic names for custom. Strings: screen_element_purpose."
+    },
+    {
+      "id": "viewbinding",
+      "name": "Prefer ViewBinding",
+      "category": "code",
+      "keywords": [
+        "viewbinding",
+        "findviewbyid",
+        "binding"
+      ],
+      "summary": "Enable buildFeatures { viewBinding true } when the project allows; it is null-safe and type-safe. Do not add it if the project uses another approach without being asked.",
+      "gradle": [
+        "android {",
+        "    buildFeatures { viewBinding true }",
+        "}"
+      ]
+    },
+    {
+      "id": "icons",
+      "name": "Icons",
+      "category": "assets",
+      "keywords": [
+        "icon",
+        "vector",
+        "drawable",
+        "material symbols",
+        "tint"
+      ],
+      "summary": "Use vector drawables (24dp viewport) tinted with theme attributes (?attr/colorOnSurfaceVariant). No PNG icons for UI glyphs. Source from Material Symbols (Apache 2.0) or the project icon set."
+    },
+    {
+      "id": "images",
+      "name": "Images and media",
+      "category": "assets",
+      "keywords": [
+        "image",
+        "photo",
+        "glide",
+        "bitmap",
+        "aspect ratio",
+        "shapeableimageview"
+      ],
+      "summary": "Reserve aspect ratio (ConstraintLayout dimensionRatio), downsample to the target size, provide placeholders and error drawables, round with ShapeableImageView."
+    },
+    {
+      "id": "permissions",
+      "name": "Permission UX",
+      "category": "privacy",
+      "keywords": [
+        "permission",
+        "runtime",
+        "privacy",
+        "rationale"
+      ],
+      "summary": "Ask in context after explaining value, handle denial gracefully, use ActivityResultContracts.RequestPermission, prefer scoped alternatives (photo picker, SAF)."
+    },
+    {
+      "id": "text-resilience",
+      "name": "Text resilience",
+      "category": "typography",
+      "keywords": [
+        "localization",
+        "rtl",
+        "long text",
+        "ellipsize",
+        "font scale"
+      ],
+      "summary": "Support RTL (start/end attributes), long translations, ellipsize with maxLines, and 200% font scale. Use marginStart/End and paddingStart/End."
+    },
+    {
+      "id": "haptics-sound",
+      "name": "Haptics and sound",
+      "category": "feedback",
+      "keywords": [
+        "haptic",
+        "vibration",
+        "sound",
+        "feedback"
+      ],
+      "summary": "Use View.performHapticFeedback with HapticFeedbackConstants for confirmations; avoid custom vibration patterns for routine actions."
+    },
+    {
+      "id": "offline",
+      "name": "Offline and slow networks",
+      "category": "states",
+      "keywords": [
+        "offline",
+        "connectivity",
+        "cache",
+        "retry"
+      ],
+      "summary": "Show cached content first, label staleness, queue actions, and give clear Retry rather than spinner loops."
+    },
+    {
+      "id": "review-process",
+      "name": "Self-review before finishing",
+      "category": "process",
+      "keywords": [
+        "review",
+        "checklist",
+        "quality",
+        "verification"
+      ],
+      "summary": "Before reporting done: run Gradle build if available, compare light/dark, check 200% font, TalkBack labels, small and large widths, and list changed files and remaining risks. Say plainly what was not tested on a device."
+    }
+  ]
+}

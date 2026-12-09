@@ -1,0 +1,245 @@
+{
+  "domain": "typography-fonts",
+  "description": "Intelligent font selection for Android Java/XML projects. Fonts are open-source, bundled in res/font, never downloaded at runtime. Each entry includes licensing notes and implementation XML.",
+  "entries": [
+    {
+      "id": "roboto",
+      "name": "Roboto",
+      "category": "modern-sans",
+      "keywords": ["roboto", "default", "system", "general", "clean", "android"],
+      "summary": "Android system font. Zero bundle size. Optimal for general-purpose apps. Best when brand differentiation is not a priority.",
+      "license": "Apache 2.0",
+      "bundleNeeded": false,
+      "weightsAvailable": [100, 300, 400, 500, 700, 900],
+      "bestFor": ["utility", "developer-tools", "admin", "mvp", "general"],
+      "avoid": ["luxury brands", "editorial apps that need a distinctive voice"],
+      "xml": [
+        "<!-- No download needed; use fontFamily=\"sans-serif\" -->",
+        "<TextView android:fontFamily=\"sans-serif\" android:textStyle=\"normal\" ... />",
+        "<TextView android:fontFamily=\"sans-serif-medium\" ... />",
+        "<!-- For 100/300 weights: android:fontFamily=\"sans-serif-thin\" / \"sans-serif-light\" -->"
+      ]
+    },
+    {
+      "id": "inter",
+      "name": "Inter",
+      "category": "professional-sans",
+      "keywords": ["inter", "professional", "saas", "dashboard", "data", "readable", "ui"],
+      "summary": "Designed specifically for screen readability. Excellent for data-dense UIs, dashboards, B2B and SaaS apps. Variable font available.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      "bestFor": ["dashboard", "admin", "productivity", "b2b", "finance", "developer-tools"],
+      "avoid": ["children's apps (lacks warmth)", "luxury brands"],
+      "xml": [
+        "<!-- res/font/inter.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/inter_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"500\" app:font=\"@font/inter_medium\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/inter_bold\" />",
+        "</font-family>",
+        "",
+        "<!-- In TextAppearance theme override: -->",
+        "<style name=\"TextAppearance.App.BodyLarge\" parent=\"TextAppearance.Material3.BodyLarge\">",
+        "    <item name=\"fontFamily\">@font/inter</item>",
+        "    <item name=\"android:fontFamily\">@font/inter</item>",
+        "</style>"
+      ]
+    },
+    {
+      "id": "poppins",
+      "name": "Poppins",
+      "category": "geometric-sans",
+      "keywords": ["poppins", "geometric", "modern", "consumer", "friendly", "startup", "education"],
+      "summary": "Geometric sans with circular strokes. Approachable and contemporary. Popular for education, e-commerce, and startup apps. Strong at display sizes.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      "bestFor": ["education", "ecommerce", "social", "consumer", "startup", "food"],
+      "avoid": ["dense data tables (letters are wide)", "developer tools"],
+      "xml": [
+        "<!-- res/font/poppins.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/poppins_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"600\" app:font=\"@font/poppins_semibold\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/poppins_bold\" />",
+        "</font-family>"
+      ]
+    },
+    {
+      "id": "dm-sans",
+      "name": "DM Sans",
+      "category": "humanist-sans",
+      "keywords": ["dm sans", "humanist", "modern", "clean", "readable", "versatile", "minimal"],
+      "summary": "Low-contrast humanist sans. Highly legible at small sizes. Well-suited for mixed text-rich and UI-focused screens. Good substitute for proprietary Google Sans.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      "bestFor": ["productivity", "news", "health", "general", "minimalist"],
+      "avoid": ["gaming (too neutral)", "luxury"],
+      "xml": [
+        "<!-- res/font/dm_sans.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/dm_sans_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"500\" app:font=\"@font/dm_sans_medium\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/dm_sans_bold\" />",
+        "</font-family>"
+      ]
+    },
+    {
+      "id": "nunito-sans",
+      "name": "Nunito Sans",
+      "category": "rounded-sans",
+      "keywords": ["nunito sans", "rounded", "friendly", "kids", "wellness", "approachable", "warm"],
+      "summary": "Slightly rounded terminals create warmth. Ideal for children's apps, wellness, lifestyle, and community apps that want an approachable tone.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [200, 300, 400, 600, 700, 800, 900],
+      "bestFor": ["kids", "wellness", "social", "lifestyle", "community", "health"],
+      "avoid": ["finance (too casual)", "developer tools"],
+      "xml": [
+        "<!-- res/font/nunito_sans.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/nunito_sans_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"600\" app:font=\"@font/nunito_sans_semibold\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/nunito_sans_bold\" />",
+        "</font-family>"
+      ]
+    },
+    {
+      "id": "plus-jakarta-sans",
+      "name": "Plus Jakarta Sans",
+      "category": "humanist-sans",
+      "keywords": ["plus jakarta sans", "jakarta", "modern", "professional", "versatile", "commerce"],
+      "summary": "Geometric-humanist hybrid with distinctive large X-height. Excellent for e-commerce, fintech, and apps that want a distinctive but professional appearance.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [200, 300, 400, 500, 600, 700, 800],
+      "bestFor": ["ecommerce", "fintech", "travel", "booking", "startup", "food-delivery"],
+      "avoid": ["editorial serif content"],
+      "xml": [
+        "<!-- res/font/plus_jakarta_sans.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/plus_jakarta_sans_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"500\" app:font=\"@font/plus_jakarta_sans_medium\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"600\" app:font=\"@font/plus_jakarta_sans_semibold\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/plus_jakarta_sans_bold\" />",
+        "</font-family>"
+      ]
+    },
+    {
+      "id": "manrope",
+      "name": "Manrope",
+      "category": "geometric-sans",
+      "keywords": ["manrope", "geometric", "technical", "startup", "modern", "bold headings"],
+      "summary": "Geometric sans with strong headline presence. Variable font. Best for apps that need memorable display sizes combined with clean body text.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [200, 300, 400, 500, 600, 700, 800],
+      "bestFor": ["tech-startup", "ai", "developer-tools", "media", "social"],
+      "avoid": ["children (sharp geometry)", "dense tables"],
+      "xml": [
+        "<!-- Use as display/headline only, pair with Roboto or Inter for body -->",
+        "<!-- res/font/manrope.xml (variable or weight files) -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/manrope_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/manrope_bold\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"800\" app:font=\"@font/manrope_extrabold\" />",
+        "</font-family>"
+      ]
+    },
+    {
+      "id": "merriweather",
+      "name": "Merriweather",
+      "category": "editorial-serif",
+      "keywords": ["merriweather", "serif", "editorial", "news", "reading", "long-form", "book"],
+      "summary": "Designed for screen readability at small sizes. Generous x-height with strong serifs. Pair with a clean sans for UI chrome.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [300, 400, 700, 900],
+      "bestFor": ["news", "books", "articles", "editorial", "reading-apps"],
+      "avoid": ["UI-heavy screens (tabs, lists, navigation labels)", "gaming"],
+      "xml": [
+        "<!-- Use only for Display/Headline; set Body to Roboto or DM Sans -->",
+        "<!-- res/font/merriweather.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/merriweather_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/merriweather_bold\" />",
+        "</font-family>",
+        "",
+        "<!-- Apply to headlines only in theme: -->",
+        "<style name=\"TextAppearance.App.DisplayLarge\" parent=\"TextAppearance.Material3.DisplayLarge\">",
+        "    <item name=\"fontFamily\">@font/merriweather</item>",
+        "    <item name=\"android:fontFamily\">@font/merriweather</item>",
+        "</style>"
+      ]
+    },
+    {
+      "id": "source-sans-3",
+      "name": "Source Sans 3",
+      "category": "humanist-sans",
+      "keywords": ["source sans", "source sans 3", "readable", "ui", "formal", "versatile"],
+      "summary": "Designed by Adobe for UI legibility. Understated, professional, wide language support. Good substitute for proprietary corporate fonts.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [200, 300, 400, 600, 700, 900],
+      "bestFor": ["government", "healthcare", "insurance", "formal", "enterprise"],
+      "avoid": ["youth apps", "entertainment"],
+      "xml": [
+        "<!-- res/font/source_sans_3.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/source_sans_3_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"600\" app:font=\"@font/source_sans_3_semibold\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/source_sans_3_bold\" />",
+        "</font-family>"
+      ]
+    },
+    {
+      "id": "lato",
+      "name": "Lato",
+      "category": "humanist-sans",
+      "keywords": ["lato", "humanist", "clean", "versatile", "general", "balanced"],
+      "summary": "Balanced humanist with warm undertones in thin weights and strength in bold. Universally legible. Safe choice for general-purpose and corporate apps.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [100, 300, 400, 700, 900],
+      "bestFor": ["corporate", "general", "booking", "productivity", "insurance"],
+      "avoid": ["apps wanting strong brand personality"],
+      "xml": [
+        "<!-- res/font/lato.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/lato_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/lato_bold\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"900\" app:font=\"@font/lato_black\" />",
+        "</font-family>"
+      ]
+    },
+    {
+      "id": "jetbrains-mono",
+      "name": "JetBrains Mono",
+      "category": "monospaced",
+      "keywords": ["jetbrains mono", "monospace", "code", "terminal", "developer", "technical", "logs"],
+      "summary": "Designed for extended code reading. Ligatures, clear zero/O distinction. Use only for code/log display, not for body text.",
+      "license": "OFL 1.1",
+      "bundleNeeded": true,
+      "weightsAvailable": [100, 200, 300, 400, 500, 600, 700, 800],
+      "bestFor": ["developer-tools", "terminal-emulator", "code-editor", "log-viewer"],
+      "avoid": ["regular body text or navigation labels"],
+      "xml": [
+        "<!-- Use for code/log TextViews only -->",
+        "<!-- res/font/jetbrains_mono.xml -->",
+        "<font-family xmlns:app=\"http://schemas.android.com/apk/res-auto\">",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"400\" app:font=\"@font/jetbrains_mono_regular\" />",
+        "    <font app:fontStyle=\"normal\" app:fontWeight=\"700\" app:font=\"@font/jetbrains_mono_bold\" />",
+        "</font-family>",
+        "",
+        "<!-- Dedicated TextAppearance for code: -->",
+        "<style name=\"TextAppearance.App.Code\" parent=\"TextAppearance.Material3.BodyMedium\">",
+        "    <item name=\"fontFamily\">@font/jetbrains_mono</item>",
+        "    <item name=\"android:fontFamily\">@font/jetbrains_mono</item>",
+        "    <item name=\"android:textSize\">13sp</item>",
+        "</style>"
+      ]
+    }
+  ]
+}

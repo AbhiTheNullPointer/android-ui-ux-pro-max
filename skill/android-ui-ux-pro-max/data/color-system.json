@@ -1,0 +1,220 @@
+{
+  "domain": "color-system",
+  "description": "Complete Material 3 color system implementation for Android Java/XML. Covers semantic roles, light/dark, dynamic color, state layers, and practical rules.",
+  "entries": [
+    {
+      "id": "m3-semantic-roles",
+      "name": "Material 3 semantic color roles",
+      "keywords": [
+        "color roles", "semantic", "primary", "surface", "on color", "container", "outline", "error"
+      ],
+      "summary": "Every color in Material 3 has a semantic role. Use ?attr/colorPrimary etc. in layouts, never raw hex. The 'on' color always pairs with its base for legible text/icons.",
+      "roles": [
+        "colorPrimary / colorOnPrimary — main brand color and content on it",
+        "colorPrimaryContainer / colorOnPrimaryContainer — lower-emphasis primary surfaces",
+        "colorSecondary / colorOnSecondary — supporting role",
+        "colorSecondaryContainer / colorOnSecondaryContainer — tonal secondary surface",
+        "colorTertiary / colorOnTertiary — contrasting accent",
+        "colorTertiaryContainer / colorOnTertiaryContainer — tertiary surface",
+        "colorSurface / colorOnSurface — default background and text/icons on it",
+        "colorSurfaceVariant / colorOnSurfaceVariant — subtly tinted surface",
+        "colorSurfaceContainer* (Lowest/Low/Container/High/Highest) — depth layers",
+        "colorOutline / colorOutlineVariant — borders and dividers",
+        "colorError / colorOnError — error states",
+        "colorErrorContainer / colorOnErrorContainer — error surfaces",
+        "android:colorBackground / colorOnBackground — full-screen background"
+      ],
+      "xml": [
+        "<!-- Use in layouts: -->",
+        "<TextView android:textColor=\"?attr/colorOnSurface\" ... />",
+        "<View android:background=\"?attr/colorSurfaceContainer\" ... />",
+        "<com.google.android.material.card.MaterialCardView",
+        "    app:cardBackgroundColor=\"?attr/colorSurfaceContainerLow\" ... />"
+      ],
+      "rules": [
+        "NEVER use raw hex in XML layouts — always ?attr/color* or @color/md_theme_*",
+        "NEVER mix on-primary text color on a secondary container background",
+        "Use colorOnSurface for primary text, colorOnSurfaceVariant for secondary/caption text",
+        "Use colorOutlineVariant for hairline dividers; colorOutline for visible borders",
+        "Error feedback: colorError for text, colorErrorContainer background with colorOnErrorContainer text"
+      ]
+    },
+    {
+      "id": "complete-colors-xml",
+      "name": "Complete colors.xml template",
+      "keywords": [
+        "colors.xml", "resources", "light theme", "color file", "md_theme"
+      ],
+      "summary": "Template for a complete Material 3 colors.xml covering all semantic roles. Replace hex values with output from the design-system command.",
+      "xml": [
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "<!-- res/values/colors.xml — LIGHT theme -->",
+        "<resources>",
+        "    <color name=\"md_theme_primary\">#4355B9</color>",
+        "    <color name=\"md_theme_onPrimary\">#FFFFFF</color>",
+        "    <color name=\"md_theme_primaryContainer\">#DEE0FF</color>",
+        "    <color name=\"md_theme_onPrimaryContainer\">#00105C</color>",
+        "    <color name=\"md_theme_secondary\">#5B5D72</color>",
+        "    <color name=\"md_theme_onSecondary\">#FFFFFF</color>",
+        "    <color name=\"md_theme_secondaryContainer\">#E0E0F9</color>",
+        "    <color name=\"md_theme_onSecondaryContainer\">#181A2C</color>",
+        "    <color name=\"md_theme_tertiary\">#77536D</color>",
+        "    <color name=\"md_theme_onTertiary\">#FFFFFF</color>",
+        "    <color name=\"md_theme_tertiaryContainer\">#FFD7F2</color>",
+        "    <color name=\"md_theme_onTertiaryContainer\">#2D1228</color>",
+        "    <color name=\"md_theme_error\">#B3261E</color>",
+        "    <color name=\"md_theme_onError\">#FFFFFF</color>",
+        "    <color name=\"md_theme_errorContainer\">#F9DEDC</color>",
+        "    <color name=\"md_theme_onErrorContainer\">#410E0B</color>",
+        "    <color name=\"md_theme_background\">#FDFBFF</color>",
+        "    <color name=\"md_theme_onBackground\">#1B1B1F</color>",
+        "    <color name=\"md_theme_surface\">#FDFBFF</color>",
+        "    <color name=\"md_theme_onSurface\">#1B1B1F</color>",
+        "    <color name=\"md_theme_surfaceVariant\">#E3E1EC</color>",
+        "    <color name=\"md_theme_onSurfaceVariant\">#46464F</color>",
+        "    <color name=\"md_theme_surfaceDim\">#DBD9E0</color>",
+        "    <color name=\"md_theme_surfaceBright\">#FDFBFF</color>",
+        "    <color name=\"md_theme_surfaceContainerLowest\">#FFFFFF</color>",
+        "    <color name=\"md_theme_surfaceContainerLow\">#F5F3FA</color>",
+        "    <color name=\"md_theme_surfaceContainer\">#EFECF4</color>",
+        "    <color name=\"md_theme_surfaceContainerHigh\">#E9E7EF</color>",
+        "    <color name=\"md_theme_surfaceContainerHighest\">#E4E1E9</color>",
+        "    <color name=\"md_theme_outline\">#777680</color>",
+        "    <color name=\"md_theme_outlineVariant\">#C7C5D0</color>",
+        "    <color name=\"md_theme_inverseSurface\">#303034</color>",
+        "    <color name=\"md_theme_inverseOnSurface\">#F3EFF4</color>",
+        "    <color name=\"md_theme_inversePrimary\">#BAC3FF</color>",
+        "</resources>",
+        "",
+        "<!-- res/values-night/colors.xml — DARK theme: same names, inverted tones -->"
+      ]
+    },
+    {
+      "id": "complete-themes-xml",
+      "name": "Complete themes.xml template",
+      "keywords": [
+        "themes.xml", "theme", "colorPrimary", "material3", "base theme", "night"
+      ],
+      "summary": "Map all semantic color resources to theme attributes in a base theme. Night-only file sets system bar appearance.",
+      "xml": [
+        "<!-- res/values/themes.xml -->",
+        "<resources xmlns:tools=\"http://schemas.android.com/tools\">",
+        "",
+        "    <style name=\"Base.Theme.MyApp\" parent=\"Theme.Material3.DayNight.NoActionBar\">",
+        "        <!-- Primary -->",
+        "        <item name=\"colorPrimary\">@color/md_theme_primary</item>",
+        "        <item name=\"colorOnPrimary\">@color/md_theme_onPrimary</item>",
+        "        <item name=\"colorPrimaryContainer\">@color/md_theme_primaryContainer</item>",
+        "        <item name=\"colorOnPrimaryContainer\">@color/md_theme_onPrimaryContainer</item>",
+        "        <!-- Secondary -->",
+        "        <item name=\"colorSecondary\">@color/md_theme_secondary</item>",
+        "        <item name=\"colorOnSecondary\">@color/md_theme_onSecondary</item>",
+        "        <item name=\"colorSecondaryContainer\">@color/md_theme_secondaryContainer</item>",
+        "        <item name=\"colorOnSecondaryContainer\">@color/md_theme_onSecondaryContainer</item>",
+        "        <!-- Tertiary -->",
+        "        <item name=\"colorTertiary\">@color/md_theme_tertiary</item>",
+        "        <item name=\"colorOnTertiary\">@color/md_theme_onTertiary</item>",
+        "        <item name=\"colorTertiaryContainer\">@color/md_theme_tertiaryContainer</item>",
+        "        <item name=\"colorOnTertiaryContainer\">@color/md_theme_onTertiaryContainer</item>",
+        "        <!-- Error -->",
+        "        <item name=\"colorError\">@color/md_theme_error</item>",
+        "        <item name=\"colorOnError\">@color/md_theme_onError</item>",
+        "        <item name=\"colorErrorContainer\">@color/md_theme_errorContainer</item>",
+        "        <item name=\"colorOnErrorContainer\">@color/md_theme_onErrorContainer</item>",
+        "        <!-- Surface & Background -->",
+        "        <item name=\"android:colorBackground\">@color/md_theme_background</item>",
+        "        <item name=\"colorOnBackground\">@color/md_theme_onBackground</item>",
+        "        <item name=\"colorSurface\">@color/md_theme_surface</item>",
+        "        <item name=\"colorOnSurface\">@color/md_theme_onSurface</item>",
+        "        <item name=\"colorSurfaceVariant\">@color/md_theme_surfaceVariant</item>",
+        "        <item name=\"colorOnSurfaceVariant\">@color/md_theme_onSurfaceVariant</item>",
+        "        <!-- Surface containers (Material 1.11+) -->",
+        "        <item name=\"colorSurfaceDim\">@color/md_theme_surfaceDim</item>",
+        "        <item name=\"colorSurfaceBright\">@color/md_theme_surfaceBright</item>",
+        "        <item name=\"colorSurfaceContainerLowest\">@color/md_theme_surfaceContainerLowest</item>",
+        "        <item name=\"colorSurfaceContainerLow\">@color/md_theme_surfaceContainerLow</item>",
+        "        <item name=\"colorSurfaceContainer\">@color/md_theme_surfaceContainer</item>",
+        "        <item name=\"colorSurfaceContainerHigh\">@color/md_theme_surfaceContainerHigh</item>",
+        "        <item name=\"colorSurfaceContainerHighest\">@color/md_theme_surfaceContainerHighest</item>",
+        "        <!-- Outline -->",
+        "        <item name=\"colorOutline\">@color/md_theme_outline</item>",
+        "        <item name=\"colorOutlineVariant\">@color/md_theme_outlineVariant</item>",
+        "        <!-- Inverse -->",
+        "        <item name=\"colorSurfaceInverse\">@color/md_theme_inverseSurface</item>",
+        "        <item name=\"colorOnSurfaceInverse\">@color/md_theme_inverseOnSurface</item>",
+        "        <item name=\"colorPrimaryInverse\">@color/md_theme_inversePrimary</item>",
+        "    </style>",
+        "",
+        "    <!-- Full theme: add system-bar config and optional font overrides -->",
+        "    <style name=\"Theme.MyApp\" parent=\"Base.Theme.MyApp\">",
+        "        <item name=\"android:windowLightStatusBar\">true</item>",
+        "        <item name=\"android:windowLightNavigationBar\" tools:targetApi=\"27\">true</item>",
+        "    </style>",
+        "",
+        "</resources>",
+        "",
+        "<!-- res/values-night/themes.xml — NIGHT overrides -->",
+        "<resources xmlns:tools=\"http://schemas.android.com/tools\">",
+        "    <style name=\"Theme.MyApp\" parent=\"Base.Theme.MyApp\">",
+        "        <item name=\"android:windowLightStatusBar\">false</item>",
+        "        <item name=\"android:windowLightNavigationBar\" tools:targetApi=\"27\">false</item>",
+        "    </style>",
+        "</resources>"
+      ]
+    },
+    {
+      "id": "dynamic-color",
+      "name": "Dynamic Color (Android 12+)",
+      "keywords": [
+        "dynamic color", "material you", "android 12", "wallpaper", "api 31"
+      ],
+      "summary": "Dynamic Color extracts seed colors from the user's wallpaper on Android 12+. Apply with a single line. Must degrade gracefully to the brand theme on older devices.",
+      "java": [
+        "// In Application.onCreate():",
+        "DynamicColors.applyToActivitiesIfAvailable(this);",
+        "",
+        "// If you want user control (settings toggle):",
+        "boolean dynamicEnabled = prefs.getBoolean(\"dynamic_color\", true);",
+        "if (dynamicEnabled) {",
+        "    DynamicColors.applyToActivitiesIfAvailable(this);",
+        "}"
+      ],
+      "gradle": [
+        "// Already included via Material Components; no extra dependency needed"
+      ],
+      "rules": [
+        "Always keep a full static brand theme in themes.xml as the fallback",
+        "Do not advertise DynamicColors support in your Play Store listing as a minimum requirement",
+        "On Android < 12 or devices without wallpaper-based extraction, your brand colors are used unchanged",
+        "Test both states: with and without dynamic color enabled (use emulator Resizable, API 31+)"
+      ]
+    },
+    {
+      "id": "state-layers",
+      "name": "State layers for interactive elements",
+      "keywords": [
+        "state layer", "ripple", "pressed", "hover", "focused", "dragged"
+      ],
+      "summary": "Material 3 applies semi-transparent state overlays on the same surface color. Use ?attr/selectableItemBackground for custom views. Never hardcode pressed colors.",
+      "xml": [
+        "<!-- Custom tappable container: -->",
+        "<LinearLayout",
+        "    android:background=\"?attr/selectableItemBackground\"",
+        "    android:clickable=\"true\"",
+        "    android:focusable=\"true\"",
+        "    ... />",
+        "",
+        "<!-- Borderless ripple (for icon buttons): -->",
+        "<ImageButton",
+        "    android:background=\"?attr/selectableItemBackgroundBorderless\"",
+        "    ... />",
+        "",
+        "<!-- Custom ripple color: -->",
+        "<ripple xmlns:android=\"http://schemas.android.com/apk/res/android\"",
+        "    android:color=\"?attr/colorPrimary\">",
+        "    <item android:drawable=\"@color/item_background\" />",
+        "</ripple>"
+      ]
+    }
+  ]
+}

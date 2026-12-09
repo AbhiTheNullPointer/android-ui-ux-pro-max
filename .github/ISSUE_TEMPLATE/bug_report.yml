@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in the CLI, installer or skill content is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: cli-version
+    attributes:
+      label: CLI version
+      description: Output of `android-uipro --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      description: Output of `node -v`
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: AI agent involved
+      options: [None, Claude Code, Cursor, Windsurf, Antigravity, Kiro, GitHub Copilot, Codex CLI, Gemini CLI, OpenCode, Roo Code, Cline, Qoder, Kilo Code, Other]
+  - type: textarea
+    id: android
+    attributes:
+      label: Android compatibility information
+      description: Material Components version, AppCompat version, minSdk/targetSdk, Android Gradle Plugin, Java version, and the output of `android-uipro analyze` if relevant.

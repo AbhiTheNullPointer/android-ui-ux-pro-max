@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Night-only theme overrides.
+  Colors already switch through values-night/colors.xml.
+  Only flags that differ from the light theme go here.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.App" parent="Base.Theme.App">
+        <!-- Status bar icons dark on light, light on dark -->
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- Navigation bar icons: dark=true for light theme, false for dark theme -->
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+
+</resources>
