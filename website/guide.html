@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head}}
+</head>
+<body>
+{{header}}
+<main id="main" class="band">
+<div class="wrap guide">
+<nav class="toc" aria-label="On this page">
+  <a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#use">Use it with your agent</a><a href="#new-app">Start a new app</a><a href="#existing-app">Improve an existing app</a><a href="#check">Check your UI</a><a href="#lookup">Look things up</a><a href="#design-system">Generate a theme</a><a href="#update">Update or remove</a><a href="#commands">All commands</a><a href="#problems">Fix problems</a>
+</nav>
+<article>
+  <h1>Install and use it</h1>
+  <p class="lead">Five minutes from nothing to an agent that knows Material Design for Android Views.</p>
+
+  <h2 id="requirements">Requirements</h2>
+  <ul>
+    <li><a href="https://nodejs.org/">Node.js</a> 18 or newer, on Windows, macOS or Linux. Check with <code>node -v</code>.</li>
+    <li><a href="https://git-scm.com/">Git</a>, because npm downloads the tool from GitHub.</li>
+    <li>An AI coding agent, such as Claude Code, Cursor or GitHub Copilot.</li>
+    <li>Android Studio, to build and run the app.</li>
+  </ul>
+
+  <h2 id="install">Install</h2>
+  <h3>In one project (recommended)</h3>
+  <p>Open a terminal in the folder that contains <code>settings.gradle</code>. In Android Studio: View, Tool Windows, Terminal.</p>
+  <pre><code>npx github:{{repo}} init --ai claude</code></pre>
+  <p>npm asks once if it may install the package; answer <kbd>y</kbd>. For another agent, replace <code>claude</code> with one of: {{agent_ids}}. Then restart the agent.</p>
+  <h3>For several agents, or all of them</h3>
+  <pre><code>npx github:{{repo}} init --ai claude,cursor,gemini
+npx github:{{repo}} init --ai detected   # agents already used in this project</code></pre>
+  <h3>For every project on this computer</h3>
+  <pre><code>npx github:{{repo}} init --ai claude --global</code></pre>
+  <h3>The short command</h3>
+  <p>Install the tool once and use <code>android-uipro</code> from any folder. The rest of this guide uses the short form.</p>
+  <pre><code>npm install -g github:{{repo}}
+android-uipro --version</code></pre>
+  <h3>From a copy of the repository</h3>
+  <pre><code>git clone https://github.com/{{repo}}.git
+cd android-ui-ux-pro-max
+node bin/android-uipro.js init --ai claude --dir /path/to/MyAndroidApp</code></pre>
+  <p>To see what would happen without writing anything, add <code>--dry-run</code>. Existing files are never replaced without your permission, and a backup is made first.</p>
+
+  <h2 id="use">Use it with your agent</h2>
+  <p>Open the project in your agent and ask for what you want. The skill is picked up by itself when the task is about Android UI. You can also name it: "Use the android-ui-ux-pro-max skill."</p>
+  <table class="stack"><thead><tr><th scope="col">You want</th><th scope="col">Ask</th></tr></thead><tbody>
+    <tr><td>A new screen</td><td>Build a profile screen with a photo, stats and an edit button. Java and XML, phone and tablet.</td></tr>
+    <tr><td>A better screen</td><td>Redesign activity_login.xml with Material 3. Keep the IDs and the Java logic.</td></tr>
+    <tr><td>Dark theme</td><td>Add a dark theme and move hardcoded colors into the theme.</td></tr>
+    <tr><td>Tablet support</td><td>Show the list and the detail side by side on tablets, and use a navigation rail.</td></tr>
+    <tr><td>A review</td><td>Check all layouts for accessibility and Material 3 problems. Fix the failures first.</td></tr>
+  </tbody></table>
+  <p>The agent first reads your Gradle files and themes, keeps your architecture and versions, looks up the components it needs, writes every resource the screen uses, and finishes with a quality report.</p>
+
+  <h2 id="new-app">Start a new app</h2>
+  <pre><code>android-uipro create MyApp --package com.example.myapp --project-name "My App" --seed "#0B6E4F" "fitness app"</code></pre>
+  <p>Open the new <code>MyApp</code> folder in Android Studio and press Run. It has a splash screen, first start, home, courses with search, login and settings, with light and dark themes and layouts for phones and tablets. Then ask your agent to replace the sample data with yours.</p>
+  <p>The project uses Android Gradle Plugin {{agp}}, compile SDK {{compile_sdk}}, minimum SDK {{min_sdk}}, Java 17 and Material Components {{material}}. Use an Android Studio version that supports this plugin.</p>
+
+  <h2 id="existing-app">Improve an existing app</h2>
+  <ol>
+    <li>Commit your work, so you can compare and undo.</li>
+    <li>See what the tool finds: <code>android-uipro analyze .</code></li>
+    <li>Get a list of problems: <code>android-uipro check .</code></li>
+    <li>Ask the agent to fix one screen at a time, and run the app after each.</li>
+  </ol>
+
+  <h2 id="check">Check your UI</h2>
+  <pre><code>android-uipro check .</code></pre>
+  <p>It reads layouts, themes and Java files and reports:</p>
+  <ul>
+    <li>Material styles, attributes and classes that do not exist, or need a newer library version.</li>
+    <li>Resources that are used but not defined.</li>
+    <li>Hardcoded colors and text, text sized in dp, and a missing dark theme.</li>
+    <li>Missing descriptions for screen readers and touch targets below 48dp.</li>
+    <li>Missing tablet navigation, and layout variants with different IDs.</li>
+  </ul>
+  <p>The exit code is 1 when something fails, so you can use it in CI. It does not run your app: still test on real devices.</p>
+
+  <h2 id="lookup">Look things up</h2>
+  <pre><code>android-uipro search "bottom sheet"
+android-uipro search "login" --domain screens
+android-uipro api MaterialSplitButton
+android-uipro api Widget.Material3.Button.TonalButton</code></pre>
+  <p>The same entries are on the <a href="browse.html">library page</a>.</p>
+
+  <h2 id="design-system">Generate a theme</h2>
+  <pre><code>android-uipro design-system "banking app" --seed "#1F4E9C"
+android-uipro design-system "banking app" --seed "#1F4E9C" --material 1.12.0 --write app/src/main/res</code></pre>
+  <p>The first command prints a recommendation: style, colors, type, shapes and screens. The second also writes colors, themes, type, shapes and dimensions for light, dark and each window width. Existing files are kept unless you add <code>--force</code>. Set <code>--material</code> to the version in your project.</p>
+
+  <h2 id="update">Update or remove</h2>
+  <pre><code>npm install -g github:{{repo}}   # get the newest tool
+android-uipro update              # refresh the skill in this project
+android-uipro uninstall           # remove it</code></pre>
+  <p>Skill files that you edited are kept in both cases.</p>
+
+  <h2 id="commands">All commands</h2>
+  <table class="stack"><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody>{{command_rows}}</tbody></table>
+
+  <h2 id="problems">Fix problems</h2>
+  <details><summary>The agent does not use the skill</summary><p>Restart it, then ask "Which skills do you have?". Run <code>android-uipro doctor</code> to see where the skill is installed, and check the folder against the <a href="index.html#agents">agent table</a>.</p></details>
+  <details><summary>"npx" or "node" is not recognized</summary><p>Install Node.js, then open a new terminal so it sees the change. In Android Studio, restart the program.</p></details>
+  <details><summary>npm shows an error about git</summary><p>Install Git and open a new terminal. Behind a company proxy, download the repository as a ZIP and use "From a copy of the repository" above.</p></details>
+  <details><summary>PowerShell says running scripts is disabled</summary><p>Use <code>npx.cmd</code> in place of <code>npx</code>, or run the command in Command Prompt.</p></details>
+  <details><summary>The checker says an API needs a newer Material version</summary><p>Ask the agent for the variant that fits your version, or update the library yourself after reading its release notes.</p></details>
+  <details><summary>Something else</summary><p><a href="https://github.com/{{repo}}/issues/new/choose">Open an issue</a> with the command, its output, and the result of <code>android-uipro doctor</code>.</p></details>
+</article>
+</div>
+</main>
+{{footer}}
+<script type="module" src="site.mjs"></script>
+</body>
+</html>

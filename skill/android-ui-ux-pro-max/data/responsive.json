@@ -1,0 +1,116 @@
+{
+  "domain": "responsive",
+  "description": "Responsive layout and device-adaptation rules for Android Views",
+  "entries": [
+    {
+      "id": "window-size-classes",
+      "name": "Window size classes",
+      "keywords": [
+        "compact",
+        "medium",
+        "expanded",
+        "tablet",
+        "width class",
+        "breakpoints",
+        "foldable"
+      ],
+      "summary": "Compact < 600dp, Medium 600-839dp, Expanded 840-1199dp, Large >= 1200dp. Prefer width qualifiers (layout-w600dp) because windows can be resized.",
+      "qualifiers": [
+        "res/layout/activity_main.xml: bottom navigation",
+        "res/layout-w600dp/activity_main.xml: navigation rail",
+        "res/layout-w1200dp/activity_main.xml: expanded navigation rail"
+      ]
+    },
+    {
+      "id": "two-pane",
+      "name": "List-detail two pane",
+      "keywords": [
+        "two pane",
+        "list detail",
+        "slidingpanelayout",
+        "master detail",
+        "tablet"
+      ],
+      "summary": "SlidingPaneLayout shows list and detail side by side on wide windows and stacks them on narrow ones.",
+      "rules": [
+        "Code and layout: adaptive-layouts/list-detail-two-pane"
+      ]
+    },
+    {
+      "id": "landscape",
+      "name": "Landscape and split-screen",
+      "keywords": [
+        "landscape",
+        "split screen",
+        "multi-window",
+        "rotation",
+        "resizable"
+      ],
+      "summary": "Support landscape and multi-window: scroll vertical content, avoid fixed heights, use layout-land only for real changes, and do not lock orientation without cause."
+    },
+    {
+      "id": "keyboard-insets",
+      "name": "Keyboard visibility",
+      "keywords": [
+        "keyboard",
+        "ime",
+        "adjustresize",
+        "insets",
+        "soft input"
+      ],
+      "summary": "Handle IME insets (WindowInsetsCompat.Type.ime()) with edge-to-edge; keep primary actions visible; use NestedScrollView for forms.",
+      "java": [
+        "View form = findViewById(R.id.login_scroll);",
+        "ViewCompat.setOnApplyWindowInsetsListener(form, (v, insets) -> {",
+        "    Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());",
+        "    v.setPadding(safe.left, safe.top, safe.right, safe.bottom);",
+        "    return insets;",
+        "});"
+      ]
+    },
+    {
+      "id": "cutouts",
+      "name": "Display cutouts",
+      "keywords": [
+        "cutout",
+        "notch",
+        "safe area",
+        "camera hole"
+      ],
+      "summary": "Include WindowInsetsCompat.Type.displayCutout() with system bars; in landscape set windowLayoutInDisplayCutoutMode only when drawing under cutouts intentionally."
+    },
+    {
+      "id": "max-width",
+      "name": "Max content width",
+      "keywords": [
+        "max width",
+        "wide",
+        "readability",
+        "tablet content"
+      ],
+      "summary": "Constrain forms to 480dp and reading content to 640dp, centered, on wide windows. Code: adaptive-layouts/max-content-width."
+    },
+    {
+      "id": "grid-spans",
+      "name": "Adaptive grids",
+      "keywords": [
+        "grid",
+        "span count",
+        "gridlayoutmanager",
+        "columns"
+      ],
+      "summary": "Compute the column count from the width of the RecyclerView, not of the screen. Code: adaptive-layouts/adaptive-grid."
+    },
+    {
+      "id": "small-phones",
+      "name": "Small phones",
+      "keywords": [
+        "small phone",
+        "compact",
+        "sw320dp",
+        "low height"
+      ],
+      "summary": "Test at 320dp width and short heights; scrollable screens, no clipped primary actions, avoid large fixed illustrations (use dimensionRatio and max size)."
+    }
+  ]
+}

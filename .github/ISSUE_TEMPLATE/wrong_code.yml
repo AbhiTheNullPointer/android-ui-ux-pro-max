@@ -1,0 +1,29 @@
+name: Wrong XML, Java or design advice
+description: A snippet does not compile, a name does not exist, or a rule is outdated
+labels: [bug]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: The link from the library page, or the name of the component or screen.
+      placeholder: components/chips
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Include the build error if there is one.
+    validations:
+      required: true
+  - type: input
+    id: material
+    attributes:
+      label: Material Components version
+      placeholder: 1.14.0
+  - type: textarea
+    id: source
+    attributes:
+      label: Official source
+      description: A link to Material or Android documentation that shows the right way.

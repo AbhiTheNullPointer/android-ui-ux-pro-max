@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gap between the rows of a settings card: the page color shows through. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <size android:height="2dp" />
+    <solid android:color="?attr/colorSurface" />
+</shape>

@@ -1,0 +1,116 @@
+{
+  "domain": "shapes",
+  "description": "Material 3 shape scale and component corner recommendations",
+  "entries": [
+    {
+      "id": "shape-m3-default",
+      "name": "Material 3 shape scale",
+      "keywords": [
+        "shape",
+        "corner",
+        "radius",
+        "rounded",
+        "extra small",
+        "small",
+        "medium",
+        "large",
+        "extra large",
+        "full"
+      ],
+      "summary": "Scale: none 0dp, extra small 4dp, small 8dp, medium 12dp, large 16dp, extra large 28dp, full (50%). Apply through shapeAppearance attributes, not per-view radii.",
+      "components": [
+        "Button: full",
+        "Text field outlined: extra small (4dp)",
+        "Chip: small (8dp)",
+        "Card: medium (12dp)",
+        "FAB: large (16dp)",
+        "Search bar: full",
+        "Dialog: extra large (28dp)",
+        "Bottom sheet top corners: extra large (28dp)",
+        "Navigation drawer: large end corners",
+        "Avatar: full"
+      ],
+      "xml": [
+        "<style name=\"ShapeAppearance.App.Card\" parent=\"ShapeAppearance.Material3.Corner.Medium\">",
+        "    <item name=\"cornerFamily\">rounded</item>",
+        "    <item name=\"cornerSize\">16dp</item>",
+        "</style>",
+        "<!-- One view: app:shapeAppearance=\"@style/ShapeAppearance.App.Card\". Whole app: set shapeAppearanceCornerMedium in the theme.",
+        "     Circle or pill: @style/ShapeAppearance.Material3.Corner.Full (Material 1.6+). -->"
+      ],
+      "rules": [
+        "Change shape per size class in the theme, then components follow",
+        "Do not mix many unrelated radii on one screen"
+      ]
+    },
+    {
+      "id": "shape-soft",
+      "name": "Soft shape scale",
+      "keywords": [
+        "soft ui",
+        "friendly",
+        "rounded cards",
+        "kids",
+        "playful"
+      ],
+      "summary": "Raise medium to 16dp and large to 24dp for friendlier surfaces; keep buttons full.",
+      "rules": [
+        "Keep inner radius = outer radius minus padding for nested rounded shapes"
+      ]
+    },
+    {
+      "id": "shape-sharp",
+      "name": "Sharper shape scale",
+      "keywords": [
+        "sharp",
+        "dense",
+        "developer",
+        "admin",
+        "data",
+        "banking"
+      ],
+      "summary": "Medium 8dp and large 12dp for dense, professional interfaces; buttons may stay full or use 12dp.",
+      "rules": [
+        "Stay consistent: choose one scale per app"
+      ]
+    },
+    {
+      "id": "shape-expressive",
+      "name": "Expressive shapes",
+      "keywords": [
+        "expressive",
+        "cut corner",
+        "morphing",
+        "shape morph"
+      ],
+      "summary": "Material 3 Expressive adds more distinctive shape use. In Views, rely on documented 1.14.0 expressive styles only; do not invent shape APIs.",
+      "rules": [
+        "Verify against the Material Components docs for your version"
+      ]
+    },
+    {
+      "id": "shape-morphing",
+      "name": "Material shapes (35 expressive shapes)",
+      "keywords": [
+        "material shapes",
+        "cookie",
+        "clover",
+        "sunny",
+        "pill",
+        "expressive shape",
+        "avatar shape",
+        "morph"
+      ],
+      "summary": "MaterialShapes (Material 1.13+) offers 35 ready shapes such as COOKIE_9, CLOVER_4 and SUNNY for avatars, badges and empty states. Use one per screen as an accent.",
+      "java": [
+        "ImageView badge = findViewById(R.id.achievement_badge);",
+        "ShapeDrawable shape = MaterialShapes.createShapeDrawable(MaterialShapes.COOKIE_9);",
+        "shape.getPaint().setColor(MaterialColors.getColor(badge, com.google.android.material.R.attr.colorPrimaryContainer));",
+        "badge.setBackground(shape);"
+      ],
+      "mistakes": [
+        "Using decorative shapes for buttons and text containers, where they clip content"
+      ]
+    }
+  ]
+}

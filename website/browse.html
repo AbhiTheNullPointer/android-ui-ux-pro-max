@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head}}
+</head>
+<body>
+{{header}}
+<main id="main" class="band">
+<div class="wrap">
+  <h1>Library</h1>
+  <p class="lead">Everything the skill knows, with code to copy: {{entries}} entries for Java, XML and Material Components.</p>
+  <form class="find" onsubmit="return false">
+    <div><label for="q">Search</label><input id="q" type="search" placeholder="chips, login, dark theme" autocomplete="off"></div>
+    <div><label for="domain">Topic</label><select id="domain"><option value="">All topics</option></select></div>
+  </form>
+  <div class="browse">
+    <div><p id="count" class="small" aria-live="polite">Loading entries…</p><ul id="results"></ul></div>
+    <article id="entry" tabindex="-1"></article>
+  </div>
+  <noscript><p>This page needs JavaScript. The same data is in <a href="https://github.com/{{repo}}/tree/main/skill/android-ui-ux-pro-max/data">JSON files on GitHub</a>.</p></noscript>
+</div>
+</main>
+{{footer}}
+<script type="module" src="site.mjs"></script>
+<script type="module" src="browse.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+{
+  "domain": "adaptive-layouts",
+  "description": "Adaptive Android layout patterns for phones, tablets, foldables and multi-window. Includes resource qualifiers, navigation choices and Java runtime detection.",
+  "entries": [
+    {
+      "id": "adaptive-overview",
+      "name": "Adaptive layout strategy",
+      "keywords": [
+        "adaptive",
+        "responsive",
+        "window size",
+        "breakpoint",
+        "compact",
+        "medium",
+        "expanded",
+        "phone",
+        "tablet",
+        "foldable",
+        "multi-window",
+        "resizable"
+      ],
+      "summary": "Width window size classes: Compact (< 600dp), Medium (600-839dp), Expanded (840-1199dp), Large (1200dp and wider). Pick navigation and pane count per class, with width qualifiers (layout-w600dp), so split screen and foldables work too.",
+      "breakpoints": [
+        "Compact < 600dp: one pane, bottom navigation, 16dp margins",
+        "Medium 600-839dp: one pane (two when each is at least 300dp wide), navigation rail, 24dp margins",
+        "Expanded 840-1199dp: two panes, navigation rail, 24dp margins",
+        "Large >= 1200dp: two panes, expanded rail or permanent drawer, 32dp margins"
+      ],
+      "qualifiers": [
+        "res/layout/ (compact)",
+        "res/layout-w600dp/ (navigation rail)",
+        "res/layout-w840dp/ (only where the content itself changes, e.g. a brand pane next to a form)",
+        "res/layout-w1200dp/ (expanded rail)",
+        "res/values/dimens.xml plus values-w600dp, values-w840dp and values-w1200dp for margins and grid sizes"
+      ],
+      "rules": [
+        "Width qualifiers follow the window, including split screen; sw600dp follows the device and is wrong for split screen.",
+        "A permanent drawer (up to 360dp) at 840dp leaves too little room for two panes. Use the rail there.",
+        "ViewBinding: every variant of a layout file needs the same root id, and views that exist only in some variants become @Nullable fields.",
+        "Use one id for the navigation view in every variant with tools:viewBindingType=\"com.google.android.material.navigation.NavigationBarView\", so the Activity needs no size checks.",
+        "Do not lock screenOrientation: Android 16 ignores it on displays of 600dp and wider when targeting API 36.",
+        "Do not measure with DisplayMetrics.widthPixels; use qualifiers, the width a view receives, or WindowMetricsCalculator.",
+        "Test with the Resizable emulator: phone, foldable, tablet, and split screen."
+      ]
+    },
+    {
+      "id": "runtime-width-detection",
+      "name": "Runtime window width detection",
+      "keywords": [
+        "windowmetrics",
+        "windowmetricscalculator",
+        "current width",
+        "runtime breakpoint",
+        "java"
+      ],
+      "summary": "Resource qualifiers cover most cases. When code needs the window width, read the window metrics, not the display.",
+      "java": [
+        "Rect bounds = WindowMetricsCalculator.getOrCreate().computeCurrentWindowMetrics(this).getBounds();",
+        "float widthDp = bounds.width() / getResources().getDisplayMetrics().density;",
+        "",
+        "boolean compact = widthDp < 600;",
+        "boolean medium = widthDp >= 600 && widthDp < 840;",
+        "boolean expanded = widthDp >= 840 && widthDp < 1200;",
+        "boolean large = widthDp >= 1200;"
+      ],
+      "gradle": [
+        "implementation 'androidx.window:window:1.5.1'"
+      ]
+    },
+    {
+      "id": "compact-phone-layout",
+      "name": "Compact phone layout (< 600dp)",
+      "keywords": [
+        "compact",
+        "phone",
+        "portrait",
+        "single column",
+        "bottom navigation",
+        "320dp"
+      ],
+      "summary": "Bottom navigation below the content. A vertical LinearLayout keeps the bar from covering the content.",
+      "xml": [
+        "<!-- res/layout/activity_main.xml -->",
+        "<LinearLayout",
+        "    xmlns:android=\"http://schemas.android.com/apk/res/android\"",
+        "    xmlns:app=\"http://schemas.android.com/apk/res-auto\"",
+        "    xmlns:tools=\"http://schemas.android.com/tools\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"match_parent\"",
+        "    android:orientation=\"vertical\">",
+        "",
+        "    <androidx.fragment.app.FragmentContainerView",
+        "        android:id=\"@+id/nav_host\"",
+        "        android:name=\"androidx.navigation.fragment.NavHostFragment\"",
+        "        android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"0dp\"",
+        "        android:layout_weight=\"1\"",
+        "        app:defaultNavHost=\"true\"",
+        "        app:navGraph=\"@navigation/nav_graph\" />",
+        "",
+        "    <com.google.android.material.bottomnavigation.BottomNavigationView",
+        "        android:id=\"@+id/navigation_bar\"",
+        "        android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"wrap_content\"",
+        "        app:labelVisibilityMode=\"labeled\"",
+        "        app:menu=\"@menu/navigation_main\"",
+        "        tools:viewBindingType=\"com.google.android.material.navigation.NavigationBarView\" />",
+        "</LinearLayout>"
+      ]
+    },
+    {
+      "id": "medium-tablet-layout",
+      "name": "Medium and expanded layout (600-1199dp)",
+      "keywords": [
+        "medium",
+        "tablet",
+        "navigation rail",
+        "two column",
+        "w600dp",
+        "landscape phone"
+      ],
+      "summary": "A navigation rail replaces the bottom bar. The Activity code is identical for every width because both widgets are NavigationBarView.",
+      "xml": [
+        "<!-- res/layout-w600dp/activity_main.xml -->",
+        "<LinearLayout",
+        "    xmlns:android=\"http://schemas.android.com/apk/res/android\"",
+        "    xmlns:app=\"http://schemas.android.com/apk/res-auto\"",
+        "    xmlns:tools=\"http://schemas.android.com/tools\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"match_parent\"",
+        "    android:baselineAligned=\"false\"",
+        "    android:orientation=\"horizontal\">",
+        "",
+        "    <com.google.android.material.navigationrail.NavigationRailView",
+        "        android:id=\"@+id/navigation_bar\"",
+        "        android:layout_width=\"wrap_content\"",
+        "        android:layout_height=\"match_parent\"",
+        "        android:fitsSystemWindows=\"true\"",
+        "        app:labelVisibilityMode=\"labeled\"",
+        "        app:menu=\"@menu/navigation_main\"",
+        "        tools:viewBindingType=\"com.google.android.material.navigation.NavigationBarView\" />",
+        "",
+        "    <androidx.fragment.app.FragmentContainerView",
+        "        android:id=\"@+id/nav_host\"",
+        "        android:name=\"androidx.navigation.fragment.NavHostFragment\"",
+        "        android:layout_width=\"0dp\"",
+        "        android:layout_height=\"match_parent\"",
+        "        android:layout_weight=\"1\"",
+        "        app:defaultNavHost=\"true\"",
+        "        app:navGraph=\"@navigation/nav_graph\" />",
+        "</LinearLayout>"
+      ],
+      "java": [
+        "NavHostFragment host = (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.nav_host);",
+        "NavigationBarView bar = findViewById(R.id.navigation_bar); // bottom bar or rail",
+        "NavigationUI.setupWithNavController(bar, host.getNavController());"
+      ]
+    },
+    {
+      "id": "expanded-tablet-layout",
+      "name": "Large tablet and desktop layout (1200dp and wider)",
+      "keywords": [
+        "expanded",
+        "tablet",
+        "navigation drawer",
+        "three pane",
+        "multi-pane",
+        "w840dp"
+      ],
+      "summary": "Expanded navigation rail with labels beside the icons (Material 1.13+). On older versions use a permanent NavigationView of 256-360dp instead.",
+      "xml": [
+        "<!-- res/layout-w1200dp/activity_main.xml -->",
+        "<LinearLayout",
+        "    xmlns:android=\"http://schemas.android.com/apk/res/android\"",
+        "    xmlns:app=\"http://schemas.android.com/apk/res-auto\"",
+        "    xmlns:tools=\"http://schemas.android.com/tools\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"match_parent\"",
+        "    android:baselineAligned=\"false\"",
+        "    android:orientation=\"horizontal\">",
+        "",
+        "    <com.google.android.material.navigationrail.NavigationRailView",
+        "        android:id=\"@+id/navigation_bar\"",
+        "        android:layout_width=\"wrap_content\"",
+        "        android:layout_height=\"match_parent\"",
+        "        android:fitsSystemWindows=\"true\"",
+        "        app:expanded=\"true\"",
+        "        app:labelVisibilityMode=\"labeled\"",
+        "        app:menu=\"@menu/navigation_main\"",
+        "        tools:viewBindingType=\"com.google.android.material.navigation.NavigationBarView\" />",
+        "",
+        "    <androidx.fragment.app.FragmentContainerView",
+        "        android:id=\"@+id/nav_host\"",
+        "        android:name=\"androidx.navigation.fragment.NavHostFragment\"",
+        "        android:layout_width=\"0dp\"",
+        "        android:layout_height=\"match_parent\"",
+        "        android:layout_weight=\"1\"",
+        "        app:defaultNavHost=\"true\"",
+        "        app:navGraph=\"@navigation/nav_graph\" />",
+        "</LinearLayout>"
+      ]
+    },
+    {
+      "id": "list-detail-two-pane",
+      "name": "List-detail two pane (SlidingPaneLayout)",
+      "keywords": [
+        "list detail",
+        "two pane",
+        "slidingpanelayout",
+        "master detail",
+        "tablet split"
+      ],
+      "summary": "SlidingPaneLayout shows both panes when their minimum widths fit and stacks them otherwise. Back must close the detail while stacked; that takes a small callback.",
+      "xml": [
+        "<!-- res/layout/fragment_list_detail.xml -->",
+        "<!-- Side by side when 320dp + 360dp fit. -->",
+        "<androidx.slidingpanelayout.widget.SlidingPaneLayout",
+        "    xmlns:android=\"http://schemas.android.com/apk/res/android\"",
+        "    android:id=\"@+id/panes\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"match_parent\">",
+        "",
+        "    <androidx.recyclerview.widget.RecyclerView",
+        "        android:id=\"@+id/list_pane\"",
+        "        android:layout_width=\"320dp\"",
+        "        android:layout_height=\"match_parent\" />",
+        "",
+        "    <!-- The weight lets the detail take the remaining width. -->",
+        "    <androidx.fragment.app.FragmentContainerView",
+        "        android:id=\"@+id/detail_pane\"",
+        "        android:layout_width=\"360dp\"",
+        "        android:layout_height=\"match_parent\"",
+        "        android:layout_weight=\"1\" />",
+        "</androidx.slidingpanelayout.widget.SlidingPaneLayout>"
+      ],
+      "java": [
+        "SlidingPaneLayout panes = findViewById(R.id.panes);",
+        "panes.setLockMode(SlidingPaneLayout.LOCK_MODE_LOCKED); // no accidental swipe",
+        "PaneBackCallback back = new PaneBackCallback(panes);",
+        "getOnBackPressedDispatcher().addCallback(this, back);",
+        "// Recheck after rotation, resize and unfold.",
+        "panes.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->",
+        "        back.setEnabled(panes.isSlideable() && panes.isOpen()));",
+        "// When a list item is tapped: show it in detail_pane, then",
+        "panes.openPane();",
+        "",
+        "static final class PaneBackCallback extends OnBackPressedCallback implements SlidingPaneLayout.PanelSlideListener {",
+        "    private final SlidingPaneLayout panes;",
+        "",
+        "    PaneBackCallback(@NonNull SlidingPaneLayout panes) {",
+        "        super(false);",
+        "        this.panes = panes;",
+        "        panes.addPanelSlideListener(this);",
+        "    }",
+        "",
+        "    @Override",
+        "    public void handleOnBackPressed() {",
+        "        panes.closePane();",
+        "    }",
+        "",
+        "    @Override",
+        "    public void onPanelSlide(@NonNull View panel, float slideOffset) { }",
+        "",
+        "    @Override",
+        "    public void onPanelOpened(@NonNull View panel) {",
+        "        setEnabled(panes.isSlideable());",
+        "    }",
+        "",
+        "    @Override",
+        "    public void onPanelClosed(@NonNull View panel) {",
+        "        setEnabled(false);",
+        "    }",
+        "}"
+      ],
+      "gradle": [
+        "implementation 'androidx.slidingpanelayout:slidingpanelayout:1.2.0'"
+      ],
+      "rules": [
+        "Give each pane a real minimum width; 0dp with a weight never stacks.",
+        "An <include> placed directly in SlidingPaneLayout keeps its declared width when stacked. Wrap it in a FrameLayout.",
+        "Show an empty message in the detail pane until something is selected.",
+        "Highlight the selected row only while both panes are visible.",
+        "Full implementation: templates/starter-app/app/src/main/java/com/example/app/ui/courses/CoursesFragment.java"
+      ]
+    },
+    {
+      "id": "adaptive-grid",
+      "name": "Adaptive RecyclerView grid",
+      "keywords": [
+        "grid",
+        "span count",
+        "gridlayoutmanager",
+        "columns",
+        "adaptive",
+        "responsive"
+      ],
+      "summary": "Column count from the width the RecyclerView really receives, so it is right beside a rail, inside a pane and in split screen.",
+      "java": [
+        "RecyclerView list = findViewById(R.id.list);",
+        "int minItemWidth = getResources().getDimensionPixelSize(R.dimen.grid_item_min_width);",
+        "// Counted while the list lays out, so the first frame is already right.",
+        "list.setLayoutManager(new GridLayoutManager(this, 1) {",
+        "    @Override",
+        "    public void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state) {",
+        "        int available = getWidth() - getPaddingLeft() - getPaddingRight();",
+        "        if (!state.isPreLayout() && available > 0) setSpanCount(Math.max(1, available / minItemWidth));",
+        "        super.onLayoutChildren(recycler, state);",
+        "    }",
+        "});"
+      ]
+    },
+    {
+      "id": "max-content-width",
+      "name": "Maximum content width on wide screens",
+      "keywords": [
+        "max width",
+        "centered content",
+        "wide screen",
+        "readability",
+        "tablet content"
+      ],
+      "summary": "Cap forms at 480dp and reading text at 640dp, centered, on wide windows.",
+      "xml": [
+        "<androidx.constraintlayout.widget.ConstraintLayout",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:paddingHorizontal=\"@dimen/screen_margin\">",
+        "",
+        "    <LinearLayout",
+        "        android:id=\"@+id/content_column\"",
+        "        android:layout_width=\"0dp\"",
+        "        android:layout_height=\"wrap_content\"",
+        "        android:orientation=\"vertical\"",
+        "        app:layout_constraintEnd_toEndOf=\"parent\"",
+        "        app:layout_constraintStart_toStartOf=\"parent\"",
+        "        app:layout_constraintTop_toTopOf=\"parent\"",
+        "        app:layout_constraintWidth_max=\"@dimen/content_max_width\" />",
+        "</androidx.constraintlayout.widget.ConstraintLayout>"
+      ],
+      "rules": [
+        "Forms: 480dp (form_max_width). Articles and settings: 640dp (content_max_width).",
+        "android:maxWidth has no effect on LinearLayout or FrameLayout; use layout_constraintWidth_max with a 0dp width.",
+        "Grids and media fill the pane instead."
+      ]
+    },
+    {
+      "id": "foldable-support",
+      "name": "Foldable device support",
+      "keywords": [
+        "foldable",
+        "fold",
+        "hinge",
+        "posture",
+        "half open",
+        "book mode",
+        "table top"
+      ],
+      "summary": "SlidingPaneLayout already places its panes around a vertical fold. For other layouts read the fold with WindowInfoTrackerCallbackAdapter, the Java API of Jetpack WindowManager.",
+      "java": [
+        "private WindowInfoTrackerCallbackAdapter windowInfo;",
+        "private final androidx.core.util.Consumer<WindowLayoutInfo> foldListener = info -> {",
+        "    for (DisplayFeature feature : info.getDisplayFeatures()) {",
+        "        if (!(feature instanceof FoldingFeature)) continue;",
+        "        FoldingFeature fold = (FoldingFeature) feature;",
+        "        boolean tableTop = fold.getState() == FoldingFeature.State.HALF_OPENED",
+        "                && fold.getOrientation() == FoldingFeature.Orientation.HORIZONTAL;",
+        "        onFold(fold.getBounds(), tableTop); // keep controls and text off these bounds",
+        "    }",
+        "};",
+        "",
+        "@Override",
+        "protected void onStart() {",
+        "    super.onStart();",
+        "    if (windowInfo == null) windowInfo = new WindowInfoTrackerCallbackAdapter(WindowInfoTracker.getOrCreate(this));",
+        "    windowInfo.addWindowLayoutInfoListener(this, getMainExecutor(), foldListener);",
+        "}",
+        "",
+        "@Override",
+        "protected void onStop() {",
+        "    windowInfo.removeWindowLayoutInfoListener(foldListener);",
+        "    super.onStop();",
+        "}"
+      ],
+      "gradle": [
+        "implementation 'androidx.window:window:1.5.1'",
+        "implementation 'androidx.window:window-java:1.5.1'"
+      ],
+      "rules": [
+        "getMainExecutor() needs API 28; use ContextCompat.getMainExecutor(this) below that."
+      ]
+    },
+    {
+      "id": "adaptive-dimens",
+      "name": "Adaptive dimensions resources",
+      "keywords": [
+        "dimens",
+        "dimensions",
+        "screen margin",
+        "tablet padding",
+        "values-w600dp"
+      ],
+      "summary": "Margins, gutters and grid sizes per width class. design-system --write creates these files.",
+      "xml": [
+        "<!-- res/values/dimens.xml -->",
+        "<resources>",
+        "    <dimen name=\"screen_margin\">16dp</dimen>",
+        "    <dimen name=\"grid_item_min_width\">160dp</dimen>",
+        "    <dimen name=\"content_max_width\">640dp</dimen>",
+        "    <dimen name=\"form_max_width\">480dp</dimen>",
+        "</resources>",
+        "",
+        "<!-- res/values-w600dp/dimens.xml -->",
+        "<resources>",
+        "    <dimen name=\"screen_margin\">24dp</dimen>",
+        "    <dimen name=\"grid_item_min_width\">200dp</dimen>",
+        "</resources>",
+        "",
+        "<!-- res/values-w1200dp/dimens.xml -->",
+        "<resources>",
+        "    <dimen name=\"screen_margin\">32dp</dimen>",
+        "    <dimen name=\"grid_item_min_width\">240dp</dimen>",
+        "</resources>"
+      ]
+    },
+    {
+      "id": "edge-to-edge-insets",
+      "name": "Edge-to-edge with correct insets",
+      "keywords": [
+        "edge to edge",
+        "insets",
+        "system bars",
+        "windowinsetscompat",
+        "ime",
+        "cutout",
+        "api 35"
+      ],
+      "summary": "Edge-to-edge is enforced from API 35. Each view pads the edge it touches, once.",
+      "java": [
+        "@Override",
+        "protected void onCreate(@Nullable Bundle savedInstanceState) {",
+        "    EdgeToEdge.enable(this);",
+        "    super.onCreate(savedInstanceState);",
+        "    setContentView(R.layout.activity_main);",
+        "    // Below API 30 a view that consumes insets hides them from its siblings; this fixes the dispatch.",
+        "    ViewGroupCompat.installCompatInsetsDispatch(findViewById(android.R.id.content));",
+        "",
+        "    View form = findViewById(R.id.login_scroll);",
+        "    ViewCompat.setOnApplyWindowInsetsListener(form, (v, insets) -> {",
+        "        Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars()",
+        "                | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());",
+        "        v.setPadding(safe.left, safe.top, safe.right, safe.bottom);",
+        "        return insets;",
+        "    });",
+        "}"
+      ],
+      "rules": [
+        "AppBarLayout with fitsSystemWindows=\"true\" takes the top inset; BottomNavigationView and NavigationRailView take theirs. Do not pad the root as well.",
+        "Scrolling content: bottom inset as padding with clipToPadding=\"false\", so items pass behind the navigation bar.",
+        "setStatusBarColor and setNavigationBarColor do nothing from API 35.",
+        "Helpers for all of this: templates/starter-app/app/src/main/java/com/example/app/util/Insets.java"
+      ]
+    },
+    {
+      "id": "orientation-handling",
+      "name": "Landscape and split-screen",
+      "keywords": [
+        "landscape",
+        "rotation",
+        "split screen",
+        "multi-window",
+        "configuration change"
+      ],
+      "summary": "Support rotation and multi-window without locking orientation. Keep UI state in ViewModel. Use layout-land/ only when genuinely different from portrait.",
+      "rules": [
+        "Prefer width qualifiers (layout-w600dp) over layout-land to handle foldables and tablets correctly",
+        "layout-land/ is valid for video players and camera where it truly differs",
+        "Never android:configChanges=\"orientation|screenSize\" to avoid handling; recreate properly",
+        "Scrollable layouts automatically handle landscape; avoid fixed heights on containers",
+        "Forms: NestedScrollView + EditText pairs scroll correctly when keyboard opens"
+      ]
+    }
+  ]
+}

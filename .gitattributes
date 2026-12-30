@@ -1,0 +1,7 @@
+# LF on every system, so an install from GitHub on Windows gets the same files
+* text=auto eol=lf
+
+# Shipped inside generated Android projects
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

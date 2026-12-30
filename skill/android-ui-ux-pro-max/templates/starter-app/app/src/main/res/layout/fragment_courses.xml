@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  List-detail. The panes sit side by side when list width + detail minimum width fit
+  (320dp + 360dp); otherwise SlidingPaneLayout stacks them. No size-specific layout is needed.
+-->
+<androidx.slidingpanelayout.widget.SlidingPaneLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="320dp"
+        android:layout_height="match_parent"
+        android:background="?attr/colorSurface">
+
+        <!-- The search bar leaves with the list and comes back as soon as the user scrolls up. -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fitsSystemWindows="true"
+            app:liftOnScrollTargetViewId="@id/course_list">
+
+            <com.google.android.material.search.SearchBar
+                android:id="@+id/search_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/search_hint" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/course_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/list_edge_padding"
+                android:paddingBottom="@dimen/space_16"
+                tools:listitem="@layout/item_course_card" />
+
+            <include
+                android:id="@+id/courses_state"
+                layout="@layout/view_state" />
+        </FrameLayout>
+
+        <!-- Fills this pane: the whole window on a phone, the list side on a tablet. -->
+        <com.google.android.material.search.SearchView
+            android:id="@+id/search_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:hint="@string/search_hint"
+            app:layout_anchor="@id/search_bar">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/search_results"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="@dimen/list_edge_padding"
+                    android:paddingTop="@dimen/space_8"
+                    android:paddingBottom="@dimen/space_16" />
+
+                <include
+                    android:id="@+id/search_start"
+                    layout="@layout/view_search_start" />
+
+                <!-- When nothing matches -->
+                <TextView
+                    android:id="@+id/search_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:gravity="center"
+                    android:padding="@dimen/space_32"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+            </FrameLayout>
+        </com.google.android.material.search.SearchView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <!-- Keep this wrapper: an <include> placed directly in SlidingPaneLayout stays at its declared
+         width when the panes are stacked, instead of filling the window. -->
+    <FrameLayout
+        android:layout_width="360dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <include
+            android:id="@+id/course_detail"
+            layout="@layout/view_course_detail" />
+    </FrameLayout>
+
+</androidx.slidingpanelayout.widget.SlidingPaneLayout>

@@ -1,0 +1,14 @@
+# Version updates are off (limit 0), so Dependabot opens no branches for them.
+# Raise the limit to get them again. ESLint 10 dropped Node.js 18, which this project still supports.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0

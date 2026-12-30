@@ -1,0 +1,196 @@
+{
+  "domain": "colors",
+  "description": "Brand seed colors by product category. Roles are generated from the seed at runtime.",
+  "entries": [
+    {
+      "id": "m3-baseline",
+      "name": "Material baseline violet",
+      "keywords": [
+        "default",
+        "baseline",
+        "general"
+      ],
+      "summary": "Default M3 baseline seed; neutral and versatile.",
+      "seed": "#6750A4"
+    },
+    {
+      "id": "education-indigo",
+      "name": "Education indigo",
+      "keywords": [
+        "education",
+        "learning",
+        "course",
+        "student",
+        "school"
+      ],
+      "summary": "Calm, focused, trustworthy. Use warm tertiary for achievements.",
+      "seed": "#4355B9"
+    },
+    {
+      "id": "banking-navy",
+      "name": "Banking navy",
+      "keywords": [
+        "bank",
+        "finance",
+        "money",
+        "trust",
+        "insurance"
+      ],
+      "summary": "Conservative, secure feeling. Use green sparingly for positive deltas and red for negative, never alone.",
+      "seed": "#1F4E9C"
+    },
+    {
+      "id": "fintech-green",
+      "name": "Fintech green",
+      "keywords": [
+        "wallet",
+        "payment",
+        "fintech",
+        "invest",
+        "crypto"
+      ],
+      "summary": "Growth and clarity; pair with neutral surfaces.",
+      "seed": "#0E8A62"
+    },
+    {
+      "id": "commerce-orange",
+      "name": "Commerce orange",
+      "keywords": [
+        "shop",
+        "store",
+        "ecommerce",
+        "retail",
+        "marketplace",
+        "food"
+      ],
+      "summary": "Energetic CTA color; keep large surfaces neutral.",
+      "seed": "#D9531E"
+    },
+    {
+      "id": "health-teal",
+      "name": "Health teal",
+      "keywords": [
+        "health",
+        "fitness",
+        "wellness",
+        "medical",
+        "meditation"
+      ],
+      "summary": "Calm and clinical-friendly.",
+      "seed": "#00796B"
+    },
+    {
+      "id": "social-violet",
+      "name": "Social violet",
+      "keywords": [
+        "social",
+        "community",
+        "dating",
+        "feed"
+      ],
+      "summary": "Expressive and playful.",
+      "seed": "#7A4DEF"
+    },
+    {
+      "id": "media-crimson",
+      "name": "Media crimson",
+      "keywords": [
+        "video",
+        "streaming",
+        "movie",
+        "media"
+      ],
+      "summary": "Strong brand accent; dark surfaces recommended for video.",
+      "seed": "#B3261E"
+    },
+    {
+      "id": "music-magenta",
+      "name": "Music magenta",
+      "keywords": [
+        "music",
+        "audio",
+        "podcast",
+        "player"
+      ],
+      "summary": "Bold accent for audio.",
+      "seed": "#B0126B"
+    },
+    {
+      "id": "productivity-blue",
+      "name": "Productivity blue",
+      "keywords": [
+        "productivity",
+        "notes",
+        "tasks",
+        "todo",
+        "calendar",
+        "work"
+      ],
+      "summary": "Neutral and efficient.",
+      "seed": "#2F63D6"
+    },
+    {
+      "id": "devtool-cyan",
+      "name": "Developer cyan",
+      "keywords": [
+        "developer",
+        "code",
+        "terminal",
+        "tool",
+        "api"
+      ],
+      "summary": "Technical, works well with dark theme.",
+      "seed": "#00829B"
+    },
+    {
+      "id": "travel-sky",
+      "name": "Travel sky",
+      "keywords": [
+        "travel",
+        "trip",
+        "hotel",
+        "maps",
+        "transport"
+      ],
+      "summary": "Open and optimistic.",
+      "seed": "#0F7FBF"
+    },
+    {
+      "id": "nature-green",
+      "name": "Nature green",
+      "keywords": [
+        "nature",
+        "eco",
+        "garden",
+        "outdoor",
+        "agriculture"
+      ],
+      "summary": "Eco and outdoors.",
+      "seed": "#2E7D32"
+    },
+    {
+      "id": "luxury-gold",
+      "name": "Luxury bronze",
+      "keywords": [
+        "luxury",
+        "premium",
+        "fashion",
+        "jewelry"
+      ],
+      "summary": "Warm premium accent; use on dark surfaces.",
+      "seed": "#8A6A12"
+    },
+    {
+      "id": "kids-sunny",
+      "name": "Kids sunny",
+      "keywords": [
+        "kids",
+        "children",
+        "game",
+        "play"
+      ],
+      "summary": "Cheerful; ensure text uses on-color roles for contrast.",
+      "seed": "#E39A00"
+    }
+  ]
+}

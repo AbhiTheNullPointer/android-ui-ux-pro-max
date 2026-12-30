@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Validate datasets, YAML, skill metadata and links
+        run: npm run validate
+      - name: Try the CLI
+        run: |
+          node bin/android-uipro.js --version
+          node bin/android-uipro.js doctor
+          node bin/android-uipro.js search "bottom sheet" --limit 1
+          node bin/android-uipro.js check skill/android-ui-ux-pro-max/templates/starter-app
+      - name: Build the website
+        run: npm run site:build
+      - name: Package contents
+        run: npm pack --dry-run

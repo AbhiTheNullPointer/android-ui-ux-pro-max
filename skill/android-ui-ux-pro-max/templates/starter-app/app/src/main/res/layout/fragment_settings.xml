@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/settings_app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        app:liftOnScrollTargetViewId="@id/settings_scroll">
+
+        <!-- The title is large at the top of the list and shrinks into the toolbar while scrolling.
+             It belongs to CollapsingToolbarLayout; a title on the toolbar would not animate. -->
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            style="@style/Widget.App.CollapsingToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/app_bar_medium"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+            app:title="@string/nav_settings">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/settings_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:elevation="0dp"
+                app:contentInsetStart="@dimen/screen_margin"
+                app:layout_collapseMode="pin"
+                app:titleMarginStart="0dp" />
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/settings_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/space_24"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingEnd="@dimen/screen_margin">
+
+            <LinearLayout
+                android:id="@+id/settings_content"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="@dimen/content_max_width">
+
+                <!-- App card: logo, name, version. Opens About. -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_app"
+                    style="@style/Widget.App.SettingsCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/brand_surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_16">
+
+                        <!-- "center" cuts off the empty border of the 108dp logo -->
+                        <ImageView
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:layout_marginEnd="@dimen/space_16"
+                            android:importantForAccessibility="no"
+                            android:scaleType="center"
+                            app:srcCompat="@drawable/ic_logo" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/app_name"
+                                android:textAppearance="?attr/textAppearanceTitleLarge"
+                                android:textColor="?attr/colorOnSurface" />
+
+                            <TextView
+                                android:id="@+id/app_version"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="?attr/colorOnSurface" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_medium"
+                            android:layout_height="@dimen/icon_medium"
+                            android:importantForAccessibility="no"
+                            app:srcCompat="@drawable/ic_chevron_right"
+                            app:tint="?attr/colorOnSurface" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/header_appearance"
+                    style="@style/Widget.App.SettingsHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_appearance" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.App.SettingsCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_settings"
+                        android:orientation="vertical"
+                        android:showDividers="middle">
+
+                        <include
+                            android:id="@+id/row_theme"
+                            layout="@layout/item_setting" />
+
+                        <include
+                            android:id="@+id/row_dynamic_color"
+                            layout="@layout/item_setting" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/header_account"
+                    style="@style/Widget.App.SettingsHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_account" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.App.SettingsCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_settings"
+                        android:orientation="vertical"
+                        android:showDividers="middle">
+
+                        <include
+                            android:id="@+id/row_sign_in"
+                            layout="@layout/item_setting" />
+
+                        <include
+                            android:id="@+id/row_notifications"
+                            layout="@layout/item_setting" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/header_help"
+                    style="@style/Widget.App.SettingsHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_help" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.App.SettingsCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <!-- FaqList adds one item_faq per question -->
+                    <LinearLayout
+                        android:id="@+id/faq_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_settings"
+                        android:orientation="vertical"
+                        android:showDividers="middle" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/header_about"
+                    style="@style/Widget.App.SettingsHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_about" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.App.SettingsCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_settings"
+                        android:orientation="vertical"
+                        android:showDividers="middle">
+
+                        <include
+                            android:id="@+id/row_whats_new"
+                            layout="@layout/item_setting" />
+
+                        <include
+                            android:id="@+id/row_privacy"
+                            layout="@layout/item_setting" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/header_sample"
+                    style="@style/Widget.App.SettingsHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_sample" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.App.SettingsCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_settings"
+                        android:orientation="vertical"
+                        android:showDividers="middle">
+
+                        <include
+                            android:id="@+id/row_failure"
+                            layout="@layout/item_setting" />
+
+                        <include
+                            android:id="@+id/row_test_notification"
+                            layout="@layout/item_setting" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/home_app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        app:liftOnScrollTargetViewId="@id/home_list">
+
+        <!-- The title is large at the top of the list and shrinks into the toolbar while scrolling.
+             It belongs to CollapsingToolbarLayout; a title on the toolbar would not animate. -->
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            style="@style/Widget.App.CollapsingToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/app_bar_medium_subtitle"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+            app:subtitle="@string/home_greeting"
+            app:title="@string/app_name">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/home_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:elevation="0dp"
+                app:contentInsetStart="@dimen/screen_margin"
+                app:layout_collapseMode="pin"
+                app:titleMarginStart="0dp" />
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/home_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/home_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/list_edge_padding"
+                android:paddingBottom="@dimen/space_16"
+                tools:listitem="@layout/item_course_card" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <include
+            android:id="@+id/home_state"
+            layout="@layout/view_state" />
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head}}
+</head>
+<body>
+{{header}}
+<main id="main">
+
+<section class="band hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your AI agent, fluent in Material Design for Android</h1>
+      <p class="lead">A free skill for Claude Code, Cursor, GitHub Copilot, Gemini CLI and other agents. It gives them {{components}} component guides, an index of real Material names and a complete starter app, so they write Java and XML for phones and tablets from facts instead of guesses.</p>
+      <form class="install" id="install" onsubmit="return false">
+        <label for="agent">Your agent</label>
+        <select id="agent">{{agent_options}}</select>
+        <div class="cmd"><code id="install-cmd">npx github:{{repo}} init --ai claude</code><button type="button" class="btn copy" data-copy="#install-cmd">Copy</button></div>
+        <p class="small">Run it in your Android project folder. Needs Node.js 18 or newer and Git.</p>
+      </form>
+    </div>
+    <div class="devices">
+      <img class="tablet" src="img/tablet-courses.webp" width="1280" height="800" alt="Starter app on a tablet: navigation rail, course list and course detail side by side">
+      <img class="phone" src="img/phone-home.webp" width="540" height="1212" alt="Starter app on a phone: large title, continue card, subject chips and a course grid">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap split">
+    <div>
+      <h2>Agents invent Android styles. This one looks them up.</h2>
+      <p><code>Widget.Material3.Button.Tonal</code> looks right, but it has never existed, and the build fails. The skill ships an index of {{styles}} styles, {{attrs}} attributes and {{classes}} classes from Material Components 1.5.0 to {{material}}, each with the version that added it.</p>
+      <p>Before an agent finishes, it runs the checker. This is the real output for a small login layout in a project on Material 1.12.0.</p>
+      <p><a class="more" href="guide.html#check">How the checker works</a></p>
+    </div>
+    <figure class="term">
+      <figcaption>android-uipro check</figcaption>
+      <pre tabindex="0"><code>Failed: 1 | Warnings: 3 | Info: 0
+
+<b>unknown-api</b>  activity_login.xml:8
+@style/Widget.Material3.Button.Tonal does not
+exist in Material Components or AppCompat.
+Closest real name: Widget.Material3.Button.Icon,
+<mark>Widget.Material3.Button.TonalButton</mark>
+
+<b>hardcoded-string</b>  activity_login.xml:7
+android:text="Sign in": move to strings.xml
+
+<b>hardcoded-color</b>  activity_login.xml:7
+android:textColor="#6750A4": use a theme attribute
+
+<b>touch-target</b>  activity_login.xml:7
+android:layout_height="36dp" is below the 48dp
+minimum touch target</code></pre>
+    </figure>
+  </div>
+</section>
+
+<section class="band tint" id="theme">
+  <div class="wrap">
+    <h2>One brand color in, a whole theme out</h2>
+    <p class="lead">Pick a color. This page is themed by the same code the skill uses, so everything you see changes with it, and <code>colors.xml</code> is ready to copy.</p>
+    <div class="split">
+      <div>
+        <form class="seeds" id="seeds" onsubmit="return false">
+          <div class="dots" id="dots" role="group" aria-label="Example colors"></div>
+          <label for="seed">Your color</label>
+          <input type="color" id="seed" value="{{seed}}">
+          <output id="seed-hex" for="seed">{{seed}}</output>
+          <label for="variant">Style</label>
+          <select id="variant"><option value="brand">Brand</option><option value="tonal-spot">Tonal spot</option><option value="vibrant">Vibrant</option><option value="neutral">Neutral</option><option value="monochrome">Monochrome</option></select>
+        </form>
+        <div class="roles" id="roles"></div>
+        <p id="contrast" class="small" aria-live="polite"></p>
+      </div>
+      <div class="code">
+        <div class="bar"><div role="group" aria-label="Theme"><button type="button" class="tab" id="tab-light" aria-pressed="true">values</button><button type="button" class="tab" id="tab-dark" aria-pressed="false">values-night</button></div><button type="button" class="btn copy" data-copy="#colors-xml">Copy</button></div>
+        <pre tabindex="0"><code id="colors-xml">Loading colors.xml…</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="inside">
+  <div class="wrap">
+    <h2>What the agent gets</h2>
+    <dl class="facts">
+      <div><dt>{{components}}</dt><dd><strong>component guides.</strong> XML, Java, variants, do and don't rules, states, accessibility and common mistakes, from app bars and chips to split buttons and floating toolbars.</dd></div>
+      <div><dt>{{entries}}</dt><dd><strong>searchable entries.</strong> Components, {{screens}} screen patterns, tablet layouts, palettes, fonts, motion, accessibility and {{antipatterns}} things to avoid. All local: no network, no API key.</dd></div>
+      <div><dt>{{names}}</dt><dd><strong>real Material names.</strong> Each style, attribute and class has the library version it needs, so code fits the version your project already uses.</dd></div>
+      <div><dt>{{snippets}}</dt><dd><strong>compiled snippets.</strong> Every XML and Java example is built against the real libraries before it is published.</dd></div>
+    </dl>
+    <p><a class="btn big" href="browse.html">Browse the library</a></p>
+  </div>
+</section>
+
+<section class="band deep" id="starter">
+  <div class="wrap">
+    <h2>A whole app to start from, not a blank screen</h2>
+    <p class="lead">One command creates an Android Studio project in Java and XML, with your package name and your color.</p>
+    <div class="cmd"><code id="create-cmd">npx github:{{repo}} create MyApp --package com.example.myapp --seed "{{seed}}"</code><button type="button" class="btn copy" data-copy="#create-cmd">Copy</button></div>
+    <div class="shots" tabindex="0" role="group" aria-label="Screenshots of the starter app">
+      <figure><img src="img/phone-welcome.webp" width="540" height="1170" loading="lazy" alt="Welcome screen with the app logo and a Continue button"><figcaption>First start with logo, privacy policy and permission</figcaption></figure>
+      <figure><img src="img/phone-detail.webp" width="540" height="1170" loading="lazy" alt="Course detail with progress and chips to add to calendar and share"><figcaption>Detail screen with assist chips</figcaption></figure>
+      <figure><img src="img/phone-settings-dark.webp" width="540" height="1170" loading="lazy" alt="Settings in dark mode"><figcaption>Settings in the dark theme</figcaption></figure>
+      <figure class="wide"><img src="img/tablet-home.webp" width="1280" height="800" loading="lazy" alt="Home on a tablet with a navigation rail and a four column grid"><figcaption>Home on a tablet: navigation rail and four columns</figcaption></figure>
+      <figure class="wide"><img src="img/tablet-dark.webp" width="1280" height="800" loading="lazy" alt="List and detail side by side on a tablet in dark mode"><figcaption>List and detail side by side</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <h2>Working in three steps</h2>
+    <ol class="steps">
+      <li><h3>Install the skill</h3><p>Open a terminal in your Android project and run the command for your agent.</p><div class="cmd"><code id="s1">npx github:{{repo}} init --ai claude</code><button type="button" class="btn copy" data-copy="#s1">Copy</button></div></li>
+      <li><h3>Restart your agent</h3><p>It finds the new skill folder, for example <code>.claude/skills/android-ui-ux-pro-max</code>, when it starts.</p></li>
+      <li><h3>Ask in your own words</h3><p>Hindi, English or a mix all work, as far as your agent understands them.</p><ul class="asks"><li>Redesign the login screen with Material 3.</li><li>Add a dark theme to this app.</li><li>Make the course list work on tablets.</li><li>Check my layouts and fix what fails.</li></ul></li>
+    </ol>
+    <p><a class="more" href="guide.html">Read the full guide</a></p>
+  </div>
+</section>
+
+<section class="band tint" id="agents">
+  <div class="wrap">
+    <h2>Works with the agent you already use</h2>
+    <p>Install for one, several (<code>--ai claude,cursor</code>) or every agent found in the project (<code>--ai detected</code>).</p>
+    <div class="scroll"><table class="stack"><thead><tr><th scope="col">Agent</th><th scope="col">Option</th><th scope="col">Folder in your project</th><th scope="col">Path</th></tr></thead><tbody>{{agent_rows}}</tbody></table></div>
+    <p class="small">"Documented" means public docs or tools list this folder. "Convention" means it follows the agent's usual pattern but is unconfirmed. If your agent does not find the skill, <a href="https://github.com/{{repo}}/issues/new/choose">open an issue</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>Questions</h2>
+    <details><summary>Does it write Kotlin or Jetpack Compose?</summary><p>No, unless you ask your agent for it. The guides and the starter app are Java, XML layouts and Material Components for Android Views.</p></details>
+    <details><summary>Will it change my Gradle files or library versions?</summary><p>Installing only adds the skill folder. The skill tells agents to keep the Material version you have, and the checker reports code that needs a newer one.</p></details>
+    <details><summary>Does it send my code anywhere?</summary><p>The skill's own search, checker and generators run on your computer and make no network requests. Your AI agent still works the way its provider describes.</p></details>
+    <details><summary>Does a clean report mean my app is perfect?</summary><p>No. The checker reads files; it does not run your app. Try the screens on a phone and a tablet, with large text and with TalkBack.</p></details>
+    <details><summary>How do I remove it?</summary><p>Run <code>npx github:{{repo}} uninstall</code> in the project. Files you edited yourself are kept.</p></details>
+  </div>
+</section>
+</main>
+{{footer}}
+<script type="module" src="site.mjs"></script>
+<script type="module" src="theme.mjs"></script>
+</body>
+</html>

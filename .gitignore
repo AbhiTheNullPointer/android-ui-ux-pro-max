@@ -1,0 +1,16 @@
+node_modules/
+*.tgz
+.DS_Store
+.android-uipro-backup/
+coverage/
+.idea/
+.ignore/
+.kiro/
+
+# Starter app opened or built in place
+.gradle/
+skill/**/build/
+skill/**/local.properties
+
+# Built website
+_site/

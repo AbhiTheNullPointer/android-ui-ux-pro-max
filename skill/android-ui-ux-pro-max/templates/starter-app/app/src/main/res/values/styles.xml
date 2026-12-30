@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Reusable widget styles. Colors come from the theme, never from hex values. -->
+    <style name="Widget.App.SettingsHeader" parent="Widget.MaterialComponents.TextView">
+        <item name="android:paddingStart">@dimen/space_4</item>
+        <item name="android:paddingEnd">@dimen/space_4</item>
+        <item name="android:paddingTop">@dimen/space_24</item>
+        <item name="android:paddingBottom">@dimen/space_8</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.App.SettingsCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="shapeAppearance">?attr/shapeAppearanceCornerLarge</item>
+    </style>
+
+    <style name="Widget.App.SettingsRow" parent="">
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">76dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/space_16</item>
+        <item name="android:paddingEnd">@dimen/space_16</item>
+        <item name="android:paddingTop">@dimen/space_12</item>
+        <item name="android:paddingBottom">@dimen/space_12</item>
+    </style>
+
+    <!-- Medium flexible app bar, without and with a subtitle -->
+    <dimen name="app_bar_medium">112dp</dimen>
+    <dimen name="app_bar_medium_subtitle">136dp</dimen>
+
+    <!-- Medium flexible app bar: larger title that may take two lines, optional subtitle.
+         Theme.Material3Expressive.* has these type sizes built in. -->
+    <style name="Widget.App.CollapsingToolbar" parent="Widget.Material3.CollapsingToolbar.Medium">
+        <item name="expandedSubtitleTextAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="expandedSubtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="collapsedSubtitleTextAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="collapsedSubtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="expandedTitleMarginEnd">@dimen/screen_margin</item>
+        <item name="expandedTitleMarginStart">@dimen/screen_margin</item>
+        <item name="expandedTitleTextAppearance">?attr/textAppearanceHeadlineMedium</item>
+        <item name="extraMultilineHeightEnabled">true</item>
+        <item name="titleMaxLines">2</item>
+    </style>
+
+    <style name="Widget.App.WelcomeTitle" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textAppearance">?attr/textAppearanceHeadlineLarge</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.App.LongText" parent="Widget.MaterialComponents.TextView">
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Shown while the app starts; MainActivity then switches to Theme.App. The background must equal the
+         first screen's, or the hand-over flashes. -->
+    <style name="Theme.App.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/md_theme_surface</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="windowSplashScreenAnimationDuration">950</item>
+        <item name="postSplashScreenTheme">@style/Theme.App</item>
+    </style>
+
+</resources>

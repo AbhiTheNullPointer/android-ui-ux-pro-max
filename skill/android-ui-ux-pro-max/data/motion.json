@@ -1,0 +1,336 @@
+{
+  "domain": "motion",
+  "description": "Material motion and interaction guidance with Java + XML implementations",
+  "entries": [
+    {
+      "id": "durations-easing",
+      "name": "Durations and easing",
+      "keywords": [
+        "duration",
+        "easing",
+        "timing",
+        "motion tokens"
+      ],
+      "summary": "Short 50-200ms (small elements), medium 250-400ms, long 450-600ms. Emphasized easing for large entering/exiting; standard for utility. Use theme attributes in 1.10+: motionDurationMedium2, motionEasingEmphasizedInterpolator.",
+      "java": [
+        "View view = findViewById(R.id.content);",
+        "int duration = MotionUtils.resolveThemeDuration(this, com.google.android.material.R.attr.motionDurationMedium2, 300);",
+        "TimeInterpolator easing = MotionUtils.resolveThemeInterpolator(this,",
+        "        com.google.android.material.R.attr.motionEasingEmphasizedInterpolator, new FastOutSlowInInterpolator());",
+        "view.animate().alpha(1f).setDuration(duration).setInterpolator(easing).start();"
+      ]
+    },
+    {
+      "id": "spring-motion",
+      "name": "Spring motion (M3 Expressive)",
+      "keywords": [
+        "spring",
+        "physics",
+        "expressive",
+        "motionspring",
+        "bounce",
+        "motion scheme"
+      ],
+      "summary": "Theme springs from Material 1.13: \"spatial\" for position, size and shape (may overshoot), \"effects\" for color and alpha (never overshoots). Fast for small parts, default for most, slow for full screen.",
+      "gradle": [
+        "implementation 'androidx.dynamicanimation:dynamicanimation:1.1.0'"
+      ],
+      "java": [
+        "View card = findViewById(R.id.card);",
+        "SpringForce spring = MotionUtils.resolveThemeSpringForce(this,",
+        "        com.google.android.material.R.attr.motionSpringDefaultSpatial, 0);",
+        "SpringAnimation move = new SpringAnimation(card, DynamicAnimation.TRANSLATION_Y);",
+        "move.setSpring(spring.setFinalPosition(0f));",
+        "card.setTranslationY(card.getHeight());",
+        "move.start();"
+      ]
+    },
+    {
+      "id": "fragment-shared-axis",
+      "name": "Fragment transitions (shared axis)",
+      "keywords": [
+        "fragment transition",
+        "shared axis",
+        "forward backward",
+        "navigation transition",
+        "materialsharedaxis"
+      ],
+      "summary": "MaterialSharedAxis for peer navigation within a flow (X for forward/back steps, Z for parent-child).",
+      "java": [
+        "// In onCreate() of the fragment you leave",
+        "Fragment list = new Fragment();",
+        "list.setExitTransition(new MaterialSharedAxis(MaterialSharedAxis.X, true));",
+        "list.setReenterTransition(new MaterialSharedAxis(MaterialSharedAxis.X, false));",
+        "// In onCreate() of the fragment you open",
+        "Fragment detail = new Fragment();",
+        "detail.setEnterTransition(new MaterialSharedAxis(MaterialSharedAxis.X, true));",
+        "detail.setReturnTransition(new MaterialSharedAxis(MaterialSharedAxis.X, false));"
+      ]
+    },
+    {
+      "id": "fade-through",
+      "name": "Fade through",
+      "keywords": [
+        "fade through",
+        "bottom navigation transition",
+        "unrelated destinations",
+        "materialfadethrough"
+      ],
+      "summary": "MaterialFadeThrough for switching between unrelated top-level destinations such as bottom navigation tabs.",
+      "java": [
+        "// Between top-level destinations. Inside a Fragment call these in onCreate().",
+        "Fragment fragment = new Fragment();",
+        "fragment.setEnterTransition(new MaterialFadeThrough());",
+        "fragment.setExitTransition(new MaterialFadeThrough());"
+      ]
+    },
+    {
+      "id": "container-transform",
+      "name": "Container transform / shared element",
+      "keywords": [
+        "shared element",
+        "container transform",
+        "activity transition",
+        "hero",
+        "card to detail",
+        "materialcontainertransform"
+      ],
+      "summary": "A card grows into the detail fragment. Shared elements need the same transitionName at both ends and a unique one per list item.",
+      "xml": [
+        "<!-- res/layout/fragment_detail.xml -->",
+        "<FrameLayout",
+        "    xmlns:android=\"http://schemas.android.com/apk/res/android\"",
+        "    android:id=\"@+id/detail_root\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"match_parent\"",
+        "    android:transitionName=\"detail_root\" />"
+      ],
+      "java": [
+        "// List fragment, when a card is tapped",
+        "void openDetail(@NonNull Fragment list, @NonNull View card, long id) {",
+        "    ViewCompat.setTransitionName(card, \"card_\" + id); // better: set it in onBindViewHolder",
+        "    list.setExitTransition(new Hold());",
+        "    list.setReenterTransition(new Hold());",
+        "    list.getParentFragmentManager().beginTransaction()",
+        "            .setReorderingAllowed(true)",
+        "            .addSharedElement(card, \"detail_root\")",
+        "            .replace(R.id.nav_host, new DetailFragment())",
+        "            .addToBackStack(null)",
+        "            .commit();",
+        "}",
+        "",
+        "public class DetailFragment extends Fragment {",
+        "    public DetailFragment() {",
+        "        super(R.layout.fragment_detail);",
+        "    }",
+        "",
+        "    @Override",
+        "    public void onCreate(@Nullable Bundle savedInstanceState) {",
+        "        super.onCreate(savedInstanceState);",
+        "        MaterialContainerTransform transform = new MaterialContainerTransform();",
+        "        transform.setDrawingViewId(R.id.nav_host);",
+        "        transform.setScrimColor(Color.TRANSPARENT);",
+        "        transform.setAllContainerColors(MaterialColors.getColor(requireContext(),",
+        "                com.google.android.material.R.attr.colorSurface, Color.TRANSPARENT));",
+        "        setSharedElementEnterTransition(transform);",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "id": "recyclerview-animations",
+      "name": "RecyclerView item animations",
+      "keywords": [
+        "recyclerview animation",
+        "itemanimator",
+        "diffutil",
+        "list animation",
+        "insert remove"
+      ],
+      "summary": "DefaultItemAnimator animates ListAdapter changes. Keep stable IDs, avoid notifyDataSetChanged, shorten durations for long lists.",
+      "java": [
+        "RecyclerView list = findViewById(R.id.list);",
+        "DefaultItemAnimator animator = new DefaultItemAnimator();",
+        "animator.setSupportsChangeAnimations(false); // no flash when one row updates",
+        "list.setItemAnimator(animator);"
+      ]
+    },
+    {
+      "id": "expand-collapse",
+      "name": "Expand / collapse (accordion, FAQ, expandable card)",
+      "keywords": [
+        "expand",
+        "collapse",
+        "accordion",
+        "expandable card",
+        "expandable list",
+        "faq",
+        "help",
+        "show more",
+        "transitionmanager"
+      ],
+      "summary": "Tapping the header shows or hides the content below it. Bounds and fade run together with the theme's motion tokens, the arrow turns, and screen readers hear the state. Complete list with saved state: complete-screens/expandable-faq-complete.",
+      "java": [
+        "ViewGroup container = findViewById(R.id.expand_container);",
+        "View header = findViewById(R.id.expand_header);",
+        "View details = findViewById(R.id.expand_details);",
+        "View arrow = findViewById(R.id.expand_arrow);",
+        "int duration = MotionUtils.resolveThemeDuration(this, com.google.android.material.R.attr.motionDurationMedium2, 300);",
+        "header.setOnClickListener(v -> {",
+        "    boolean open = details.getVisibility() != View.VISIBLE;",
+        "    TransitionSet change = new TransitionSet().addTransition(new ChangeBounds()).addTransition(new Fade());",
+        "    change.setOrdering(TransitionSet.ORDERING_TOGETHER);",
+        "    change.setDuration(duration);",
+        "    TransitionManager.beginDelayedTransition(container, change);",
+        "    details.setVisibility(open ? View.VISIBLE : View.GONE);",
+        "    arrow.animate().rotation(open ? 180f : 0f).setDuration(duration).start();",
+        "    ViewCompat.setStateDescription(header, getString(open ? R.string.state_expanded : R.string.state_collapsed));",
+        "});"
+      ],
+      "xml": [
+        "<com.google.android.material.card.MaterialCardView",
+        "    style=\"@style/Widget.Material3.CardView.Filled\"",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\">",
+        "",
+        "    <LinearLayout",
+        "        android:id=\"@+id/expand_container\"",
+        "        android:layout_width=\"match_parent\"",
+        "        android:layout_height=\"wrap_content\"",
+        "        android:orientation=\"vertical\">",
+        "",
+        "        <LinearLayout",
+        "            android:id=\"@+id/expand_header\"",
+        "            android:layout_width=\"match_parent\"",
+        "            android:layout_height=\"wrap_content\"",
+        "            android:background=\"?attr/selectableItemBackground\"",
+        "            android:gravity=\"center_vertical\"",
+        "            android:minHeight=\"64dp\"",
+        "            android:orientation=\"horizontal\"",
+        "            android:paddingStart=\"16dp\"",
+        "            android:paddingEnd=\"16dp\">",
+        "",
+        "            <TextView",
+        "                android:layout_width=\"0dp\"",
+        "                android:layout_height=\"wrap_content\"",
+        "                android:layout_weight=\"1\"",
+        "                android:text=\"@string/expand_title\"",
+        "                android:textAppearance=\"?attr/textAppearanceTitleMedium\" />",
+        "",
+        "            <ImageView",
+        "                android:id=\"@+id/expand_arrow\"",
+        "                android:layout_width=\"24dp\"",
+        "                android:layout_height=\"24dp\"",
+        "                android:importantForAccessibility=\"no\"",
+        "                app:srcCompat=\"@drawable/ic_expand_more\"",
+        "                app:tint=\"?attr/colorOnSurfaceVariant\" />",
+        "        </LinearLayout>",
+        "",
+        "        <TextView",
+        "            android:id=\"@+id/expand_details\"",
+        "            android:layout_width=\"match_parent\"",
+        "            android:layout_height=\"wrap_content\"",
+        "            android:paddingStart=\"16dp\"",
+        "            android:paddingEnd=\"16dp\"",
+        "            android:paddingBottom=\"16dp\"",
+        "            android:text=\"@string/expand_text\"",
+        "            android:textAppearance=\"?attr/textAppearanceBodyMedium\"",
+        "            android:textColor=\"?attr/colorOnSurfaceVariant\"",
+        "            android:visibility=\"gone\" />",
+        "    </LinearLayout>",
+        "</com.google.android.material.card.MaterialCardView>"
+      ],
+      "mistakes": [
+        "Passing only the card to beginDelayedTransition when other views below it move too: they jump. Pass their common parent",
+        "Losing the open state on rotation: keep it in a field and in onSaveInstanceState",
+        "A click listener on the arrow only: the whole header must be the target"
+      ]
+    },
+    {
+      "id": "ripple-state",
+      "name": "Ripple and state transitions",
+      "keywords": [
+        "ripple",
+        "state",
+        "pressed",
+        "foreground",
+        "selectable"
+      ],
+      "summary": "Material components include ripple. For custom views use ?attr/selectableItemBackground or ?attr/selectableItemBackgroundBorderless as background/foreground.",
+      "xml": [
+        "<LinearLayout",
+        "    android:layout_width=\"match_parent\"",
+        "    android:layout_height=\"wrap_content\"",
+        "    android:background=\"?attr/selectableItemBackground\"",
+        "    android:clickable=\"true\"",
+        "    android:focusable=\"true\"",
+        "    android:minHeight=\"48dp\" />"
+      ]
+    },
+    {
+      "id": "bottom-sheet-animation",
+      "name": "Bottom sheet motion",
+      "keywords": [
+        "bottom sheet",
+        "sheet animation",
+        "peek",
+        "expand"
+      ],
+      "summary": "BottomSheetBehavior animates between states; use setState, setPeekHeight(height, true) and callbacks for scrim/fab choreography. Keep custom animations short.",
+      "java": [
+        "BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(findViewById(R.id.bottom_sheet));",
+        "behavior.setPeekHeight(getResources().getDimensionPixelSize(R.dimen.space_64), true);",
+        "behavior.setState(BottomSheetBehavior.STATE_EXPANDED);"
+      ]
+    },
+    {
+      "id": "progress-animation",
+      "name": "Progress animations",
+      "keywords": [
+        "progress animation",
+        "determinate",
+        "smooth progress",
+        "indeterminate"
+      ],
+      "summary": "setProgressCompat(value, true) animates determinate indicators. Indeterminate animation is built in; configure showDelay/minHideDelay.",
+      "java": [
+        "LinearProgressIndicator progress = findViewById(R.id.progress);",
+        "progress.setProgressCompat(70, true);"
+      ]
+    },
+    {
+      "id": "reduced-motion",
+      "name": "Respect reduced motion",
+      "keywords": [
+        "reduce motion",
+        "animator duration scale",
+        "accessibility",
+        "remove animations"
+      ],
+      "summary": "When the user disables animations (Settings.Global.ANIMATOR_DURATION_SCALE = 0), skip or shorten custom animations. Platform animators already scale.",
+      "java": [
+        "// Works from API 17. ValueAnimator.areAnimatorsEnabled() does the same from API 26.",
+        "float scale = android.provider.Settings.Global.getFloat(",
+        "        getContentResolver(), android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f);",
+        "boolean animate = scale > 0f;"
+      ]
+    },
+    {
+      "id": "loading-animation",
+      "name": "Loading animations",
+      "keywords": [
+        "lottie",
+        "skeleton",
+        "shimmer",
+        "loading animation",
+        "animated vector"
+      ],
+      "summary": "Prefer Material progress indicators. For branded loaders use AnimatedVectorDrawable; third-party libraries (Lottie, Shimmer) are optional and must be added only when requested.",
+      "java": [
+        "ImageView image = findViewById(R.id.loading_image);",
+        "Drawable drawable = image.getDrawable();",
+        "if (drawable instanceof Animatable) ((Animatable) drawable).start();"
+      ]
+    }
+  ]
+}

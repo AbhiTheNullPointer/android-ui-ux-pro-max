@@ -1,0 +1,276 @@
+{
+  "domain": "complete-screens",
+  "description": "Complete screen implementations with XML layout, Java Activity/Fragment, all required resources, light/dark, phone and tablet. Each entry is production-ready, not a skeleton.",
+  "entries": [
+    {
+      "id": "education-dashboard-complete",
+      "name": "Education home dashboard (complete)",
+      "keywords": [
+        "education",
+        "dashboard",
+        "courses",
+        "learning",
+        "progress",
+        "complete",
+        "java",
+        "xml",
+        "collapsing toolbar"
+      ],
+      "summary": "Dashboard in one RecyclerView: greeting, continue-learning card, subject chips and an adaptive course grid, with loading, empty, error and content states. Phone and tablet.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. Rename the package and replace CourseRepository with real data. For a new app run: create <dir> --package <name>.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/ui/home/HomeFragment.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/home/HomeHeaderAdapter.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/CourseAdapter.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/CoursesViewModel.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/UiState.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/StateViews.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/AdaptiveGrid.java",
+        "templates/starter-app/app/src/main/java/com/example/app/data/Course.java",
+        "templates/starter-app/app/src/main/java/com/example/app/data/CourseRepository.java",
+        "templates/starter-app/app/src/main/res/layout/fragment_home.xml",
+        "templates/starter-app/app/src/main/res/layout/item_home_header.xml",
+        "templates/starter-app/app/src/main/res/layout/item_course_card.xml",
+        "templates/starter-app/app/src/main/res/layout/item_filter_chip.xml",
+        "templates/starter-app/app/src/main/res/layout/view_state.xml",
+        "templates/starter-app/app/src/main/res/values/strings.xml",
+        "templates/starter-app/app/src/main/java/com/example/app/util/AppBars.java"
+      ]
+    },
+    {
+      "id": "login-screen-complete",
+      "name": "Login screen – complete implementation",
+      "keywords": [
+        "login",
+        "sign in",
+        "authentication",
+        "complete",
+        "validation",
+        "form"
+      ],
+      "summary": "Email and password form: validation on blur and submit, loading state, failure message, keyboard insets, autofill. Two-column brand layout from 840dp.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. Rename the package and replace CourseRepository with real data. For a new app run: create <dir> --package <name>.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/ui/auth/LoginActivity.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/auth/LoginViewModel.java",
+        "templates/starter-app/app/src/main/res/layout/activity_login.xml",
+        "templates/starter-app/app/src/main/res/layout-w840dp/activity_login.xml",
+        "templates/starter-app/app/src/main/res/layout/view_login_form.xml"
+      ]
+    },
+    {
+      "id": "settings-screen-complete",
+      "name": "Settings screen – complete implementation",
+      "keywords": [
+        "settings",
+        "preferences",
+        "theme toggle",
+        "dark mode",
+        "switch",
+        "complete",
+        "about",
+        "privacy policy",
+        "logo",
+        "icons",
+        "collapsing title",
+        "help"
+      ],
+      "summary": "Collapsing title. Grouped cards with an icon tile per row, an app card with logo and version, theme chooser, wallpaper colors, notification state, expandable help, what's new, privacy policy and About. Changes apply immediately. Content is capped at 640dp on tablets.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. Rename the package and replace CourseRepository with real data. For a new app run: create <dir> --package <name>.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/ui/settings/SettingsFragment.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/settings/AboutDialog.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/settings/PrivacySheet.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/ThemeManager.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/Notifications.java",
+        "templates/starter-app/app/src/main/res/layout/fragment_settings.xml",
+        "templates/starter-app/app/src/main/res/layout/item_setting.xml",
+        "templates/starter-app/app/src/main/res/layout/dialog_about.xml",
+        "templates/starter-app/app/src/main/res/layout/sheet_privacy.xml",
+        "templates/starter-app/app/src/main/res/drawable/bg_icon_tile.xml",
+        "templates/starter-app/app/src/main/res/drawable/divider_settings.xml",
+        "templates/starter-app/app/src/main/res/color/brand_surface.xml",
+        "templates/starter-app/app/src/main/res/color-night/brand_surface.xml",
+        "templates/starter-app/app/src/main/res/values/styles.xml",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/settings/FaqList.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/AppBars.java",
+        "templates/starter-app/app/src/main/res/layout/item_faq.xml"
+      ]
+    },
+    {
+      "id": "list-detail-complete",
+      "name": "List-detail for phone and tablet (complete)",
+      "keywords": [
+        "list detail",
+        "two pane",
+        "master detail",
+        "courses",
+        "tablet",
+        "slidingpanelayout",
+        "complete",
+        "search",
+        "search bar",
+        "search view",
+        "chips",
+        "suggestion chips",
+        "input chips",
+        "assist chips",
+        "recent searches"
+      ],
+      "summary": "List and detail panes side by side on tablets and stacked on phones, with correct Back, selection that survives rotation and resize, and a placeholder. A SearchBar opens a SearchView: the full screen on phones, the list side on tablets. The empty search page shows recent searches (input chips) and ideas (suggestion chips); the detail has assist chips.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. Rename the package and replace CourseRepository with real data. For a new app run: create <dir> --package <name>.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/ui/courses/CoursesFragment.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/CoursesViewModel.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/CourseAdapter.java",
+        "templates/starter-app/app/src/main/res/layout/fragment_courses.xml",
+        "templates/starter-app/app/src/main/res/layout/view_course_detail.xml",
+        "templates/starter-app/app/src/main/java/com/example/app/MainActivity.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/Insets.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/courses/SearchStart.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/AppPrefs.java",
+        "templates/starter-app/app/src/main/res/layout/view_search_start.xml",
+        "templates/starter-app/app/src/main/res/layout/item_input_chip.xml",
+        "templates/starter-app/app/src/main/res/layout/item_suggestion_chip.xml"
+      ]
+    },
+    {
+      "id": "adaptive-shell-complete",
+      "name": "App shell with adaptive navigation (complete)",
+      "keywords": [
+        "navigation",
+        "app shell",
+        "main activity",
+        "bottom navigation",
+        "navigation rail",
+        "tablet",
+        "scaffold",
+        "complete"
+      ],
+      "summary": "Single Activity: bottom navigation on phones, rail from 600dp, expanded rail from 1200dp, edge-to-edge insets and Navigation component.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. Rename the package and replace CourseRepository with real data. For a new app run: create <dir> --package <name>.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/MainActivity.java",
+        "templates/starter-app/app/src/main/java/com/example/app/App.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/Insets.java",
+        "templates/starter-app/app/src/main/res/layout/activity_main.xml",
+        "templates/starter-app/app/src/main/res/layout-w600dp/activity_main.xml",
+        "templates/starter-app/app/src/main/res/layout-w1200dp/activity_main.xml",
+        "templates/starter-app/app/src/main/res/menu/navigation_main.xml",
+        "templates/starter-app/app/src/main/res/navigation/nav_graph.xml",
+        "templates/starter-app/app/src/main/AndroidManifest.xml"
+      ]
+    },
+    {
+      "id": "animated-splash-complete",
+      "name": "Animated logo and splash screen – complete implementation",
+      "keywords": [
+        "splash",
+        "splash screen",
+        "logo",
+        "animated logo",
+        "animated vector",
+        "launcher icon",
+        "app start",
+        "branding"
+      ],
+      "summary": "Logo drawn and animated in XML, used by the splash screen (moves on Android 12+, still before), the launcher icon, the welcome screen and About.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. Draw your own mark first; the graduation cap belongs to the sample. Rules: references/logo-splash-first-run.md.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/util/AnimatedLogo.java",
+        "templates/starter-app/app/src/main/java/com/example/app/MainActivity.java",
+        "templates/starter-app/app/src/main/res/drawable/logo_animated.xml",
+        "templates/starter-app/app/src/main/res/drawable/ic_logo.xml",
+        "templates/starter-app/app/src/main/res/drawable/ic_launcher_foreground.xml",
+        "templates/starter-app/app/src/main/res/values/drawables.xml",
+        "templates/starter-app/app/src/main/res/values-v31/drawables.xml",
+        "templates/starter-app/app/src/main/res/values/styles.xml",
+        "templates/starter-app/app/src/main/AndroidManifest.xml"
+      ]
+    },
+    {
+      "id": "first-run-complete",
+      "name": "First start: welcome, privacy policy, permission – complete implementation",
+      "keywords": [
+        "first run",
+        "first start",
+        "first launch",
+        "onboarding",
+        "welcome",
+        "get started",
+        "privacy",
+        "privacy policy",
+        "consent",
+        "permission",
+        "notification permission",
+        "complete"
+      ],
+      "summary": "Three steps with progress bar and animated logo: features, privacy policy with a checkbox, notification permission with \"Not now\". Two panes on wide tablets. Keeps the step on rotation.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. Replace the sample privacy text with the real policy and ask only for permissions the app uses.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/ui/welcome/WelcomeFragment.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/welcome/FeatureList.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/AppPrefs.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/Notifications.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/AnimatedLogo.java",
+        "templates/starter-app/app/src/main/java/com/example/app/MainActivity.java",
+        "templates/starter-app/app/src/main/res/layout/fragment_welcome.xml",
+        "templates/starter-app/app/src/main/res/layout-w840dp/fragment_welcome.xml",
+        "templates/starter-app/app/src/main/res/layout/view_welcome_pages.xml",
+        "templates/starter-app/app/src/main/res/layout/item_feature.xml",
+        "templates/starter-app/app/src/main/res/drawable/bg_brand_pane.xml",
+        "templates/starter-app/app/src/main/res/values/strings.xml"
+      ]
+    },
+    {
+      "id": "whats-new-complete",
+      "name": "What's new after an update – complete implementation",
+      "keywords": [
+        "whats new",
+        "what is new",
+        "changelog",
+        "release notes",
+        "update",
+        "news",
+        "bottom sheet",
+        "complete"
+      ],
+      "summary": "Bottom sheet with logo, version and three entries. Shown once after an update, never to new users, and available in the settings.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. With each release raise versionCode and rewrite the whats_new_* arrays and WhatsNewSheet.ICONS.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/ui/welcome/WhatsNewSheet.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/welcome/FeatureList.java",
+        "templates/starter-app/app/src/main/java/com/example/app/util/AppPrefs.java",
+        "templates/starter-app/app/src/main/java/com/example/app/MainActivity.java",
+        "templates/starter-app/app/src/main/res/layout/sheet_whats_new.xml",
+        "templates/starter-app/app/src/main/res/layout/item_feature.xml",
+        "templates/starter-app/app/src/main/res/values/strings.xml"
+      ]
+    },
+    {
+      "id": "expandable-faq-complete",
+      "name": "Expandable help / FAQ list – complete implementation",
+      "keywords": [
+        "faq",
+        "help",
+        "expand",
+        "collapse",
+        "accordion",
+        "expandable list",
+        "expandable card",
+        "questions",
+        "complete"
+      ],
+      "summary": "Questions in a rounded card that open and close with animation. The cards below move along, several answers can be open, and the open ones survive rotation and tab changes.",
+      "howToUse": "Read these files and adapt them; they are part of one project that builds and was run on phone and tablet sizes. Questions and answers are the arrays faq_questions and faq_answers.",
+      "files": [
+        "templates/starter-app/app/src/main/java/com/example/app/ui/settings/FaqList.java",
+        "templates/starter-app/app/src/main/java/com/example/app/ui/settings/SettingsFragment.java",
+        "templates/starter-app/app/src/main/res/layout/item_faq.xml",
+        "templates/starter-app/app/src/main/res/layout/fragment_settings.xml",
+        "templates/starter-app/app/src/main/res/drawable/ic_expand_more.xml",
+        "templates/starter-app/app/src/main/res/values/strings.xml"
+      ]
+    }
+  ]
+}

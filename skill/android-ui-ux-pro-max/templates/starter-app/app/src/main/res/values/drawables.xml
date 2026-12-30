@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Before Android 12 the system shows a still splash icon. values-v31 has the animated one. -->
+    <drawable name="splash_logo">@drawable/ic_logo</drawable>
+</resources>

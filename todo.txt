@@ -1,0 +1,790 @@
+# TASK: UPGRADE ANDROID UI/UX PRO MAX TO PROFESSIONAL ANDROID DESIGN ENGINE
+
+You are working inside my existing open-source project:
+
+**Android UI/UX Pro Max**
+
+Your task is to deeply analyze and upgrade the existing skill so it becomes a professional-grade Android UI/UX design and implementation engine.
+
+Do not create a new unrelated project.
+
+Do not simply add documentation or a few design examples.
+
+Improve the existing skill, its knowledge base, design datasets, code-generation instructions, templates, validation rules, and agent workflows.
+
+The final objective is:
+
+Whenever an AI agent uses this skill inside an Android Studio project, it should behave like a senior Android UI/UX designer and Java + XML engineer capable of creating complete, beautiful, responsive, production-quality Android applications.
+
+## 1. FIRST: ANALYZE THE EXISTING PROJECT
+
+Before making changes, inspect the entire existing repository.
+
+Understand:
+
+- Existing SKILL.md
+- Existing skill instructions
+- Design datasets
+- JSON structures
+- Search and ranking engine
+- Material Design references
+- XML templates
+- Java examples
+- CLI implementation
+- Agent installation system
+- Existing documentation
+- Existing tests
+
+Identify:
+
+1. Missing design capabilities.
+2. Incomplete Material 3 knowledge.
+3. Weak Java/XML implementation examples.
+4. Missing phone and tablet design patterns.
+5. Missing adaptive layout strategies.
+6. Incomplete typography and font selection.
+7. Poor color generation logic.
+8. Missing dark/light theme support.
+9. Missing component implementation examples.
+10. Weak UI quality validation.
+
+Preserve existing functionality and architecture.
+
+Do not delete working features.
+
+Create an improvement plan internally and immediately start implementation.
+
+# 2. PRIMARY TECHNOLOGY REQUIREMENTS
+
+The skill must specialize in:
+
+- Java
+- XML
+- Android Studio
+- Material Design 3
+- Material Components for Android Views
+- AndroidX
+- ConstraintLayout
+- RecyclerView
+- AppCompat
+- WindowInsets
+- Adaptive Android layouts
+
+Strict rules:
+
+- Java must be the primary programming language.
+- XML must be the primary UI implementation format.
+- Never generate Kotlin by default.
+- Never generate Jetpack Compose by default.
+- Never replace an existing Java/XML application with Compose.
+- Do not generate pseudo-code when complete implementation is requested.
+- Generate actual working Java classes and XML resources.
+- Respect the project's existing Gradle and dependency versions.
+
+# 3. PROFESSIONAL PHONE + TABLET DESIGN ENGINE
+
+THIS IS ONE OF THE MOST IMPORTANT UPGRADES.
+
+The skill must understand that an Android application should not use the same layout on every screen size.
+
+It must generate adaptive interfaces for:
+
+A. Compact phones
+B. Medium phones and large phones
+C. Small tablets
+D. Large tablets
+E. Landscape phones
+F. Landscape tablets
+G. Foldable devices
+H. Resizable multi-window applications
+
+Do not just stretch the phone layout to fit a tablet.
+
+Create genuinely adaptive layouts.
+
+## Adaptive layout behavior
+
+The skill should automatically select suitable navigation and content structures.
+
+Examples:
+
+Compact phone:
+- Bottom navigation
+- Single-column layouts
+- Compact top app bar
+- Full-width cards
+- Appropriate vertical scrolling
+
+Medium-width device:
+- Navigation rail where appropriate
+- Two-column content where useful
+- Larger card layouts
+- Better content spacing
+
+Expanded tablet:
+- Navigation drawer or rail
+- Multi-column dashboards
+- List-detail layouts
+- Two-pane or three-pane interfaces
+- Wider content containers
+- Appropriate maximum content width
+
+Landscape:
+- Recalculate available content space.
+- Avoid excessively stretched forms.
+- Use side-by-side content when appropriate.
+- Keep navigation accessible.
+
+## Required Android implementation
+
+Use:
+
+- Window size classes
+- WindowMetrics
+- WindowInsets
+- ConstraintLayout
+- GridLayout or RecyclerView GridLayoutManager
+- Resource qualifiers
+- Alternative layouts
+- Appropriate navigation components
+
+Investigate current AndroidX WindowManager support and use Java-compatible APIs.
+
+Implement adaptive layouts through proper XML and Java.
+
+Create resource examples such as:
+
+res/
+  layout/
+    activity_main.xml
+    fragment_dashboard.xml
+
+  layout-sw600dp/
+    activity_main.xml
+    fragment_dashboard.xml
+
+  layout-sw720dp/
+    activity_main.xml
+    fragment_dashboard.xml
+
+  values/
+    dimens.xml
+
+  values-sw600dp/
+    dimens.xml
+
+  values-sw720dp/
+    dimens.xml
+
+These are examples, not rigid requirements. Choose the correct resource qualifiers and runtime adaptation strategy for each screen.
+
+The skill must understand the difference between smallest-width qualifiers and actual available window width.
+
+Do not use hardcoded device model checks.
+
+## Adaptive design intelligence
+
+Before generating a screen, analyze:
+
+- Available window width
+- Available window height
+- Orientation
+- Navigation requirements
+- Content density
+- Number of content columns
+- Maximum readable content width
+- Touch target sizes
+
+Create proper responsive rules.
+
+# 4. MATERIAL DESIGN 3 COMPLETE IMPLEMENTATION
+
+Upgrade the knowledge base to cover Material Design 3 thoroughly.
+
+Include:
+
+- Material 3 Foundations
+- Material 3 Components
+- Material 3 Expressive concepts
+- Material You
+- Dynamic Color
+- Typography
+- Shape system
+- Elevation
+- Motion
+- Navigation
+- Accessibility
+- Responsive design
+- Component interaction states
+
+The generated application should feel like a professionally designed native Android application.
+
+Do not blindly use rounded cards everywhere.
+
+Use the correct Material 3 component for each situation.
+
+Use official Material Components APIs and verify attributes against the actual dependency version.
+
+Clearly distinguish stable Views APIs, deprecated APIs, maintenance-mode libraries and experimental APIs.
+
+# 5. INTELLIGENT DYNAMIC COLOR ENGINE
+
+Create a powerful color selection and generation system.
+
+The skill must not randomly choose colors.
+
+It must intelligently select a color palette according to:
+
+- Application category
+- Brand identity
+- Target audience
+- Application purpose
+- Existing project colors
+- User preferences
+- Desired visual personality
+- Accessibility requirements
+
+Examples:
+
+Education application:
+- Trustworthy
+- Friendly
+- Clear
+- Focus-oriented
+
+Finance application:
+- Professional
+- Trustworthy
+- High readability
+
+Productivity application:
+- Focused
+- Minimal
+- Low visual distraction
+
+Media application:
+- Immersive
+- Visually rich
+- Strong content hierarchy
+
+Developer application:
+- Technical
+- Professional
+- High contrast
+
+## Color generation requirements
+
+Generate complete Material 3 semantic palettes:
+
+- Primary
+- On Primary
+- Primary Container
+- On Primary Container
+- Secondary
+- On Secondary
+- Secondary Container
+- Tertiary
+- Background
+- On Background
+- Surface
+- On Surface
+- Surface Variant
+- On Surface Variant
+- Outline
+- Outline Variant
+- Error
+- On Error
+- Inverse Surface
+- Inverse On Surface
+
+Also cover appropriate surface-container roles supported by the target Material implementation.
+
+Support:
+
+1. Custom brand palette.
+2. Tonal palette generation.
+3. Light theme.
+4. Dark theme.
+5. Dynamic Android wallpaper colors where supported.
+6. Semantic state colors.
+7. Accessible contrast.
+8. Consistent component colors.
+
+## Important implementation rules
+
+- Do not scatter hexadecimal colors throughout XML.
+- Use semantic color resources and theme attributes.
+- Keep light and dark palettes consistent.
+- Do not make dark mode a simple color inversion.
+- Maintain readable text contrast.
+- Avoid excessive gradients.
+- Avoid random accent colors.
+- Preserve existing brand colors when they are already established.
+
+Generate complete:
+
+colors.xml
+colors.xml for night mode where appropriate
+themes.xml
+themes.xml for night mode
+styles.xml
+
+Implement Java-compatible dynamic color handling where supported by the actual library and SDK.
+
+Provide a graceful fallback for unsupported devices.
+
+# 6. INTELLIGENT TYPOGRAPHY AND FONT SELECTION ENGINE
+
+THIS IS ANOTHER CRITICAL REQUIREMENT.
+
+The skill must intelligently choose typography based on the application.
+
+Do not use Roboto everywhere without considering the design.
+
+Do not randomly download fonts.
+
+Before selecting a font, analyze:
+
+- Application category
+- Brand personality
+- Existing typography
+- Language requirements
+- Readability
+- Font weights available
+- Font licensing
+- Android compatibility
+- Performance
+
+## Font categories
+
+Provide recommendations for:
+
+1. Modern Sans Serif
+2. Professional Sans Serif
+3. Geometric Sans Serif
+4. Humanist Sans Serif
+5. Editorial Serif
+6. Monospaced
+7. Rounded Sans Serif
+
+Evaluate appropriate open-source fonts such as:
+
+- Roboto
+- Google Sans, where legitimately available and licensed
+- Inter
+- Manrope
+- Poppins
+- Plus Jakarta Sans
+- DM Sans
+- Nunito Sans
+- Source Sans 3
+- Lato
+- Merriweather
+- JetBrains Mono
+
+These are candidates, not mandatory defaults.
+
+Select the most appropriate font based on project requirements.
+
+For example:
+
+Education app:
+Prioritize excellent reading comfort and clear letterforms.
+
+Finance app:
+Prioritize professionalism, numerical clarity and readability.
+
+Developer app:
+Use a suitable monospaced font for code and technical content, not for all body text.
+
+Editorial application:
+Consider a serif display font combined with a readable sans-serif body font.
+
+## Typography implementation
+
+Generate a complete typography system.
+
+Support:
+
+- Display Large / Medium / Small
+- Headline Large / Medium / Small
+- Title Large / Medium / Small
+- Body Large / Medium / Small
+- Label Large / Medium / Small
+
+Implement:
+
+- Font family resources
+- Font weight mapping
+- Font size in SP
+- Line height
+- Letter spacing where appropriate
+- Font padding configuration where appropriate
+- Scalable text
+- Font fallback
+- Multi-language support
+
+Use:
+
+res/font/
+res/values/
+res/values-night/
+
+Create font resource XML files when needed.
+
+Do not depend on remote font downloads at runtime.
+
+Prefer bundled licensed font files or verified Android system fonts.
+
+Never copy proprietary fonts from other applications.
+
+## Dynamic typography rules
+
+Typography must adapt to:
+
+- Phone screen size
+- Tablet screen size
+- Screen orientation
+- Content hierarchy
+- Accessibility font scaling
+
+Do not unnecessarily increase every font size on tablets.
+
+Use a consistent typographic scale.
+
+Do not disable Android font scaling.
+
+# 7. PROFESSIONAL SPACING AND SHAPE SYSTEM
+
+Create a consistent design token engine.
+
+Spacing should use a defined scale, for example:
+
+4dp
+8dp
+12dp
+16dp
+20dp
+24dp
+32dp
+40dp
+48dp
+64dp
+
+Choose spacing according to component hierarchy.
+
+Create shape tokens:
+
+- Extra Small
+- Small
+- Medium
+- Large
+- Extra Large
+- Full
+
+Create elevation and surface hierarchy rules.
+
+Avoid:
+
+- Random margins
+- Inconsistent corner radii
+- Excessive card nesting
+- Unnecessary shadows
+- Overcrowded interfaces
+
+Generate dimens.xml and appropriate Material theme attributes.
+
+Use separate tablet dimension resources when the actual design requires them.
+
+# 8. COMPLETE SCREEN GENERATION
+
+The skill must generate complete screens, not isolated decorative XML snippets.
+
+For each requested screen, produce:
+
+1. XML layout.
+2. Java Activity or Fragment.
+3. Required drawable resources.
+4. Required color resources.
+5. Required dimensions.
+6. Required strings.
+7. Required typography resources.
+8. Required menu resources.
+9. Required adapters where necessary.
+10. Necessary event handlers.
+11. Loading state.
+12. Empty state.
+13. Error state.
+14. Success state.
+15. Light theme compatibility.
+16. Dark theme compatibility.
+17. Phone layout.
+18. Tablet/adaptive layout where appropriate.
+
+Make sure IDs referenced in Java actually exist in XML.
+
+Make sure all referenced resources are created.
+
+Do not provide incomplete implementation.
+
+# 9. COMPLETE DESIGN SYSTEM SETUP
+
+When starting a new UI design or redesigning an existing project, establish a coherent design system first.
+
+Analyze the project and create:
+
+- Color tokens
+- Typography tokens
+- Spacing tokens
+- Shape tokens
+- Elevation tokens
+- Component styles
+- Navigation patterns
+- Responsive breakpoints
+- Theme configuration
+
+Select colors and fonts intelligently.
+
+The skill must be able to explain why a particular font and palette were selected.
+
+Avoid using the same design system for every application.
+
+The generated design must have its own visual identity while following Material 3 principles.
+
+# 10. NAVIGATION ADAPTATION
+
+Navigation must change according to available window size and application structure.
+
+Support:
+
+- Bottom navigation
+- Navigation rail
+- Navigation drawer
+- Top app bar
+- Adaptive navigation
+- List-detail navigation
+- Multi-pane navigation
+
+Example:
+
+Phone:
+Bottom navigation with appropriate destinations.
+
+Tablet:
+Navigation rail or drawer with a wider content area.
+
+Large tablet:
+Navigation rail plus multi-pane content when appropriate.
+
+Do not blindly implement every navigation type in every application.
+
+Select the appropriate pattern according to the number of destinations and user workflow.
+
+# 11. COMPONENT LIBRARY EXPANSION
+
+For each Material 3 component, provide:
+
+- Design guidance
+- XML implementation
+- Java interaction code
+- Theme requirements
+- Accessibility
+- Responsive behavior
+- Component states
+- Error handling
+
+Include:
+
+- Top App Bars
+- Navigation Bar
+- Navigation Rail
+- Navigation Drawer
+- Cards
+- Buttons
+- FAB
+- Extended FAB
+- Text Fields
+- Search
+- Chips
+- Dialogs
+- Bottom Sheets
+- Date Picker
+- Time Picker
+- Sliders
+- Switches
+- Checkboxes
+- Radio Buttons
+- Segmented Buttons
+- Snackbars
+- Badges
+- Progress Indicators
+- RecyclerView
+- Lists
+- Empty States
+- Loading States
+
+# 12. ACCESSIBILITY AND QUALITY
+
+Every design must account for:
+
+- TalkBack
+- Content descriptions
+- Keyboard navigation
+- Color contrast
+- Minimum touch target sizes
+- Font scaling
+- Readable line lengths
+- Focus states
+- Error announcements
+- Semantic labels
+
+Test UI logic and resource references where possible.
+
+Do not claim device or screenshot testing unless actually performed.
+
+# 13. PROJECT ANALYSIS WORKFLOW
+
+Whenever the skill activates inside an existing Android project:
+
+STEP 1: Inspect the Gradle configuration.
+
+STEP 2: Detect Java/XML architecture.
+
+STEP 3: Identify SDK versions and dependencies.
+
+STEP 4: Inspect existing themes and styles.
+
+STEP 5: Identify existing brand colors.
+
+STEP 6: Inspect available fonts and typography.
+
+STEP 7: Identify current phone and tablet layouts.
+
+STEP 8: Understand navigation.
+
+STEP 9: Identify missing responsive behavior.
+
+STEP 10: Create a design system based on project identity.
+
+STEP 11: Implement the UI incrementally.
+
+STEP 12: Generate missing Java/XML resources.
+
+STEP 13: Verify resource references and IDs.
+
+STEP 14: Validate light and dark themes.
+
+STEP 15: Validate phone and tablet layouts.
+
+STEP 16: Run Gradle build or available checks.
+
+STEP 17: Provide a detailed implementation report.
+
+Never blindly overwrite existing styles, themes, dependencies or business logic.
+
+# 14. ENHANCE THE EXISTING SKILL KNOWLEDGE BASE
+
+Update the existing skill architecture.
+
+Add or improve reference files covering:
+
+- Material 3 foundations
+- Material 3 Expressive
+- Dynamic color engine
+- Color palette selection
+- Typography selection engine
+- Font licensing and management
+- Adaptive phone design
+- Tablet design
+- Window size classes
+- Responsive XML
+- Navigation adaptation
+- Java implementation patterns
+- Theme architecture
+- Dark mode
+- Accessibility
+- Component library
+- Screen patterns
+- UI quality checker
+- Design anti-patterns
+
+Update existing JSON datasets rather than creating duplicate or conflicting databases.
+
+The datasets must contain meaningful, structured and searchable design knowledge.
+
+Do not fill datasets with repetitive generic descriptions.
+
+# 15. TESTING REQUIREMENTS
+
+Add tests for:
+
+- Design dataset validity
+- Color palette consistency
+- Typography token consistency
+- Theme resource completeness
+- Adaptive layout rules
+- Phone/tablet selection logic
+- Component reference lookup
+- Java/XML example consistency
+- Skill activation instructions
+- Existing CLI functionality
+
+Test generated XML examples for:
+
+- Valid XML structure
+- Missing resource references
+- Missing IDs
+- Invalid attributes where validation is available
+- Duplicate resource names
+
+Provide realistic validation reports.
+
+# 16. FINAL IMPLEMENTATION RULES
+
+You are modifying an existing open-source project.
+
+Therefore:
+
+- Preserve existing architecture.
+- Preserve working CLI functionality.
+- Preserve existing agent integrations.
+- Improve existing files wherever appropriate.
+- Avoid unnecessary duplication.
+- Keep the canonical skill source synchronized.
+- Maintain compatibility with existing installation behavior.
+- Update tests and documentation.
+- Update the version only when appropriate.
+- Do not publish or push changes automatically.
+
+Do not stop after writing a plan.
+
+Do not just tell me what should be improved.
+
+Actually implement the changes in the current repository.
+
+# 17. FINAL GOAL
+
+After this upgrade, when I use Android UI/UX Pro Max in Kiro, Claude, Cursor or another supported AI agent and request:
+
+"Create a modern education application dashboard using Java and XML."
+
+The skill should automatically:
+
+1. Analyze the Android project.
+2. Understand its existing brand identity.
+3. Select a suitable Material 3 color palette.
+4. Select appropriate typography and fonts.
+5. Establish a complete design token system.
+6. Create professional phone layouts.
+7. Create genuinely adaptive tablet layouts.
+8. Adapt navigation according to window size.
+9. Implement Java interactions.
+10. Generate all required XML resources.
+11. Support light and dark themes.
+12. Maintain accessibility.
+13. Validate resource references.
+14. Run available build checks.
+
+The output should resemble a professionally designed commercial Android application, not a generic tutorial project.
+
+**FINAL INSTRUCTION: Start by inspecting my existing repository, then implement this upgrade directly. Prioritize real, complete, working Java + XML implementations over documentation-only improvements.**

@@ -1,0 +1,1074 @@
+{
+  "domain": "products",
+  "description": "App categories mapped to recommended style, palette, navigation, components, screens and anti-patterns",
+  "entries": [
+    {
+      "id": "education",
+      "name": "Education / e-learning",
+      "keywords": [
+        "education",
+        "learning",
+        "course",
+        "students",
+        "lessons",
+        "exam",
+        "quiz",
+        "batch",
+        "teacher",
+        "tutor",
+        "study"
+      ],
+      "summary": "Focused, structured content with clear progress.",
+      "style": "education-ui",
+      "palette": "education-indigo",
+      "navigation": "Bottom navigation (Home, Courses, Progress, Profile) on phones; navigation rail on tablets.",
+      "components": [
+        "bottom-navigation",
+        "top-app-bar",
+        "cards",
+        "progress",
+        "tabs",
+        "chips",
+        "recyclerview",
+        "search"
+      ],
+      "screens": [
+        "education-home",
+        "auth-login",
+        "search",
+        "profile",
+        "settings"
+      ],
+      "antiPatterns": [
+        "multiple-filled-buttons",
+        "nested-cards",
+        "color-only-meaning",
+        "notify-data-set-changed"
+      ],
+      "accessibility": [
+        "Large readable body text; support 200% font scale",
+        "Do not signal progress by color alone: add percentage text",
+        "Captions/transcripts for video lessons"
+      ],
+      "implementation": [
+        "Course cards: outlined or filled, 16dp padding, 12dp corner",
+        "LinearProgressIndicator with percentage label on course rows",
+        "RecyclerView + ListAdapter for lessons"
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce / shopping",
+      "keywords": [
+        "ecommerce",
+        "shop",
+        "store",
+        "cart",
+        "checkout",
+        "product",
+        "catalog",
+        "marketplace",
+        "retail"
+      ],
+      "summary": "Browse, compare, buy. Speed and trust matter.",
+      "style": "modern-professional",
+      "palette": "commerce-orange",
+      "navigation": "Bottom navigation (Home, Categories, Cart, Account) with cart badge.",
+      "components": [
+        "bottom-navigation",
+        "search",
+        "chips",
+        "cards",
+        "recyclerview",
+        "badges",
+        "snackbar",
+        "text-input",
+        "buttons"
+      ],
+      "screens": [
+        "ecommerce-catalog",
+        "search",
+        "payment",
+        "profile",
+        "notifications"
+      ],
+      "antiPatterns": [
+        "multiple-filled-buttons",
+        "toast-for-actions",
+        "small-touch-targets",
+        "blocking-spinner"
+      ],
+      "accessibility": [
+        "Price and discount are text, not color only",
+        "Quantity steppers meet 48dp targets",
+        "Describe product images"
+      ],
+      "implementation": [
+        "Grid via GridLayoutManager with span count by width class",
+        "Sticky bottom bar with one filled Checkout button"
+      ]
+    },
+    {
+      "id": "finance-banking",
+      "name": "Banking / finance",
+      "keywords": [
+        "bank",
+        "banking",
+        "finance",
+        "account",
+        "balance",
+        "transactions",
+        "insurance",
+        "loan",
+        "budget"
+      ],
+      "summary": "Security, clarity, numbers first.",
+      "style": "banking-ui",
+      "palette": "banking-navy",
+      "navigation": "Bottom navigation (Home, Cards, Payments, More).",
+      "components": [
+        "bottom-navigation",
+        "cards",
+        "lists",
+        "text-input",
+        "dialogs",
+        "chips",
+        "progress",
+        "buttons"
+      ],
+      "screens": [
+        "finance-overview",
+        "payment",
+        "auth-login",
+        "notifications",
+        "settings"
+      ],
+      "antiPatterns": [
+        "color-only-meaning",
+        "hardcoded-colors",
+        "dialog-overuse",
+        "decorative-gradients"
+      ],
+      "accessibility": [
+        "Amounts have sign and text, not only green/red",
+        "Confirm destructive or money-moving actions",
+        "Do not block screenshots unless required by policy; mention FLAG_SECURE tradeoffs"
+      ],
+      "implementation": [
+        "Tabular numerals via android:fontFeatureSettings=\"tnum\"",
+        "Biometric via androidx.biometric where required"
+      ]
+    },
+    {
+      "id": "fintech-wallet",
+      "name": "Wallet / payments / crypto",
+      "keywords": [
+        "wallet",
+        "upi",
+        "payments",
+        "crypto",
+        "transfer",
+        "send money",
+        "fintech"
+      ],
+      "summary": "Fast, confident money movement.",
+      "style": "m3-standard",
+      "palette": "fintech-green",
+      "navigation": "Bottom navigation (Home, Pay, History, Profile).",
+      "components": [
+        "bottom-navigation",
+        "cards",
+        "text-input",
+        "buttons",
+        "bottom-sheet",
+        "snackbar",
+        "lists"
+      ],
+      "screens": [
+        "finance-overview",
+        "payment",
+        "auth-login",
+        "notifications"
+      ],
+      "antiPatterns": [
+        "toast-for-actions",
+        "multiple-filled-buttons",
+        "color-only-meaning"
+      ],
+      "accessibility": [
+        "Amount fields use numeric keyboards and announce formatted value",
+        "Clear success/failure states with text"
+      ],
+      "implementation": [
+        "Modal bottom sheet for payment confirmation",
+        "Mask sensitive values with a reveal toggle"
+      ]
+    },
+    {
+      "id": "general-productivity",
+      "name": "Productivity / tasks / notes",
+      "keywords": [
+        "productivity",
+        "todo",
+        "tasks",
+        "notes",
+        "calendar",
+        "planner",
+        "organizer",
+        "reminder",
+        "habit"
+      ],
+      "summary": "Fast capture, low visual noise.",
+      "style": "productivity-ui",
+      "palette": "productivity-blue",
+      "navigation": "Bottom navigation or navigation drawer for lists/folders; FAB for create.",
+      "components": [
+        "top-app-bar",
+        "fab",
+        "recyclerview",
+        "chips",
+        "bottom-sheet",
+        "search",
+        "snackbar",
+        "date-picker",
+        "time-picker",
+        "checkbox-radio"
+      ],
+      "screens": [
+        "productivity-tasks",
+        "search",
+        "settings",
+        "notifications"
+      ],
+      "antiPatterns": [
+        "multiple-filled-buttons",
+        "toast-for-actions",
+        "notify-data-set-changed",
+        "dialog-overuse"
+      ],
+      "accessibility": [
+        "Swipe actions need button alternatives",
+        "Reminders respect system time format"
+      ],
+      "implementation": [
+        "Swipe-to-delete + Snackbar Undo",
+        "Extended FAB that shrinks on scroll"
+      ]
+    },
+    {
+      "id": "media-video",
+      "name": "Video / streaming",
+      "keywords": [
+        "video",
+        "streaming",
+        "movie",
+        "tv",
+        "player",
+        "watch",
+        "series",
+        "live"
+      ],
+      "summary": "Content first, dark immersive surfaces.",
+      "style": "media-ui",
+      "palette": "media-crimson",
+      "navigation": "Bottom navigation (Home, Search, Library, Profile); player is a full-screen Activity or fragment.",
+      "components": [
+        "bottom-navigation",
+        "carousel",
+        "cards",
+        "recyclerview",
+        "chips",
+        "search",
+        "progress",
+        "bottom-sheet"
+      ],
+      "screens": [
+        "media-player",
+        "search",
+        "profile",
+        "settings"
+      ],
+      "antiPatterns": [
+        "blocking-spinner",
+        "small-touch-targets",
+        "decorative-gradients"
+      ],
+      "accessibility": [
+        "Captions control reachable",
+        "Player controls 48dp, auto-hide with tap to reveal and TalkBack-visible alternatives"
+      ],
+      "implementation": [
+        "Dark theme by default option; Media3 player view in a fixed-aspect container",
+        "Handle immersive mode and cutouts"
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Music / audio / podcasts",
+      "keywords": [
+        "music",
+        "audio",
+        "podcast",
+        "songs",
+        "playlist",
+        "radio",
+        "album"
+      ],
+      "summary": "Album art drives color; persistent mini player.",
+      "style": "media-ui",
+      "palette": "music-magenta",
+      "navigation": "Bottom navigation with a persistent mini player above it.",
+      "components": [
+        "bottom-navigation",
+        "slider",
+        "cards",
+        "recyclerview",
+        "bottom-sheet",
+        "search",
+        "chips"
+      ],
+      "screens": [
+        "music-player",
+        "search",
+        "profile",
+        "settings"
+      ],
+      "antiPatterns": [
+        "small-touch-targets",
+        "hardcoded-colors",
+        "decorative-gradients"
+      ],
+      "accessibility": [
+        "Seek bar has value text and step-based adjustment",
+        "Media notification controls labeled"
+      ],
+      "implementation": [
+        "Extract accent colors with Palette only as accents, keep text on theme roles",
+        "Mini player as standard bottom sheet"
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social / community / feed",
+      "keywords": [
+        "social",
+        "feed",
+        "community",
+        "posts",
+        "follow",
+        "friends",
+        "forum",
+        "stories"
+      ],
+      "summary": "Fast scanning, reactions, composition.",
+      "style": "m3-expressive",
+      "palette": "social-violet",
+      "navigation": "Bottom navigation (Home, Explore, Create, Inbox, Profile).",
+      "components": [
+        "bottom-navigation",
+        "cards",
+        "recyclerview",
+        "chips",
+        "fab",
+        "badges",
+        "bottom-sheet",
+        "profile"
+      ],
+      "screens": [
+        "social-feed",
+        "profile",
+        "notifications",
+        "chat",
+        "search"
+      ],
+      "antiPatterns": [
+        "nested-cards",
+        "toast-for-actions",
+        "blocking-spinner"
+      ],
+      "accessibility": [
+        "Reaction counts are text",
+        "Alt text for user media"
+      ],
+      "implementation": [
+        "Pagination with Paging 3 or manual scroll listener",
+        "Optimistic UI for like/follow"
+      ]
+    },
+    {
+      "id": "health-fitness",
+      "name": "Health / fitness / wellness",
+      "keywords": [
+        "health",
+        "fitness",
+        "workout",
+        "meditation",
+        "wellness",
+        "diet",
+        "steps",
+        "sleep"
+      ],
+      "summary": "Encouraging, glanceable metrics.",
+      "style": "m3-standard",
+      "palette": "health-teal",
+      "navigation": "Bottom navigation (Today, Activity, Trends, Profile).",
+      "components": [
+        "cards",
+        "progress",
+        "chips",
+        "bottom-navigation",
+        "recyclerview",
+        "date-picker",
+        "slider"
+      ],
+      "screens": [
+        "analytics-dashboard",
+        "profile",
+        "settings",
+        "notifications"
+      ],
+      "antiPatterns": [
+        "color-only-meaning",
+        "nested-cards",
+        "decorative-gradients"
+      ],
+      "accessibility": [
+        "Charts have text summaries",
+        "Avoid shaming copy"
+      ],
+      "implementation": [
+        "CircularProgressIndicator for goals with center text",
+        "Charts via a maintained library; provide table alternative"
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel / maps / booking",
+      "keywords": [
+        "travel",
+        "trip",
+        "hotel",
+        "flight",
+        "booking",
+        "maps",
+        "itinerary",
+        "tour"
+      ],
+      "summary": "Imagery plus decisive booking flow.",
+      "style": "modern-professional",
+      "palette": "travel-sky",
+      "navigation": "Bottom navigation (Explore, Trips, Saved, Profile).",
+      "components": [
+        "search",
+        "cards",
+        "carousel",
+        "chips",
+        "date-picker",
+        "bottom-sheet",
+        "bottom-navigation",
+        "buttons"
+      ],
+      "screens": [
+        "ecommerce-catalog",
+        "search",
+        "payment",
+        "profile"
+      ],
+      "antiPatterns": [
+        "multiple-filled-buttons",
+        "blocking-spinner",
+        "color-only-meaning"
+      ],
+      "accessibility": [
+        "Date ranges announced in full",
+        "Price breakdown as text"
+      ],
+      "implementation": [
+        "Date range picker with constraints",
+        "Sticky price + Book button"
+      ]
+    },
+    {
+      "id": "food-delivery",
+      "name": "Food delivery / restaurants",
+      "keywords": [
+        "food",
+        "restaurant",
+        "delivery",
+        "menu",
+        "order",
+        "cafe",
+        "grocery"
+      ],
+      "summary": "Appetite appeal, speed to order.",
+      "style": "modern-professional",
+      "palette": "commerce-orange",
+      "navigation": "Bottom navigation (Home, Search, Orders, Account).",
+      "components": [
+        "search",
+        "chips",
+        "cards",
+        "recyclerview",
+        "bottom-navigation",
+        "badges",
+        "bottom-sheet",
+        "snackbar"
+      ],
+      "screens": [
+        "ecommerce-catalog",
+        "payment",
+        "notifications",
+        "profile"
+      ],
+      "antiPatterns": [
+        "toast-for-actions",
+        "small-touch-targets",
+        "multiple-filled-buttons"
+      ],
+      "accessibility": [
+        "Allergen and dietary info as text",
+        "Order status as text + progress"
+      ],
+      "implementation": [
+        "Sticky cart bar as one filled button",
+        "Order tracking with LinearProgressIndicator steps"
+      ]
+    },
+    {
+      "id": "news-reader",
+      "name": "News / reading / blogs",
+      "keywords": [
+        "news",
+        "reader",
+        "blog",
+        "article",
+        "magazine",
+        "ebook",
+        "book",
+        "documents"
+      ],
+      "summary": "Readability above everything.",
+      "style": "editorial",
+      "palette": "m3-baseline",
+      "navigation": "Bottom navigation or tabs by topic.",
+      "components": [
+        "tabs",
+        "cards",
+        "recyclerview",
+        "top-app-bar",
+        "search",
+        "chips",
+        "bottom-sheet",
+        "slider"
+      ],
+      "screens": [
+        "document-reader",
+        "search",
+        "settings"
+      ],
+      "antiPatterns": [
+        "decorative-gradients",
+        "fixed-height-text",
+        "px-text"
+      ],
+      "accessibility": [
+        "User-adjustable text size and line spacing",
+        "Sepia/dark reading themes keep contrast"
+      ],
+      "implementation": [
+        "Max content width 600-680dp on tablets",
+        "Reader settings in a modal bottom sheet"
+      ]
+    },
+    {
+      "id": "developer-tools",
+      "name": "Developer tools / utilities",
+      "keywords": [
+        "developer",
+        "devtool",
+        "terminal",
+        "logs",
+        "api client",
+        "debug",
+        "code",
+        "ssh",
+        "tool"
+      ],
+      "summary": "Dense, precise, keyboard-friendly.",
+      "style": "developer-tool-ui",
+      "palette": "devtool-cyan",
+      "navigation": "Navigation drawer or tabs for tools.",
+      "components": [
+        "top-app-bar",
+        "tabs",
+        "text-input",
+        "chips",
+        "lists",
+        "bottom-sheet",
+        "snackbar",
+        "switch"
+      ],
+      "screens": [
+        "settings",
+        "search",
+        "file-manager"
+      ],
+      "antiPatterns": [
+        "small-touch-targets",
+        "hardcoded-colors",
+        "ignoring-dark-mode"
+      ],
+      "accessibility": [
+        "Monospace text still scales with sp",
+        "Logs support selection/copy"
+      ],
+      "implementation": [
+        "Dark theme first-class",
+        "Monospace for code via a dedicated TextAppearance"
+      ]
+    },
+    {
+      "id": "admin-dashboard",
+      "name": "Admin / analytics dashboard",
+      "keywords": [
+        "admin",
+        "dashboard",
+        "analytics",
+        "metrics",
+        "reports",
+        "kpi",
+        "charts",
+        "crm",
+        "erp"
+      ],
+      "summary": "Data density with clear hierarchy.",
+      "style": "dashboard-centric",
+      "palette": "productivity-blue",
+      "navigation": "Navigation rail or drawer on tablets; bottom navigation on phones.",
+      "components": [
+        "cards",
+        "chips",
+        "tabs",
+        "recyclerview",
+        "date-picker",
+        "navigation-rail",
+        "search",
+        "progress"
+      ],
+      "screens": [
+        "analytics-dashboard",
+        "admin-panel",
+        "search",
+        "settings"
+      ],
+      "antiPatterns": [
+        "nested-cards",
+        "color-only-meaning",
+        "deep-nesting",
+        "nested-scroll-recycler"
+      ],
+      "accessibility": [
+        "Every chart has a text or table alternative",
+        "Do not encode status in color alone"
+      ],
+      "implementation": [
+        "KPI cards in a 2-column grid on phones, 4 on tablets",
+        "Filter chips + date range at the top"
+      ]
+    },
+    {
+      "id": "file-manager",
+      "name": "File manager / storage / transfer",
+      "keywords": [
+        "file",
+        "files",
+        "manager",
+        "storage",
+        "transfer",
+        "share",
+        "wifi",
+        "hotspot",
+        "download",
+        "upload",
+        "explorer"
+      ],
+      "summary": "Hierarchical lists with bulk actions.",
+      "style": "productivity-ui",
+      "palette": "productivity-blue",
+      "navigation": "Top app bar with breadcrumb; bottom navigation for Browse, Recent, Transfer.",
+      "components": [
+        "top-app-bar",
+        "recyclerview",
+        "lists",
+        "chips",
+        "progress",
+        "bottom-sheet",
+        "fab",
+        "dialogs",
+        "snackbar"
+      ],
+      "screens": [
+        "file-manager",
+        "search",
+        "settings",
+        "notifications"
+      ],
+      "antiPatterns": [
+        "notify-data-set-changed",
+        "toast-for-actions",
+        "blocking-spinner"
+      ],
+      "accessibility": [
+        "Selection mode announces count",
+        "Transfer progress has text and percentage"
+      ],
+      "implementation": [
+        "Contextual action mode for multi-select",
+        "Scoped storage APIs; no broad storage permission unless required"
+      ]
+    },
+    {
+      "id": "chat-messaging",
+      "name": "Chat / messaging",
+      "keywords": [
+        "chat",
+        "messaging",
+        "messenger",
+        "conversation",
+        "inbox",
+        "dm",
+        "support chat"
+      ],
+      "summary": "Real-time conversation with clear message states.",
+      "style": "m3-standard",
+      "palette": "social-violet",
+      "navigation": "Bottom navigation (Chats, Calls, Contacts, Settings).",
+      "components": [
+        "recyclerview",
+        "text-input",
+        "badges",
+        "bottom-navigation",
+        "cards",
+        "chips",
+        "snackbar"
+      ],
+      "screens": [
+        "chat",
+        "notifications",
+        "profile",
+        "search"
+      ],
+      "antiPatterns": [
+        "blocking-spinner",
+        "nested-cards",
+        "small-touch-targets"
+      ],
+      "accessibility": [
+        "Message status (sent, delivered, read) as text/icon labels",
+        "IME-aware layout"
+      ],
+      "implementation": [
+        "Input bar handles WindowInsetsCompat.Type.ime()",
+        "Reverse layout RecyclerView with DiffUtil"
+      ]
+    },
+    {
+      "id": "kids",
+      "name": "Kids / games companion",
+      "keywords": [
+        "kids",
+        "children",
+        "game",
+        "games",
+        "play",
+        "puzzle",
+        "fun",
+        "toddler"
+      ],
+      "summary": "Large targets, friendly shapes.",
+      "style": "soft-ui",
+      "palette": "kids-sunny",
+      "navigation": "Simple bottom navigation or large home tiles.",
+      "components": [
+        "cards",
+        "buttons",
+        "progress",
+        "dialogs",
+        "bottom-navigation"
+      ],
+      "screens": [
+        "onboarding",
+        "education-home",
+        "settings"
+      ],
+      "antiPatterns": [
+        "small-touch-targets",
+        "dialog-overuse",
+        "color-only-meaning"
+      ],
+      "accessibility": [
+        "Targets of 56dp or more",
+        "Parental gate for purchases/links"
+      ],
+      "implementation": [
+        "Shape scale soft, large icons with labels"
+      ]
+    },
+    {
+      "id": "subscription-app",
+      "name": "Subscription / paywall",
+      "keywords": [
+        "subscription",
+        "paywall",
+        "premium",
+        "plans",
+        "pricing",
+        "billing",
+        "upgrade",
+        "pro"
+      ],
+      "summary": "Transparent value and price.",
+      "style": "modern-professional",
+      "palette": "productivity-blue",
+      "navigation": "Modal full-screen or bottom sheet from settings/feature gates.",
+      "components": [
+        "cards",
+        "buttons",
+        "segmented-buttons",
+        "checkbox-radio",
+        "dialogs",
+        "snackbar"
+      ],
+      "screens": [
+        "subscription",
+        "payment",
+        "settings"
+      ],
+      "antiPatterns": [
+        "multiple-filled-buttons",
+        "decorative-gradients",
+        "color-only-meaning"
+      ],
+      "accessibility": [
+        "Price, billing period and trial length are explicit text",
+        "Cancel path is easy to find"
+      ],
+      "implementation": [
+        "Segmented buttons for monthly/yearly with savings text",
+        "Restore purchases action"
+      ]
+    },
+    {
+      "id": "ai-assistant",
+      "name": "AI assistant / chatbot",
+      "keywords": [
+        "ai",
+        "assistant",
+        "chatbot",
+        "llm",
+        "prompt",
+        "generative"
+      ],
+      "summary": "Conversational UI with streaming responses.",
+      "style": "m3-expressive",
+      "palette": "m3-baseline",
+      "navigation": "Single main chat with drawer for history.",
+      "components": [
+        "navigation-drawer",
+        "text-input",
+        "recyclerview",
+        "chips",
+        "bottom-sheet",
+        "snackbar",
+        "progress"
+      ],
+      "screens": [
+        "chat",
+        "settings",
+        "search"
+      ],
+      "antiPatterns": [
+        "blocking-spinner",
+        "toast-for-actions",
+        "nested-cards"
+      ],
+      "accessibility": [
+        "Streaming text announced politely, not per token",
+        "Copy/share actions labeled"
+      ],
+      "implementation": [
+        "Suggestion chips above the input",
+        "Markdown rendering with selectable text"
+      ]
+    },
+    {
+      "id": "utility-tool",
+      "name": "Utility / tools",
+      "keywords": [
+        "utility",
+        "calculator",
+        "scanner",
+        "converter",
+        "flashlight",
+        "weather",
+        "clock",
+        "timer"
+      ],
+      "summary": "One job done quickly.",
+      "style": "minimal-flat",
+      "palette": "m3-baseline",
+      "navigation": "Single screen with top app bar; settings in overflow.",
+      "components": [
+        "top-app-bar",
+        "buttons",
+        "cards",
+        "segmented-buttons",
+        "snackbar",
+        "switch"
+      ],
+      "screens": [
+        "settings",
+        "onboarding"
+      ],
+      "antiPatterns": [
+        "multiple-filled-buttons",
+        "dialog-overuse",
+        "decorative-gradients"
+      ],
+      "accessibility": [
+        "Large primary controls",
+        "No time-limited interactions"
+      ],
+      "implementation": [
+        "Minimal chrome, immediate result"
+      ]
+    },
+    {
+      "id": "luxury-brand",
+      "name": "Luxury / premium brand",
+      "keywords": [
+        "luxury",
+        "premium",
+        "fashion",
+        "jewelry",
+        "boutique",
+        "high-end"
+      ],
+      "summary": "Restraint and imagery on dark surfaces.",
+      "style": "premium-dark",
+      "palette": "luxury-gold",
+      "navigation": "Bottom navigation with 4 destinations.",
+      "components": [
+        "cards",
+        "carousel",
+        "bottom-navigation",
+        "buttons",
+        "search"
+      ],
+      "screens": [
+        "ecommerce-catalog",
+        "profile",
+        "payment"
+      ],
+      "antiPatterns": [
+        "decorative-gradients",
+        "hardcoded-colors",
+        "color-only-meaning"
+      ],
+      "accessibility": [
+        "Gold text on dark must still reach 4.5:1",
+        "Imagery has descriptions"
+      ],
+      "implementation": [
+        "Dark theme as default with light option",
+        "Use outlineVariant hairlines instead of heavy shadows"
+      ]
+    },
+    {
+      "id": "futuristic",
+      "name": "Futuristic / sci-fi / gaming hub",
+      "keywords": [
+        "futuristic",
+        "cyber",
+        "neon",
+        "sci-fi",
+        "gaming",
+        "esports",
+        "hud"
+      ],
+      "summary": "High-tech mood without sacrificing legibility.",
+      "style": "futuristic-ui",
+      "palette": "devtool-cyan",
+      "navigation": "Bottom navigation, dark immersive.",
+      "components": [
+        "cards",
+        "chips",
+        "bottom-navigation",
+        "progress",
+        "buttons",
+        "tabs"
+      ],
+      "screens": [
+        "analytics-dashboard",
+        "profile",
+        "settings"
+      ],
+      "antiPatterns": [
+        "decorative-gradients",
+        "color-only-meaning",
+        "ignoring-dark-mode"
+      ],
+      "accessibility": [
+        "Glow and neon never carry text; keep 4.5:1 for text",
+        "Provide a reduced-effects setting"
+      ],
+      "implementation": [
+        "Accent through tertiary, neutral surfaces"
+      ]
+    },
+    {
+      "id": "onboarding-login",
+      "name": "Authentication / onboarding focused app",
+      "keywords": [
+        "login",
+        "register",
+        "sign in",
+        "sign up",
+        "auth",
+        "otp",
+        "onboarding",
+        "welcome",
+        "authentication"
+      ],
+      "summary": "Short path to a signed-in state.",
+      "style": "m3-standard",
+      "palette": "m3-baseline",
+      "navigation": "Linear flow; back always works.",
+      "components": [
+        "text-input",
+        "buttons",
+        "checkbox-radio",
+        "snackbar",
+        "progress"
+      ],
+      "screens": [
+        "auth-login",
+        "auth-register",
+        "onboarding"
+      ],
+      "antiPatterns": [
+        "placeholder-as-label",
+        "blocking-spinner",
+        "multiple-filled-buttons"
+      ],
+      "accessibility": [
+        "Autofill hints and password toggle",
+        "Errors specific and next to the field"
+      ],
+      "implementation": [
+        "IME next/done actions chain fields",
+        "Disable submit only while loading, not while the form is incomplete (show errors instead)"
+      ]
+    }
+  ]
+}

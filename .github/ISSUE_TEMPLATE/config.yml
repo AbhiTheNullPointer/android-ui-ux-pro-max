@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation and usage guide
+    url: https://abhithenullpointer.github.io/android-ui-ux-pro-max/guide.html
+    about: Most install questions are answered here.
+  - name: Report a security problem
+    url: https://github.com/AbhiTheNullPointer/android-ui-ux-pro-max/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue.

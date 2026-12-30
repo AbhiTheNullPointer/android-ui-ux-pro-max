@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same mark as ic_logo.xml. Keep it inside the 66dp circle in the middle: launchers crop the rest. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:name="cap"
+        android:pivotX="54"
+        android:pivotY="56"
+        android:scaleX="0.9"
+        android:scaleY="0.9">
+        <path
+            android:name="body"
+            android:fillColor="@color/md_theme_primaryFixedDim"
+            android:pathData="M39,57 V68 C39,72 46,75 54,75 C62,75 69,72 69,68 V57 L54,64.5 Z" />
+        <path
+            android:name="board"
+            android:fillColor="@color/md_theme_primaryFixed"
+            android:pathData="M54,37 L80,50 L54,63 L28,50 Z"
+            android:strokeWidth="3"
+            android:strokeColor="@color/md_theme_primaryFixed"
+            android:strokeLineJoin="round" />
+        <group
+            android:name="tassel"
+            android:pivotX="75"
+            android:pivotY="51">
+            <path
+                android:pathData="M75,52 V66"
+                android:strokeWidth="2.6"
+                android:strokeColor="@color/md_theme_tertiaryFixedDim"
+                android:strokeLineCap="round" />
+            <path
+                android:fillColor="@color/md_theme_tertiaryFixedDim"
+                android:pathData="M78.4,69 a3.4,3.4 0 1,1 -6.8,0 a3.4,3.4 0 1,1 6.8,0 Z" />
+        </group>
+    </group>
+</vector>

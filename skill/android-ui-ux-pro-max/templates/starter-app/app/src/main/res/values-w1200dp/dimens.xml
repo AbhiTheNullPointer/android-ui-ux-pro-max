@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Large and extra-large windows (1200dp and wider) -->
+    <dimen name="screen_margin">32dp</dimen>
+    <dimen name="card_margin">8dp</dimen>
+    <dimen name="list_edge_padding">24dp</dimen>
+    <dimen name="grid_item_min_width">240dp</dimen>
+
+</resources>
