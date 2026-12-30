@@ -4,8 +4,6 @@ node_modules/
 .android-uipro-backup/
 coverage/
 .idea/
-.ignore/
-.kiro/
 
 # Starter app opened or built in place
 .gradle/
